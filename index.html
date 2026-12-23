@@ -64,9 +64,7 @@ header{color:var(--paper);padding:10px 1vw;max-width:1550px;margin:auto}header b
 .etch.crop2.night{background-position:100% 100%}
 .rack button .etch.crop{background-size:200% 200%}
 .rack button .etch:not(.crop){background-size:300% 200%}
-.cover nav{grid-template-columns:1fr 1.45fr;gap:8px}
-.cover nav>*:not(a){grid-column:1/-1}
-.cover nav a{font-size:14px}
+.cover nav{gap:8px}
 @media(max-width:850px){.cover{padding-bottom:64px}}
 .case{border:3px solid #80512f;outline:1px solid #dfb875;background:linear-gradient(95deg,#402617,#77431d 50%,#422716);border-radius:7px;box-shadow:inset 0 0 0 1px #f9d791,0 5px 10px #05171188;padding:5px 5px 0}
 .pan{overflow:auto;overscroll-behavior:contain;border:1px solid #d9b978;scrollbar-width:thin;position:relative}
@@ -407,7 +405,7 @@ let ds=[-1,1,2],tab=0,city=-1,discard=0,actions=[],undo=[],saving=true,fast=fals
 try{s=JSON.parse(localStorage.getItem(key))}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{saving=false}}
 function pop(title,body,lock=false){box.classList.remove("folioDesk");box.innerHTML='<div class="flex spread"><h2>'+title+'</h2>'+(lock?'':btn('×','box.close()','close'))+'</div>'+body;box.oncancel=e=>{if(lock)e.preventDefault()};box.showModal();box.scrollTop=0}
-function home(){sizeWatch.disconnect();latestMove=null;dismissFlips();playing=false;clearTimeout(timer);box.close();app.innerHTML=`<section class="cover"><article><span class="seal">臺灣</span><h1>島嶼商路</h1><div class="en">FORMOSA &nbsp; MERCHANTS</div><p>煤炭・茶葉・砂糖</p>${rack(true)}<nav>${s?btn(s.done?'查看終局':'繼續遊戲 · 第 '+s.r+' 輪','resume()','primary'):''}${btn('開始新局','setup()',s?'':'primary')}<div class="flex">${btn('遊戲規則','rules()')+btn('讀取存檔',"$('file').click()")}</div><button onclick="historyBook()">史實原型 · 跨年代改編</button><a href="classic.html" style="background:#fff5dc;color:#164437;padding:5px">茶糖米版</a><a href="industrial.html" style="background:#fff5dc;color:#164437;padding:5px">煤鐵棉版與原存檔</a></nav></article></section>`}
+function home(){sizeWatch.disconnect();latestMove=null;dismissFlips();playing=false;clearTimeout(timer);box.close();app.innerHTML=`<section class="cover"><article><span class="seal">臺灣</span><h1>島嶼商路</h1><div class="en">FORMOSA &nbsp; MERCHANTS</div><p>煤炭・茶葉・砂糖</p>${rack(true)}<nav>${s?btn(s.done?'查看終局':'繼續遊戲 · 第 '+s.r+' 輪','resume()','primary'):''}${btn('開始新局','setup()',s?'':'primary')}<div class="flex">${btn('遊戲規則','rules()')+btn('讀取存檔',"$('file').click()")}</div><button onclick="historyBook()">史實原型 · 跨年代改編</button></nav></article></section>`}
 function setup(n=ds.length-1){ds.length=n+1;for(let i=1;i<=n;i++)ds[i]??=1
 pop('開設商行',`<p>你經營德記洋行，與電腦商行競爭 24 輪。開局後點「圖板」查看庫存、升級與分配資金。</p><h3>對手人數</h3><div class="flex">${join([1,2,3].map(i=>btn(i+' 位','setup('+i+')','fill '+(i===n?'on':''))))}</div><h3>對手難度</h3>${join(ds.map((d,i)=>i?`<div class="flex line">${dot(i)}<b class="fill">${houses[i]}</b><select aria-label="${houses[i]}難度" onchange="ds[${i}]=+this.value">${join(levels.map((l,k)=>'<option value="'+k+'" '+(d===k?'selected':'')+'>'+l+'</option>'))}</select></div>`:''))}<small>入門較常嘗試不同路線，一般重視收益，老手會搶訂單與交通要道，大師還會試算下一步。所有人使用相同規則。</small><p>${s?'開新局會取代目前進度。'+btn('先匯出','backup()'):''}</p>${btn('開局營業','fresh(ds);resume()','primary full')}`)}
 function historyBook(){
