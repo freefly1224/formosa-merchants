@@ -330,6 +330,38 @@ dialog:has(.familyScene){padding:16px}
 @keyframes reveal7{from{opacity:.3;transform:translateY(6px)}}
 @media(max-width:560px) and (orientation:portrait){.plate7 img{max-height:63svh;background:#1e3731}}
 @media(prefers-reduced-motion:reduce){.plate7{animation:none}}
+.dock8{display:none}
+.hand8,.qt8{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.hand8 button,.qt8 button{padding:9px 3px;min-height:44px}
+.hand8 small,.dock8 small{display:block;font:12px/1.4 system-ui;color:inherit}
+.sticky8{position:sticky;top:-1px;background:#fff2d0;z-index:4;padding:6px 0;box-shadow:0 3px 5px #4a2f131c}
+.qt8{grid-template-columns:repeat(6,1fr);gap:2px;margin-bottom:6px}
+.qt8 button{font-size:14px;padding-inline:0}
+#lines8{font:600 17px/1.8 serif;text-align:center;letter-spacing:.13em;margin:6px auto}
+#lines8 div:nth-child(4n+1){margin-top:12px}
+.sing8{background:#174d43;color:#fff0c4;border-radius:4px}
+@media(max-width:850px){
+ .game:has(+.dock8){padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+ body:has(.dock8){scroll-padding-bottom:96px}
+ .dock8{display:grid;grid-template-columns:1fr 1.42fr .85fr 1.22fr;gap:5px;position:fixed;bottom:0;left:0;right:0;z-index:18;align-items:stretch;background:linear-gradient(#184c43,#0b302d);border-top:3px double #e7b974;box-shadow:0 -4px 12px #10292255;padding:7px max(6px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+ .dock8 button{min-width:0;padding:5px 0;line-height:1.25;font-size:clamp(13px,3.8vw,17px);min-height:51px;border-radius:7px}
+ .meter8{color:#ffdc86;text-align:center;align-self:center}
+ .meter8 b{font:800 clamp(16px,4.8vw,22px)/1.4 system-ui;white-space:nowrap}
+ .meter8 small{color:#fff6df}
+ .dock8 .finish8{background:#a33c20;color:#fff6dc;border:1px solid #ebbc76}
+ .dock8 button:disabled{background:#21463f;color:#d7dfd8;opacity:1;border-color:#618477;box-shadow:none}
+ .dock8 .finish8:enabled{box-shadow:inset 0 0 0 2px #903218, inset 0 0 0 3px #fada94}
+ .game:has(+.dock8) .cards,.game:has(+.dock8) .under{display:none}
+ .game:has(+.dock8) .tabs{scroll-margin-bottom:105px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .folio8{position:relative;isolation:isolate;overflow:hidden;animation:page8 .78s ease-out both;transform-origin:left center}
+ .folio8:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(92deg,#f2ddae,#fff5db 74%,#bda272);transform-origin:left center;animation:turn8 .87s cubic-bezier(.22,.61,.36,1) both}
+ .folio8 img{animation:ink8 1.5s both}
+ @keyframes turn8{0%{transform:perspective(1100px) rotateY(0)}100%{transform:perspective(1100px) rotateY(-96deg);opacity:0}}
+ @keyframes page8{from{opacity:.35;transform:perspective(1100px) rotateY(12deg)}to{opacity:1;transform:none}}
+ @keyframes ink8{0%,18%{filter:grayscale(1) sepia(.8) blur(5px);opacity:.1;clip-path:circle(0 at 53% 43%)}70%{clip-path:circle(84% at 53% 43%)}100%{filter:none;opacity:1;clip-path:circle(110% at 53% 43%)}}
+}
 </style><main id="app"></main><dialog id="box"></dialog><input type=file accept=".json" id="file" hidden><script>
 const names='淡水 大稻埕 基隆 新竹 苗栗 鹿港 臺中 埔里 嘉義 安平 臺南 打狗'.split(' '),xy=[[16,10],[50,11],[84,10],[33,29],[67,29],[15,48],[49,48],[84,48],[60,68],[16,68],[35,88],[79,89]],ports=[0,2,5,9,11],edges='01 12 03 13 14 24 34 35 36 46 47 56 58 59 67 68 78 89 8a 8b 9a ab'.split(' ').map(x=>[...x].map(y=>parseInt(y,16))),goods=['煤炭','茶葉','砂糖'],shops=['煤礦坑','製茶廠','製糖廠','港口','造船廠'],cards=['礦契','茶契','糖契','路權','商船','銀票','通行帖'],levels=['入門','一般','老手','大師'],colors=['#137264','#b64432','#465ba3','#945291'],houses=['德記洋行','怡記洋行','和記洋行','東興洋行'],events=['風平浪靜','煤荒','茶價上揚','糖市熱絡','航運補貼','工程補貼','銀行緊縮','海外旺季'],pick=n=>Math.floor(Math.random()*n),sum=a=>a.reduce((x,y)=>x+y,0),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),shuffle=a=>{for(let i=a.length-1;i;i--){let j=pick(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 let s
@@ -368,7 +400,7 @@ function lockBudget(p){
 }
 
 
-function fresh(ds){
+function fresh(ds){forced=-1;
 s={version:3,r:1,ev:0,next:1+pick(7),deck:[],city:[],roads:{},price:[3,9,10],orders:Array.from({length:4},()=>contract(true)),log:[],order:ds.map((_,i)=>i),turn:0,ap:2,done:false,players:ds.map((d,i)=>({i,d,cash:36,debt:0,hand:[],vp:0,sold:[0,0,0],spent:0,contracts:0,tech:0,bonus:[],income:2}))}
 for(let p of s.players){initBudget(p);p.hand=[1,2,3,4,draw()]}
 }
@@ -385,7 +417,7 @@ function moves(p){
  let ms=[],mine=own(p),net=new Set([...mine.map(f=>f.c),...links(p).flatMap(k=>edges[k])])
  let supply=[0].map(g=>s.city.map((f,id)=>({f,id})).filter(z=>z.f.g===g&&z.f.q).sort((a,b)=>(b.f.i===p.i)-(a.f.i===p.i)||a.f.q-b.f.q).flatMap(z=>Array(z.f.q).fill(z.id)))
  function add(type,title,desc,base,card,data,ai,requirements=[]){
- let j=card<0?-1:p.hand.indexOf(card);if(card>=0&&j<0)j=p.hand.indexOf(6)
+ let j=pickCard(p,card)
  let pool=supply.map(x=>x.slice()),mat=[],cost=base,preview=[],extra=0
  for(let g of requirements){let id=pool[g].shift(),f=s.city[id],v=f?(f.i===p.i?0:2):s.price[g];mat.push({g,id,v});cost+=v
  preview.push(short[g]+'・'+(f?houses[f.i][0]+names[f.c]:'市價')+v)
@@ -434,7 +466,7 @@ function moves(p){
  let path=paths[b],rail=path.length>0&&path.every(k=>s.roads[k].lv===2),toll=Math.floor(dist[b]),idx=s.orders.findIndex(o=>o.g===g&&o.p===b&&o.n<=lv)
  let docks=s.city.map((h,i)=>h.g===3&&h.c===b&&!h.flip?i:-1).filter(i=>i>=0)
  for(let dock of [...docks,-1]){
- let port=s.city[dock],gain=s.price[g]+(lv-1)*3+(idx>=0?5:0)+(port?3:s.ev===7?4:-2)+(p.hand.includes(4)?3:0)-toll+(s.ev===4?2:0)
+ let port=s.city[dock],gain=s.price[g]+(lv-1)*3+(idx>=0?5:0)+(port?3:s.ev===7?4:-2)+(useShip(p)?3:0)-toll+(s.ev===4?2:0)
  if(gain+balance(p)<0)continue
  let pts=4+lv*2+(rail?3:0)+(idx>=0?(revised()&&s.r>=41?4:3):0)
  add('出貨',names[c]+goods[g]+' 至'+names[b]+'・'+(port?houses[port.i]:'海外'),(idx>=0?'履約，':'')+'淨收 '+gain+' 元，得 '+pts+' 分（路費 '+toll+'）'+(port?'，港主另得 '+(3+port.lv)+' 分':''),0,-1,{id,b,c,path,idx,gain,pts,g,dock},18+pts+gain*.45+(port?.i===p.i?6:0))
@@ -460,7 +492,7 @@ function act(p,a,j,trial=false){
  if(a.cut)p.builtPaid=true
  if(a.premium)p.tradePaid=true
  p.cash-=a.cost;p.spent+=a.cost
- if(a.pts&&p.hand.includes(4))j=p.hand.indexOf(4)
+ if(a.pts&&useShip(p))j=overrideCard(p)?forced:p.hand.indexOf(4)
  if(j>=0){if(trial==='coach')p.hand.splice(j,1);else p.hand.splice(j,1,draw())}
  for(let {g,id,v} of a.mat){
  let f=s.city[id]
@@ -531,7 +563,7 @@ let ds=[-1,1,2],tab=0,city=-1,discard=0,actions=[],undo=[],saving=true,fast=fals
 try{s=JSON.parse(localStorage.getItem(key))}catch{}
 function save(){if(s?.family)return saveFamily();try{localStorage.setItem(key,JSON.stringify(s))}catch{saving=false}}
 function pop(title,body,lock=false){box.classList.remove("folioDesk");box.innerHTML='<div class="flex spread"><h2>'+title+'</h2>'+(lock?'':btn('×','box.close()','close'))+'</div>'+body;box.oncancel=e=>{if(lock)e.preventDefault()};box.showModal();box.scrollTop=0}
-function home(){if(slotNo){s=normalGame;normalGame=null;slotNo=0;syncTarget=null;writeProblem="";saving=true}sizeWatch.disconnect();latestMove=null;dismissFlips();playing=false;clearTimeout(timer);box.close();app.innerHTML=`<section class="cover"><article><span class="seal">臺灣</span><h1>島嶼商路</h1><div class="en">FORMOSA &nbsp; MERCHANTS</div><p>煤炭・茶葉・砂糖</p>${rack(true)}<nav>${btn('時代大劇本<small>家族百年　1860 — 1960</small>','libraryHall()','century')}<div class="learnPair">${btn("新手教學","beginLesson()","learnStart")}${btn("進階教學","courseList()","learnStart")}</div>${s?btn(s.done?'查看終局':'繼續遊戲 · 第 '+s.r+' 輪','resume()','primary'):''}${btn('開始新局','setup()',s?'':'primary')}<div class="flex">${btn('遊戲規則','rules()')+btn('讀取存檔',"$('file').click()")}</div><button onclick="historyBook()">史實原型 · 跨年代改編</button></nav></article></section>`}
+function home(){forced=-1;if(slotNo){s=normalGame;normalGame=null;slotNo=0;syncTarget=null;writeProblem="";saving=true}sizeWatch.disconnect();latestMove=null;dismissFlips();playing=false;clearTimeout(timer);box.close();app.innerHTML=`<section class="cover"><article><span class="seal">臺灣</span><h1>島嶼商路</h1><div class="en">FORMOSA &nbsp; MERCHANTS</div><p>煤炭・茶葉・砂糖</p>${rack(true)}<nav><button class="musicLabel8" onclick="jukebox8()">♫ 開場曲與配樂</button>${btn('時代大劇本<small>家族百年　1860 — 1960</small>','libraryHall()','century')}<div class="learnPair">${btn("新手教學","beginLesson()","learnStart")}${btn("進階教學","courseList()","learnStart")}</div>${s?btn(s.done?'查看終局':'繼續遊戲 · 第 '+s.r+' 輪','resume()','primary'):''}${btn('開始新局','setup()',s?'':'primary')}<div class="flex">${btn('遊戲規則','rules()')+btn('讀取存檔',"$('file').click()")}</div><button onclick="historyBook()">史實原型 · 跨年代改編</button></nav></article></section>`;sound8();refresh8()}
 function setup(n=ds.length-1,story=false){ds.length=n+1;for(let i=1;i<=n;i++)ds[i]??=1
 pop(story?'開創家譜 '+targetSlot:'開設商行',`<p>${story?'林家以德記洋行為遊戲席位，四代共 48 輪。新家譜套用時代商情與新版結局。':'你經營德記洋行，與電腦商行競爭 24 輪。'}開局後點「圖板」查看庫存、升級與分配資金。</p>${coachSwitch()}<small>開啟後先看資金、商路和得分試算，確認才出手。可在選單切換。</small><h3>對手人數</h3><div class="flex">${join([1,2,3].map(i=>btn(i+' 位','setup('+i+','+story+')','fill '+(i===n?'on':''))))}</div><h3>對手難度</h3>${join(ds.map((d,i)=>i?`<div class="flex line">${dot(i)}<b class="fill">${houses[i]}</b><select aria-label="${houses[i]}難度" onchange="ds[${i}]=+this.value">${join(levels.map((l,k)=>'<option value="'+k+'" '+(d===k?'selected':'')+'>'+l+'</option>'))}</select></div>`:''))}<small>入門較常嘗試不同路線，一般重視收益，老手會搶訂單與交通要道，大師還會試算下一步。所有人使用相同規則。</small><p>${story?'家譜與自由對局分開儲存。':s?'開新局會取代目前進度。'+btn('先匯出','backup()'):''}</p>${btn(story?'翻開第一封家書':'開局營業',story?'startFamily()':'fresh(ds);resume()','primary full')}`)}
 function historyBook(){
@@ -557,12 +589,12 @@ function badge(f){return '<span class="tile" style="background:'+colors[f.i]+'">
 function resume(){
  for(let p of s.players)if(p.planLocked===undefined){initBudget(p);p.planLocked=s.order.indexOf(p.i)<s.turn||(p.i===who().i&&s.ap!==2)}
  box.close();playing=true;undo=[];reset();step();scrollTo(0,0)}
-function reset(){filterG=-1;city=-1;discard=0;tab=moves(s.players[0]).some(m=>m.pts)?4:0}
+function reset(){forced=-1;filterG=-1;city=-1;discard=0;tab=moves(s.players[0]).some(m=>m.pts)?4:0}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));a.download='島嶼商路煤茶糖版-第'+s.r+'輪.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 $('file').onchange=async e=>{let old=s;try{let f=e.target.files[0];if(!f)return;if(f.size>500000)throw Error();let x=JSON.parse(await f.text());if(x.family){alert("請從時代大劇本的家譜管理匯入。");return}if(!Array.isArray(x.log)||x.log.some(t=>typeof t!=='string'||/[<>]/.test(t))||!Array.isArray(x.players)||x.players.length<2||x.players.length>4||!x.order.includes(0)||!Number.isInteger(x.r)||x.r<1||x.r>24||x.players.some((p,i)=>p.i!==i||p.hand.length!==5))throw Error()
 function check(o){if(typeof o==='object'&&o!==null){for(let k of Object.keys(o)){if(!/^[a-zA-Z0-9]+$/.test(k))throw Error();check(o[k])}}else if(typeof o!=='boolean'&&!Number.isSafeInteger(o))throw Error()}
 let {log,...data}=x;check(data);if(x.order.length!==x.players.length||new Set(x.order).size!==x.order.length||x.order.some(i=>!x.players[i])||x.ap<0||x.ap>2||x.players.length>4||x.turn<0||x.turn>=x.players.length||x.version!==3||x.city.length>48||x.deck.length>39||x.orders.length!==4||x.players.some(p=>!Number.isInteger(p.cash)||p.cash<0||[p.buildFund??0,p.tradeFund??0].some(v=>!Number.isInteger(v)||v<0)||(p.buildFund??0)+(p.tradeFund??0)>3||balance(p)<0))throw Error();if(old&&!confirm('用這份存檔取代目前進度？'))return;s=x;moves(s.players[0]);resume()}catch{s=old;home();if(s)save();alert('這份檔案無法讀取，請選擇遊戲匯出的 JSON 存檔。')}finally{e.target.value=''}}
-function menu(){pop('商行選單',`<p>${saving?'已自動儲存在本機':'無法自動存檔，請手動匯出'}</p><div style="display:grid;gap:10px">${coachSwitch()+(s.family?btn('家族簿','familyBook()')+btn('備份與接續','familyTransfer()'):btn('匯出存檔','backup()')+btn('匯入存檔',"$('file').click()"))+btn('翻面動畫 · '+(showFlips?'開':'關'),'showFlips=!showFlips;menu()')+btn('對手速度 · '+(fast?'快速':'一般'),'fast=!fast;menu()')+btn('回到入口','home()')+btn('返回遊戲','box.close()','primary')}</div>`)}
+function menu(){pop('商行選單',`<p>${saving?'已自動儲存在本機':'無法自動存檔，請手動匯出'}</p><div style="display:grid;gap:10px">${btn('♫ 音樂與歌詞','jukebox8()')+coachSwitch()+(s.family?btn('家族簿','familyBook()')+btn('備份與接續','familyTransfer()'):btn('匯出存檔','backup()')+btn('匯入存檔',"$('file').click()"))+btn('翻面動畫 · '+(showFlips?'開':'關'),'showFlips=!showFlips;menu()')+btn('對手速度 · '+(fast?'快速':'一般'),'fast=!fast;menu()')+btn('回到入口','home()')+btn('返回遊戲','box.close()','primary')}</div>`)}
 function pocket(p){
 let b=p.buildFund||0,t=p.tradeFund||0
 return `<button class="pocket" onclick="desk(0)" aria-label="開啟德記洋行個人產業圖板">
@@ -638,7 +670,7 @@ function play(i,slot=-1){let m=actions[i];if(!m||who().i||!s.ap||!m.ok)return
 if(coaching)return coachPreview(m,slot)
 executeMove(m,slot)}
 function executeMove(m,slot){
-let before=s.log.length;undo.push(structuredClone(s));act(who(),{...m,slot},m.card>=0?m.card:discard);showResults(before);reset();if(m.type==='興建'&&[1,2].includes(m.g)&&!ports.includes(m.c))tab=1;step();if(innerWidth<851&&['興建','築路','出貨'].includes(m.type))$('field').scrollIntoView({block:'nearest'})}
+let before=s.log.length;undo.push(structuredClone(s));act(who(),{...m,slot},m.card>=0?m.card:discard);showResults(before);reset();if(m.type==='興建'&&[1,2].includes(m.g)&&!ports.includes(m.c))tab=1;step()}
 function back(){dismissFlips();if(undo.length){s=undo.pop();reset();step()}}
 function pass(){if(s.ap||who().i)return;undo=[];settle();reset();step();scrollTo(0,0)}
 function select(c){filterG=-1;city=city===c?-1:c;tab=0;render();if(innerWidth<851)$('panel').scrollIntoView({block:'start'})}
@@ -688,7 +720,7 @@ function guideBoard(){
  ${houses.map((n,i)=>'<div class="flex line">'+crest(i)+'<b>'+n+'</b>　'+herald[i]+'</div>').join('')}`)
 }
 function actionButton(m,i,slot=-1){
-return `<button class="action" ${m.ok?'':'disabled'} onclick="box.close();play(${i},${slot})">${m.g!=null?'<span class="thumb">'+art(m.g)+'</span>':''}<b>${m.cost?m.cost+' 元':''}</b>${m.title}<small>${m.desc}</small><small>${m.pts&&s.players[0].hand.includes(4)?'商船加成已計入':m.card>=0?'使用'+cards[s.players[0].hand[m.card]]+'，已折 2 元':'棄 '+cards[s.players[0].hand[discard]]}${m.ok?'':' · 現金不足'}</small></button>`
+return `<button class="action" ${m.ok?'':'disabled'} onclick="box.close();play(${i},${slot})">${m.g!=null?'<span class="thumb">'+art(m.g)+'</span>':''}<b>${m.cost?m.cost+' 元':''}</b>${m.title}<small>${m.desc}</small><small>${m.pts&&useShip(s.players[0])?'商船加成已計入':m.card>=0?'使用'+cards[s.players[0].hand[m.card]]+'，已折 2 元':'棄 '+cards[s.players[0].hand[discard]]}${m.ok?'':' · 現金不足'}</small></button>`
 }
 function townToken(c){
  let r=positions(c),port=ports.includes(c)
@@ -745,19 +777,19 @@ let hint=!own(p).length?'行動前點「圖板」分配資金。試試大稻埕�
 app.innerHTML=`<header class="flex spread"><strong class="serif">島嶼商路</strong><b>${era()===1?'水運':'鐵路'} · 第 ${s.r} / ${lastRound()} 輪</b><div class="flex">${btn('圖板','desk(0)')+btn('帳冊','ledger()')+btn('規則','rules()')+btn('選單','menu()')}</div></header>
 <div class="game"><section>${map()}${rack()}<div class="players">${join(s.order.map(i=>btn(dot(i)+' '+(i?houses[i]:'你')+' '+score(s.players[i])+'分','desk('+i+')')))}</div>
 <div class="flex spread under"><span>手牌 · 點選備用棄牌</span><span>✓ 已翻面・⚓ 沿海</span></div>
-<div class="cards">${join(p.hand.map((v,i)=>btn(cards[v]+'<small>'+eff[v]+(v===4?' +3':' −2')+'</small>','discard='+i+';render()',i===discard?'on':'')))}</div></section>
+<div class="cards">${join(p.hand.map((v,i)=>btn(cards[v]+'<small>'+eff[v]+(v===4?' +3':' −2')+'</small>','forced=-1;discard='+i+';render()',i===discard?'on':'')))}</div></section>
 <section class="paper" id="panel">${s.family?familyBar():''}${pocket(p)}${coachStrip(ms)}
 <div class="market row flex spread">${s.price.map((n,i)=>'<span><i class="cube g'+i+'"></i>'+goods[i]+' <b>'+n+'</b></span>').join('')}</div>
 <div class="flex spread"><b class="price">${events[s.ev]}</b><small>${s.r<lastRound()?'下輪・'+events[s.next]:'最後一輪'}</small></div><small>${evDesc[s.ev]}</small>
-<div class="row"><b>港口訂單</b> <small>每單另加 5 元、3 分</small><div class="flex wrap">${s.orders.map(o=>'<small style="width:47%">◆ '+names[o.p]+'　'+goods[o.g]+' × '+o.n+'</small>').join('')}</div></div>
+<div class="row"><b>港口訂單</b> <small>每單另加 5 元、${revised()&&s.r>=41?4:3} 分</small><div class="flex wrap">${s.orders.map(o=>'<small style="width:47%">◆ '+names[o.p]+'　'+goods[o.g]+' × '+o.n+'</small>').join('')}</div></div>
 <div class="line flex spread"><b>${busy?houses[busy]+' 思考中…':'剩餘 '+s.ap+' 次行動'}</b>${undo.length?btn('復原','back()'):''}</div>
 ${busy||!s.ap?(busy?'':btn('結束回合','pass()','primary full'))+'<h3>最新動態</h3>'+s.log.slice(0,9).map(t=>'<div class="line">'+t+'</div>').join(''):`
 <div class="tabs">${join(types.map((t,i)=>btn(t,'change('+i+')',i===tab?'on':'')))}</div>
 ${filterG>=0&&city<0?'<div class="flex spread"><b>'+shops[filterG]+' · 興建地點</b>'+btn('全部產業','change(0)')+'</div>':''}
 ${city>=0?'<div class="flex spread"><b>'+names[city]+'</b>'+btn('看全部','change(tab)')+'</div>'+s.city.filter(f=>f.c===city).map(siteRow).join(''):''}
 <div class="hint">${tab===5?'借款會累積利息，終局每筆未還扣 10 分。':hint}</div>
-<div class="actions">${actions.map((m,i)=>`<button class="action" ${m.ok?'':'disabled'} onclick="play(${i})">${m.g!=null?'<span class="thumb">'+art(m.g)+'</span>':''}<b>${m.cost?m.cost+' 元':''}</b>${m.title}<small>${m.desc}</small><small>${m.pts&&p.hand.includes(4)?'商船加成已計入':m.card>=0?'使用'+cards[p.hand[m.card]]+'，已折 2 元':'棄 '+cards[p.hand[discard]]}${m.ok?'':' · 現金不足'}</small></button>`).join('')||'<p>'+['目前沒有可用的建築或地點，請從個人圖板查看庫存。','要從自家據點延伸。鐵路時代可改建水路。','完成翻面後可擴廠。水運時代上限二級，鐵路時代上限三級。','已翻面且當期滿級才能再營運。','茶廠或糖廠須有貨並接通沿海城市。'][tab]+'</p>'}</div><small>${s.log[0]||'點地名查看據點，點空格指定建築位置。'}</small>`}
-</section></div>`;startField();if(zoomBoard)$("pan").scrollTo(...previousPan)}
+<div class="actions">${actions.map((m,i)=>`<button class="action" ${m.ok?'':'disabled'} onclick="play(${i})">${m.g!=null?'<span class="thumb">'+art(m.g)+'</span>':''}<b>${m.cost?m.cost+' 元':''}</b>${m.title}<small>${m.desc}</small><small>${m.pts&&useShip(p)?'商船加成已計入':m.card>=0?'使用'+cards[p.hand[m.card]]+'，已折 2 元':'棄 '+cards[p.hand[discard]]}${m.ok?'':' · 現金不足'}</small></button>`).join('')||'<p>'+['目前沒有可用的建築或地點，請從個人圖板查看庫存。','要從自家據點延伸。鐵路時代可改建水路。','完成翻面後可擴廠。水運時代上限二級，鐵路時代上限三級。','已翻面且當期滿級才能再營運。','茶廠或糖廠須有貨並接通沿海城市。'][tab]+'</p>'}</div><small>${s.log[0]||'點地名查看據點，點空格指定建築位置。'}</small>`}
+</section></div>${bar8(p,busy)}`;sound8();startField();if(zoomBoard)$("pan").scrollTo(...previousPan)}
 let filterG=-1,showFlips=true,noticeTimer
 const conditions=['最後一塊煤被用完','整批茶葉售往港口或海外','整批砂糖售往港口或海外','任一家洋行透過這座港口售茶或糖','造船完工當下'],finish=['煤礦出清','茶葉裝船','砂糖裝船','貨船離港','新船下水']
 const points=(g,l)=>[3+l,4+2*l,4+2*l,3+l,10+2*l][g]
@@ -1123,11 +1155,11 @@ function coachValue(p){
 }
 // Run the same accounting on a disposable public board. Do not draw or roll orders.
 function forecast(m,follow=false){
- const live=s,me=live.players[0],before=coachValue(me),prior=tally(me),oldIncome=revenue(me)
+ const cardBefore8=forced,live=s,me=live.players[0],before=coachValue(me),prior=tally(me),oldIncome=revenue(me)
  try{
   s=structuredClone({...live,deck:[],log:[],players:live.players.map((p,i)=>i?{...p,hand:[]}:p)})
   let p=s.players[0]
-  act(p,m,m.card>=0?m.card:discard,'coach')
+  act(p,m,m.card>=0?m.card:discard,'coach');forced=-1
   let gift=s.players.slice(1).map((r,i)=>({i:r.i,cash:r.cash-live.players[i+1].cash,vp:r.vp-live.players[i+1].vp})).filter(r=>r.cash||r.vp)
   let ahead=null,via=null
   if(follow&&s.ap&&m.op!==4){
@@ -1142,7 +1174,7 @@ function forecast(m,follow=false){
   return {m,cash:p.cash,net:p.cash-me.cash,points:coachValue(p)-before,vp:p.vp-me.vp,
    deltaRoute:bonus.route-prior.route,deltaLead:bonus.lead-prior.lead,
    debt:p.debt,income:revenue(p),incomeChange:revenue(p)-oldIncome,interest:s.r===lastRound()?0:levy(p),gift,ahead,via}
- }finally{s=live}
+ }finally{forced=cardBefore8;s=live}
 }
 function coachFunds(v){
  let end=s.r===lastRound(),after=v.cash+v.income-v.interest
@@ -1239,7 +1271,7 @@ function coachPreview(m,slot=-1){
  if(!playing||!coaching||who().i||!s.ap||s.done||s.pause||!m.ok)return
  let p=who(),ms=moves(p),v=forecast(m,true),fund=coachFunds(v)
  coachPick={m,slot,game:s,ap:s.ap};coachList=[]
- let used=m.pts&&p.hand.includes(4)?4:m.card>=0?p.hand[m.card]:null
+ let used=m.pts&&useShip(p)?4:m.card>=0?p.hand[m.card]:null
  let info='<div class="coachTitle">'+coachName(m)+(slot>=0?' · 第 '+(slot+1)+' 格':'')+'</div>'
  info+=`<div class="coachStats"><div>行動後現金<b>${v.cash} 元</b></div><div>現金變動<b>${signedCoach(v.net)} 元</b></div><div>立即得分<b>${signedCoach(v.vp)} 分</b></div></div>`
  let reserved=p.cash-balance(p)
@@ -1275,7 +1307,7 @@ const tollValue=l=>revised()&&s.r>=25&&l.lv===1?1:l.lv*2
 const floorCoal=()=>revised()&&gen()===1?3:2
 const marketNotes=['開港通商，水路串起河港。','為下一批外銷茶備貨。','至第 12 輪，茶價每輪回升 2 元。','本輪銀行緊縮，利息加倍。這一代煤價至少 3 元。','至第 24 輪，糖價上限 12 元。','下一代水路通行費降至 1 元。','水路通行費降為 1 元，鐵路 4 元。對手更重視通港路線。','第 29、30 輪茶價額外上漲 3 元，與茶市熱潮不重複。','第 33 輪所有商行收入減半，無條件捨去。','製糖廠擴廠省 1 元，對手在海外旺季更積極出貨。','履行訂單額外得 1 分，可和聲望加分並用。','從第 46 輪到終局，興建省 1 元。']
 function scene(id,label,title){
- return '<section class="plate7"><picture><source media="(max-width:560px) and (orientation:portrait)" srcset="scenes/'+id+'-tall.webp"><img src="scenes/'+id+'-wide.webp" alt="'+title+'" onerror="this.parentElement.hidden=true"></picture><div><small>'+label+'</small><h3>'+title+'</h3></div></section>'
+ return '<section class="plate7 '+(id.startsWith('T')?'folio8':'')+'"><picture><source media="(max-width:560px) and (orientation:portrait)" srcset="scenes/'+id+'-tall.webp"><img src="scenes/'+id+'-wide.webp" alt="'+title+'" onerror="this.parentElement.hidden=true"></picture><div><small>'+label+'</small><h3>'+title+'</h3></div></section>'
 }
 function storyText(t){return t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('\n','<br>')}
 function voices(i){return '<details class="sourceLine"><summary>聽他們怎麼說 · 虛構對話</summary>'+tales[i].dialogue.map(q=>'<p><b>'+storyText(q.speaker)+'</b>　'+storyText(q.line)+'</p>').join('')+'</details>'}
@@ -1451,6 +1483,93 @@ function guild(f){
 function guildDescription(f){let a=guild(f).filter(x=>x[0]);return a.length?a.map(x=>'<div>'+x[1]+'｜'+x[2]+'</div>').join(''):'還沒有長期加成。可從家書招募人手。'}
 function guildBonus(f,type,g){
  return guild(f).find((x,i)=>x[0]&&[type==='興建'&&g===1,type==='擴廠',type==='築路',type==='生產',type==='興建'&&g===3,false][i])
+}
+
+const lines8=[[13.33, "風咧吹過淡水河", [64, 67, 69, 67, 64, 62, 60], [0, 1, 1.5, 2.5, 4, 5, 6]], [20.0, "阿爸扛箱欲過河", [62, 64, 67, 69, 67, 64, 62], [0, 0.5, 1, 2, 4, 4.5, 5.5]], [26.67, "一爿寫滿人情債", [60, 62, 64, 67, 69, 72, 69], [0, 1, 2, 3, 4, 4.5, 5.5]], [33.33, "一爿留予阮來寫", [67, 64, 62, 60, 62, 64, 60], [0, 1, 1.5, 2, 3.5, 4, 5]], [40.0, "行啊行過千里遠", [67, 69, 72, 72, 74, 72, 69], [0, 1, 1.5, 2.5, 4, 5, 6]], [46.67, "轉來猶原彼條街", [67, 69, 72, 69, 67, 64, 62], [0, 0.5, 1, 2, 4, 4.5, 5.5]], [53.33, "茶箱若開風就來", [64, 67, 69, 72, 69, 67, 64], [0, 1, 2, 3, 4, 4.5, 5.5]], [60.0, "親像阿爸叫阮名", [67, 64, 62, 60, 57, 62, 60], [0, 1, 1.5, 2, 3.5, 4, 5]], [80.0, "火車駛過大肚溪", [64, 67, 69, 67, 64, 62, 60], [0, 1, 1.5, 2.5, 4, 5, 6]], [86.67, "阿母的批藏箱底", [62, 64, 67, 69, 67, 64, 62], [0, 0.5, 1, 2, 4, 4.5, 5.5]], [93.33, "囡仔問阮寫啥物", [60, 62, 64, 67, 69, 72, 69], [0, 1, 2, 3, 4, 4.5, 5.5]], [100.0, "寫咱一路有恁陪", [67, 64, 62, 60, 62, 64, 60], [0, 1, 1.5, 2, 3.5, 4, 5]], [106.67, "行啊行過千里遠", [67, 69, 72, 72, 74, 72, 69], [0, 1, 1.5, 2.5, 4, 5, 6]], [113.33, "轉來猶原彼條街", [67, 69, 72, 69, 67, 64, 62], [0, 0.5, 1, 2, 4, 4.5, 5.5]], [120.0, "茶箱若開風就來", [64, 67, 69, 72, 69, 67, 64], [0, 1, 2, 3, 4, 4.5, 5.5]], [126.67, "親像阿爸叫阮名", [67, 64, 62, 60, 57, 62, 60], [0, 1, 1.5, 2, 3.5, 4, 5]]]
+let forced=-1,fromQuick8=false
+function overrideCard(p){return p.i===0&&!lesson&&forced>=0&&forced<p.hand.length}
+function useShip(p){return overrideCard(p)?p.hand[forced]===4:p.hand.includes(4)}
+function pickCard(p,c){
+ if(overrideCard(p))return c>=0&&(p.hand[forced]===c||p.hand[forced]===6)?forced:-1
+ let j=c<0?-1:p.hand.indexOf(c);return c>=0&&j<0?p.hand.indexOf(6):j
+}
+function cardIndex(m,p){return m&&m.pts&&useShip(p)?(overrideCard(p)?forced:p.hand.indexOf(4)):m&&m.card>=0?m.card:discard}
+function suggest8(p){
+ let a=actions.filter(m=>m.ok),m=a.find(x=>x.pts&&useShip(p)||x.card>=0)||a[0]
+ return m?{m,j:cardIndex(m,p)}:null
+}
+function bar8(p,busy){
+ if(lesson||s.done)return ''
+ let a=suggest8(p),on=!busy&&s.ap,label=forced>=0?'指定 '+cards[p.hand[forced]]:a?(a.m.card>=0||a.m.pts&&useShip(p)?'推薦 ':'備棄 ')+cards[p.hand[a.j]]:'查看契書'
+ return `<aside class="dock8" aria-label="回合操作">
+ <div class="meter8" aria-live="polite">${busy?'<b>等待中</b><small>'+houses[busy]+'</small>':'<b>剩 '+s.ap+' 次</b><small>可用 '+balance(p)+' 元</small>'}</div>
+ <button onclick="hand8()" ${on?'':'disabled'} class="contract8">${on?label:'契書'}<small>${on?'點選換牌':busy?'對手回合':'行動用完'}</small></button>
+ <button onclick="quick8()" ${on?'':'disabled'}>行動<small>${on?types[tab]:'清單'}</small></button>
+ <button class="finish8" onclick="pass()" ${busy||s.ap?'disabled':''}>結束回合</button>
+ </aside>`
+}
+function hand8(from=false){fromQuick8=from;
+ if(!s.ap||who().i||s.done)return
+ let p=who(),a=suggest8(p)
+ pop('本次契書 · 剩 '+s.ap+' 次',`<p>${forced>=0?'已指定第 '+(forced+1)+' 張。':a?'依「'+a.m.title+'」建議用第 '+(a.j+1)+' 張。':'請先選擇行動類別。'}自動模式會依實際行動配牌，沒配到就棄備用牌。</p>
+ <div class="hand8">${btn('自動配牌<small>優先使用對應契書</small>','set8(-1)',forced<0?'primary':'')}${p.hand.map((v,i)=>btn((i+1)+' · '+cards[v]+'<small>'+['採煤','製茶','製糖','築路','出貨加 3 元，港口與造船折 2 元','改良工法','萬用'][v]+(v===4?'':'折 2 元')+'</small>','set8('+i+')',forced===i?'primary':'')).join('')}</div>
+ <p>手動指定只限下一次行動。沒配對仍會棄掉指定牌，並放棄其他牌的優惠。選牌本身不消耗行動。</p>
+ ${btn('返回','box.close()','full')}`)
+}
+function set8(i){forced=i;discard=Math.max(0,i);box.close();if(fromQuick8)quick8();else render()}
+function quick8(t=tab){
+ if(!s.ap||who().i||s.done)return
+ change(t)
+ let a=suggest8(who()),idx=a?actions.indexOf(a.m):-1
+ let order=actions.map((_,i)=>i);if(idx>0)order.unshift(...order.splice(idx,1))
+ pop('行動 · 剩 '+s.ap+' 次',`<div class="sticky8"><div class="qt8">${types.map((v,j)=>btn(v,'quick8('+j+')',j===t?'primary':'')).join('')}</div>
+ <div class="flex spread"><b>可用 ${balance(who())} 元</b>${btn((forced<0?'自動配牌':'指定'+cards[who().hand[forced]])+' · 換牌','hand8(true)')}</div></div>
+ ${order.map(i=>actionButton(actions[i],i)).join('')||'<p>目前沒有這類行動，請改選其他類別。</p>'}${btn('返回地圖','box.close();scrollTo(0,0)','full')}`)
+}
+const pieces8=['茶箱的彼一爿','河口初聲','帳簿易手','鐵道與風雨','重開門扉']
+let player8,enabled8=false,track8=-1,custom8=-1,error8='',audioSeq=0
+const desired8=()=>custom8>=0?custom8:!playing||!s||s.done?0:s.family?gen()+1:Math.min(4,1+Math.floor((s.r-1)/6))
+function sound8(){
+ if(!enabled8||typeof Audio==='undefined')return
+ let n=desired8()
+ if(!player8){
+  player8=new Audio()
+  player8.ontimeupdate=markLyric8
+  player8.onended=()=>{if(enabled8){custom8=-1;track8=-1;sound8()}}
+ }
+ if(track8===n&&!player8.paused)return
+ if(track8!==n){track8=n;player8.src='music/'+(n?'era'+n:'tea')+'.mp3'}
+ player8.loop=n>0
+ let id=++audioSeq
+ player8.play().catch(()=>{if(id!==audioSeq)return;enabled8=false;error8='音樂暫停，請點曲名重試。';refresh8()})
+ refresh8()
+}
+function refresh8(){
+ if(typeof document.querySelectorAll!=='function')return
+ document.querySelectorAll('.musicLabel8').forEach(x=>x.textContent=enabled8?'♫ '+pieces8[track8]:'♫ 開場曲與配樂')
+ let el=$('active8');if(el)el.textContent=error8||(enabled8?'播放中 · '+pieces8[track8]:'音樂已關閉')
+}
+function listen8(n){
+ error8='';custom8=n;enabled8=n!==-2
+ if(enabled8)sound8()
+ else{audioSeq++;player8?.pause();custom8=-1}
+ refresh8();markLyric8()
+}
+function markLyric8(){
+ if(!$('lines8'))return
+ let time=enabled8&&track8===0?player8.currentTime:-1
+ let index=lines8.findIndex(([start],i)=>time>=start&&time<start+6.66)
+ for(let e of $('lines8').children)e.classList.toggle('sing8',Number(e.dataset.line)===index)
+}
+function jukebox8(){
+ pop('島嶼留聲機',`<p id="active8" aria-live="polite"></p>
+ <div class="hand8">${btn('隨劇情播放','listen8(-1)','primary')+btn('關閉音樂','listen8(-2)')}</div>
+ <p>隨劇情播放會在首頁播開場曲，進入棋盤後依時代換曲。點曲名可指定播放。</p>
+ ${btn('♪ 茶箱的彼一爿 · 器樂版','listen8(0)','full primary')}
+ <details open><summary>台語歌詞 · 人聲待錄</summary><div id="lines8">${lines8.map(([t,l],i)=>'<div data-line="'+i+'">'+l+'</div>').join('')}</div></details>
+ <h3>四代配樂</h3><div class="hand8">${pieces8.slice(1).map((t,i)=>btn('♫ '+t,'listen8('+(i+1)+')')).join('')}</div>
+ ${btn('返回','box.close()','full')}`)
+ refresh8();markLyric8()
 }
 
 home()
