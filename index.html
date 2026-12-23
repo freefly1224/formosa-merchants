@@ -68,8 +68,79 @@ header{color:var(--paper);padding:10px 1vw;max-width:1550px;margin:auto}header b
 .cover nav>*:not(a){grid-column:1/-1}
 .cover nav a{font-size:14px}
 @media(max-width:850px){.cover{padding-bottom:64px}}
+.case{border:3px solid #80512f;outline:1px solid #dfb875;background:linear-gradient(95deg,#402617,#77431d 50%,#422716);border-radius:7px;box-shadow:inset 0 0 0 1px #f9d791,0 5px 10px #05171188;padding:5px 5px 0}
+.pan{overflow:auto;overscroll-behavior:contain;border:1px solid #d9b978;scrollbar-width:thin;position:relative}
+.case .map{min-width:100%;height:clamp(530px,calc(100svh - 345px),940px);border:none;border-radius:0;overflow:hidden;box-shadow:inset 0 0 25px #492707a6;container-type:inline-size}
+.map:before{content:"";position:absolute;inset:0;background:#fff1c421;pointer-events:none}
+.pan.zoom{height:clamp(530px,calc(100svh - 345px),940px)}
+.pan.zoom .map{width:max(980px,150%);height:920px}
+.crest{display:inline-block;vertical-align:middle;width:35px;height:35px;filter:drop-shadow(0 2px 1px #3b1e1577);line-height:1;flex:none}
+.crest svg,.map .crest svg{display:block;position:static;width:100%;height:100%}
+.keybar{display:flex;align-items:center;gap:7px;padding:5px;color:#fff0cd;font-size:14px}
+.keybar button{padding:6px 9px;color:#ffe9b4;font-size:14px;border:1px solid #e5bb7566;background:#321b1088}
+.samples{margin-right:auto}.samples i{display:inline-block;width:24px;height:9px;margin-right:6px;background:#268595;border-block:2px solid #a6e5db;vertical-align:middle}
+.samples .ties{background:repeating-linear-gradient(90deg,#b6865b 0 3px,transparent 3px 5px);border-color:#f3d4a3}
+.settlement{position:absolute;translate:-50% -50%;width:clamp(116px,16cqw,164px);padding:3px;border:1px solid #3f2211;border-radius:7px;box-shadow:inset 0 0 0 1px #ffe2a4,0 3px #75401f,0 4px #36220f,0 7px 6px #38190378;background:linear-gradient(#fce2a3,#bd8445);z-index:3}
+.settlement.chosen{outline:3px solid #ffcd52;outline-offset:3px}
+.cityName{display:block;width:100%;height:27px;position:relative;border-radius:4px 4px 1px 1px;background:linear-gradient(#fff4cd,#efd398);color:#452513;border:1px solid #9a6329;letter-spacing:2px;padding:0;font-size:17px;box-shadow:inset 0 1px #fff6dd}
+.cityName:before,.cityName:after{content:'';position:absolute;width:4px;height:4px;top:43%;border-radius:50%;background:#b67b34;box-shadow:0 1px #ffe3a6}
+.cityName:before{left:5px}.cityName:after{right:5px}
+.coast .cityName{color:#fff0c8;background:linear-gradient(#285954,#123639);box-shadow:inset 0 1px #8c9b73;border-color:#163438}
+.anchor{font-family:serif;color:#fcd786;letter-spacing:0;font-size:15px;margin-right:3px}
+.sockets{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-top:3px}
+.socket{height:clamp(25px,4cqw,37px);padding:0;border-radius:3px;min-width:0;position:relative}
+.blank{color:#ffe9b9;border:1px solid #7e491c;background:linear-gradient(140deg,#945e33,#c99356);box-shadow:inset 1px 2px 3px #4b260e9e,0 1px #ffe5a6;font:17px Georgia}
+.blank:not(:disabled):hover{background:#f5d796;color:#60411c;outline:2px solid white}
+.built{border:2px solid var(--house);background:var(--house);box-shadow:0 1px 1px #351a0d}
+.built .etch{display:block;width:100%;height:100%;border-radius:2px}
+.tinyMark{position:absolute;bottom:-1px;right:-1px;color:white;background:var(--house);font:700 12px/1.1 system-ui;padding:1px;border-radius:3px 0 0 0;white-space:nowrap}
+.built .crest{position:absolute;top:-5px;left:-4px;width:16px;height:16px}
+@container(max-width:745px){
+.settlement{width:clamp(68px,22cqw,95px)}
+.cityName{font-size:15px;height:24px;letter-spacing:0}
+.cityName:before,.cityName:after{display:none}
+.sockets{grid-template-columns:1fr 1fr;gap:2px}
+.socket{height:clamp(24px,6.9cqw,30px)}
+.built .crest{width:13px;height:13px}
+}
+.route{padding:0;position:absolute;background:none;border:none;transform:rotate(var(--theta));transform-origin:0 center;height:28px;margin-top:-14px;z-index:1;display:grid;place-items:center}
+.route:active{transform:rotate(var(--theta))}
+.route:is(:hover,:focus-visible){filter:drop-shadow(0 0 3px #fff7b8) brightness(1.12)}
+.route i{display:block;width:100%;position:relative}
+.plan i{height:4px;background:repeating-linear-gradient(90deg,#5e381f 0 7px,#fff1cdcf 7px 12px);border-block:1px solid #fff1cf;box-shadow:0 1px 2px #42260770}
+.rail,.canal{z-index:2}
+.rail i{height:17px;background:repeating-linear-gradient(90deg,#402312 0px,#82532e 1px,#c59361 4px,#402312 5px,transparent 5px,transparent 8px);filter:drop-shadow(1px 2px 1px #311908b0)}
+.rail i:before,.rail i:after{content:'';position:absolute;left:0;right:0;height:4px;background:linear-gradient(#2b241c,#fff3d9 30%,#c2bfb1 54%,#504e44 74%,#201e16);box-shadow:0 1px 1px #130e08}
+.rail i:before{top:2px}.rail i:after{bottom:2px}
+.canal i{height:11px;border-block:2px solid #f1dfac;background:repeating-linear-gradient(110deg,#126277,#2f91a2 9px,#98d5d3 10px,#2f91a2 13px);box-shadow:0 1px 3px #1f291b,0 0 0 1px #2c605d}
+.routeSeal{position:absolute;transform:rotate(calc(-1 * var(--theta)));line-height:1}
+.routeSeal .crest{width:23px;height:23px}
+.moored,.sailing{position:absolute;width:clamp(52px,11cqw,120px);aspect-ratio:1.48;background:url(junk.webp) center/contain no-repeat;filter:drop-shadow(0 4px 2px #0e281c80);translate:-50% -50%;pointer-events:none}
+.moored{top:32%;left:9%;animation:bob 6s infinite ease-in-out}
+.sailing,.parcel{z-index:5;pointer-events:none}
+.parcel,.sailing span:first-child:not(.crest){padding:3px 6px;white-space:nowrap;color:#ffedbf;background:#163632;border:1px solid #f4c574;border-radius:6px;position:absolute;font-size:14px;translate:-50% -50%}
+.sailing>span{top:100%;left:50%}.parcel .crest,.sailing .crest{width:22px;height:22px}
+@keyframes bob{0%,100%{transform:translateY(2px) rotate(-2deg)}50%{transform:translateY(-3px) rotate(1deg)}}
+.plots{display:grid;gap:5px;margin-top:10px}
+.plots .cityslot{margin:0}.vacant{border:2px dashed #a88049;background:#fff7df88;color:#694322}
+.roadChoice{display:block;margin:5px 0;width:100%;text-align:left}
+.roadChoice .crest{width:24px;height:24px;margin-right:6px}
+.players .crest{width:29px;height:29px}.players button{background:linear-gradient(#285b50,#183b33);border-color:#b99055}
+@media(max-width:850px){
+.case .map,.pan.zoom{height:clamp(585px,78svh,760px)}
+.case{padding:3px 3px 0}.players button{font-size:14px}.players .crest{width:25px;height:25px}
+.keybar{padding-inline:1px;gap:4px}.keybar button{padding:8px 6px}
+.samples i{width:17px;margin-right:3px}.samples{font-size:13px}
+.routeSeal .crest{width:18px;height:18px}
+}
+@media(prefers-reduced-motion:reduce){.moored{animation:none}}
+
+#turns.afterSailing{align-items:flex-end;justify-content:flex-end;background:none;padding:16px}
+#turns.afterSailing .stage{width:min(38vw,170px)}
+#turns.afterSailing .who{font-size:13px}
+@media(max-width:850px){#turns.afterSailing{padding:5px;justify-content:center}}
 </style><main id="app"></main><dialog id="box"></dialog><input type=file accept=".json" id="file" hidden><script>
-const names='淡水 大稻埕 基隆 新竹 苗栗 鹿港 臺中 埔里 嘉義 安平 臺南 打狗'.split(' '),xy=[[24,11],[51,15],[78,9],[32,29],[60,31],[18,47],[42,47],[73,50],[52,65],[19,71],[34,84],[65,88]],ports=[0,2,5,9,11],edges='01 12 03 13 14 24 34 35 36 46 47 56 58 59 67 68 78 89 8a 8b 9a ab'.split(' ').map(x=>[...x].map(y=>parseInt(y,16))),goods=['煤炭','茶葉','砂糖'],shops=['煤礦坑','製茶廠','製糖廠','港口','造船廠'],cards=['礦契','茶契','糖契','路權','商船','銀票','通行帖'],levels=['入門','一般','老手','大師'],colors=['#137264','#b64432','#465ba3','#945291'],houses=['德記洋行','怡記洋行','和記洋行','東興洋行'],events=['風平浪靜','煤荒','茶價上揚','糖市熱絡','航運補貼','工程補貼','銀行緊縮','海外旺季'],pick=n=>Math.floor(Math.random()*n),sum=a=>a.reduce((x,y)=>x+y,0),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),shuffle=a=>{for(let i=a.length-1;i;i--){let j=pick(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const names='淡水 大稻埕 基隆 新竹 苗栗 鹿港 臺中 埔里 嘉義 安平 臺南 打狗'.split(' '),xy=[[16,10],[50,11],[84,10],[33,29],[67,29],[15,48],[49,48],[84,48],[60,68],[16,68],[35,88],[79,89]],ports=[0,2,5,9,11],edges='01 12 03 13 14 24 34 35 36 46 47 56 58 59 67 68 78 89 8a 8b 9a ab'.split(' ').map(x=>[...x].map(y=>parseInt(y,16))),goods=['煤炭','茶葉','砂糖'],shops=['煤礦坑','製茶廠','製糖廠','港口','造船廠'],cards=['礦契','茶契','糖契','路權','商船','銀票','通行帖'],levels=['入門','一般','老手','大師'],colors=['#137264','#b64432','#465ba3','#945291'],houses=['德記洋行','怡記洋行','和記洋行','東興洋行'],events=['風平浪靜','煤荒','茶價上揚','糖市熱絡','航運補貼','工程補貼','銀行緊縮','海外旺季'],pick=n=>Math.floor(Math.random()*n),sum=a=>a.reduce((x,y)=>x+y,0),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),shuffle=a=>{for(let i=a.length-1;i;i--){let j=pick(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 let s
 function draw(){if(!s.deck.length)s.deck=shuffle(Array.from({length:39},(_,i)=>i%13===12?6:i%13%6));return s.deck.pop()}
 function contract(first=false){return {g:1+pick(2),n:1+pick(2),p:ports[pick(5)]}}
@@ -146,7 +217,8 @@ function flip(f){
  let p=s.players[f.i],v=[3+f.lv,4+2*f.lv,4+2*f.lv,3+f.lv,10+2*f.lv][f.g]
  p.vp+=v;log(houses[p.i]+' '+building(f)+' 翻面 ＋'+v+'分')
 }
-function act(p,a,j){
+function act(p,a,j,trial=false){
+ if(!trial)latestMove={...a,i:p.i}
  if(!a.ok)throw Error('funds')
  p.cash-=a.cost;p.spent+=a.cost
  if(a.pts&&p.hand.includes(4))j=p.hand.indexOf(4)
@@ -157,7 +229,7 @@ function act(p,a,j){
  else s.price[g]=Math.min(7,s.price[g]+1)
  }
  let {c,g,id,k,op}=a,f=s.city[id]
- if(a.type==='興建'){f={c,g,lv:1,i:p.i};s.city.push(f)}
+ if(a.type==='興建'){let row=positions(c);let slot=a.slot>=0&&a.slot<4&&!row[a.slot]?a.slot:row.indexOf(null);f={c,g,lv:1,i:p.i,slot};s.city.push(f)}
  if(a.type==='興建'||a.next){
  f.lv=a.next||1;f.flip=false;f.q=g===0?2:1
  if(g===4)flip(f)
@@ -205,7 +277,7 @@ if(m.k!=null&&edges[m.k].some(c=>s.orders.some(o=>o.p===c)))v+=3
 if(m.g===3&&s.city.some(f=>[1,2].includes(f.g)&&!f.flip&&travel(p,f.c).dist[m.c]<Infinity))v+=4
 if(p.d===3){
 let old=structuredClone(s),i=p.i,base=score(p)+tally(p).total
-act(p,m,m.card);let delta=score(p)+tally(p).total-base
+act(p,m,m.card,true);let delta=score(p)+tally(p).total-base
 v+=delta*.55
 if(s.ap&&s.r<24)v+=Math.max(...moves(p).filter(x=>x.ok).map(x=>x.ai))*.36
 if(s.r===24)v=delta*4+m.ai*.15
@@ -214,12 +286,12 @@ s=old;p=s.players[i]
 m.rank=v+Math.random()*[26,10,5,1][p.d]}
 let best=ms.sort((a,b)=>b.rank-a.rank)[0];act(who(),best,best.card>=0?best.card:0)
 }
-const $=id=>document.getElementById(id),app=$('app'),box=$('box'),key='island-merchant-v3',btn=(t,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+t+'</button>',dot=i=>'<span class="dot" style="background:'+colors[i]+'">'+houses[i][0]+'</span>',join=a=>a.join(''),types=['興建','築路','擴廠','生產','出貨','商務'],eff=['採煤','製茶','製糖','築路','出貨','工法','萬用'],evDesc=['本輪沒有額外效果','市場煤價上漲','茶葉收購價上漲','砂糖收購價上漲','每批出貨加 2 元','築路與興建省 2 元','本輪每筆利息 2 元','海外改為加收 4 元']
+const $=id=>document.getElementById(id),app=$('app'),box=$('box'),key='island-merchant-v3',btn=(t,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+t+'</button>',dot=i=>crest(i),join=a=>a.join(''),types=['興建','築路','擴廠','生產','出貨','商務'],eff=['採煤','製茶','製糖','築路','出貨','工法','萬用'],evDesc=['本輪沒有額外效果','市場煤價上漲','茶葉收購價上漲','砂糖收購價上漲','每批出貨加 2 元','築路與興建省 2 元','本輪每筆利息 2 元','海外改為加收 4 元']
 let ds=[-1,1,2],tab=0,city=-1,discard=0,actions=[],undo=[],saving=true,fast=false,timer,playing=false
 try{s=JSON.parse(localStorage.getItem(key))}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{saving=false}}
 function pop(title,body,lock=false){box.innerHTML='<div class="flex spread"><h2>'+title+'</h2>'+(lock?'':btn('×','box.close()','close'))+'</div>'+body;box.oncancel=e=>{if(lock)e.preventDefault()};box.showModal();box.scrollTop=0}
-function home(){dismissFlips();playing=false;clearTimeout(timer);box.close();app.innerHTML=`<section class="cover"><article><span class="seal">臺灣</span><h1>島嶼商路</h1><div class="en">FORMOSA &nbsp; MERCHANTS</div><p>煤炭・茶葉・砂糖</p>${rack(true)}<nav>${s?btn(s.done?'查看終局':'繼續遊戲 · 第 '+s.r+' 輪','resume()','primary'):''}${btn('開始新局','setup()',s?'':'primary')}<div class="flex">${btn('遊戲規則','rules()')+btn('讀取存檔',"$('file').click()")}</div><button onclick="historyBook()">史實原型 · 跨年代改編</button><a href="classic.html" style="background:#fff5dc;color:#164437;padding:5px">茶糖米版</a><a href="industrial.html" style="background:#fff5dc;color:#164437;padding:5px">煤鐵棉版與原存檔</a></nav></article></section>`}
+function home(){sizeWatch.disconnect();latestMove=null;dismissFlips();playing=false;clearTimeout(timer);box.close();app.innerHTML=`<section class="cover"><article><span class="seal">臺灣</span><h1>島嶼商路</h1><div class="en">FORMOSA &nbsp; MERCHANTS</div><p>煤炭・茶葉・砂糖</p>${rack(true)}<nav>${s?btn(s.done?'查看終局':'繼續遊戲 · 第 '+s.r+' 輪','resume()','primary'):''}${btn('開始新局','setup()',s?'':'primary')}<div class="flex">${btn('遊戲規則','rules()')+btn('讀取存檔',"$('file').click()")}</div><button onclick="historyBook()">史實原型 · 跨年代改編</button><a href="classic.html" style="background:#fff5dc;color:#164437;padding:5px">茶糖米版</a><a href="industrial.html" style="background:#fff5dc;color:#164437;padding:5px">煤鐵棉版與原存檔</a></nav></article></section>`}
 function setup(n=ds.length-1){ds.length=n+1;for(let i=1;i<=n;i++)ds[i]??=1
 pop('開設商行',`<p>你經營德記洋行，與電腦商行競爭 24 輪。</p><h3>對手人數</h3><div class="flex">${join([1,2,3].map(i=>btn(i+' 位','setup('+i+')','fill '+(i===n?'on':''))))}</div><h3>對手難度</h3>${join(ds.map((d,i)=>i?`<div class="flex line">${dot(i)}<b class="fill">${houses[i]}</b><select aria-label="${houses[i]}難度" onchange="ds[${i}]=+this.value">${join(levels.map((l,k)=>'<option value="'+k+'" '+(d===k?'selected':'')+'>'+l+'</option>'))}</select></div>`:''))}<small>入門較常嘗試不同路線，一般重視收益，老手會搶訂單與交通要道，大師還會試算下一步。所有人使用相同規則。</small><p>${s?'開新局會取代目前進度。'+btn('先匯出','backup()'):''}</p>${btn('開局營業','fresh(ds);resume()','primary full')}`)}
 function historyBook(){
@@ -230,7 +302,7 @@ pop('臺灣產業原型',`<p>玩家是德記洋行，對手為怡記、和記、
 ['安平港','清代開港後，洋行在此設點貿易。','https://web.tainan.gov.tw/tnanping/cp.aspx?n=20609&s=7242'],
 ['臺灣船渠株式會社','前身為 1919 年創立的基隆船渠會社。','https://art.archives.gov.tw/tw/art/1850.html']
 ].map(([n,t,u],i)=>'<div class="line"><b>'+shops[i]+' · <a target="_blank" rel="noopener" href="'+u+'">'+n+'</a></b><br>'+t+'</div>').join('')}`)}
-function rules(){pop('商行手冊',`<p>點圖板可翻看插畫與選擇興建地點。右上數字是自家持有數，該類全部翻面時換成黃昏圖。點地名再點廠房可查看單座庫存。翻面動畫可在選單關閉。</p><p>兩個時代各 12 輪，每輪每家 2 次行動，花費較少者下輪先動，同額依原順序。最後總分最高者勝，可並列。</p>
+function rules(){pop('商行手冊',`<p>點圖板可翻看插畫與選擇興建地點。右上數字是自家持有數，該類全部翻面時換成黃昏圖。點地名可看四個放置格與相鄰商路，點空格可直接指定位置。點商行徽章所在路段可看路費。翻面動畫可在選單關閉。</p><p>兩個時代各 12 輪，每輪每家 2 次行動，花費較少者下輪先動，同額依原順序。最後總分最高者勝，可並列。</p>
 <h3>第一筆生意</h3>在大稻埕興建製茶廠，築路接淡水。下一輪在淡水建港，再選出貨到德記洋行，同時翻兩塊。也能直接從沿海城市賣到海外。
 <h3>三種貨物，五種產業</h3>
 ${['煤礦坑供應 2 煤。最後一塊用完得 3＋等級分。','製茶廠用 1 煤。每批茶葉數量等於廠級，售出整批得 4＋等級×2 分。','製糖廠用 1 煤。每批砂糖數量等於廠級，售出整批得 4＋等級×2 分。','港口用 1 煤。任何人透過它賣茶或糖，港主得 3 元及 3＋等級分。每次開港接一批。','造船廠用 2 煤。造船當下得 10＋等級×2 分，沒有船隻貨物。'].map((t,i)=>'<div class="line">'+badge({g:i,q:1,i:0})+' '+t+'</div>').join('')}
@@ -253,19 +325,112 @@ function report(p){return `<div class="line">${dot(p.i)} <b>${houses[p.i]} · ${
 function end(){let rank=s.players.slice().sort((a,b)=>score(b)-score(a));pop('終局 · '+(score(rank[0])===score(s.players[0])?'你贏了！':'商行排名'),'<p>勝出商行　'+rank.filter(p=>score(p)===score(rank[0])).map(p=>houses[p.i]).join('、')+'</p>'+rank.map(report).join('')+btn('回到入口','home()','primary full'),true)}
 function step(){clearTimeout(timer);save();render();if(s.done)return end()
 if(s.pause)return pop('水運時代結算','<p>新訂單已到。接下來可以改建鐵路，全程鐵路加 3 分，也能把廠房升到三級。</p>'+s.players.map(report).join('')+btn('進入鐵路時代','box.close();s.pause=false;step()','primary full'),true)
-if(who().i)timer=setTimeout(()=>{if(box.open){step();return}let before=s.log.length;bot(who());if(!fast)showResults(before);if(!s.ap)settle();reset();step()},fast?35:($('turns')?1900:530))}
-function play(i){let m=actions[i];if(who().i||!s.ap||!m.ok)return
-let before=s.log.length;undo.push(structuredClone(s));act(who(),m,m.card>=0?m.card:discard);showResults(before);reset();if(m.type==='興建'&&[1,2].includes(m.g)&&!ports.includes(m.c))tab=1;step()}
+if(who().i)timer=setTimeout(()=>{if(box.open){step();return}let before=s.log.length;bot(who());if(!fast)showResults(before);if(!s.ap)settle();reset();step()},fast?35:($('turns')?2100:530))}
+function play(i,slot=-1){let m=actions[i];if(!m||who().i||!s.ap||!m.ok)return
+let before=s.log.length;undo.push(structuredClone(s));act(who(),{...m,slot},m.card>=0?m.card:discard);showResults(before);reset();if(m.type==='興建'&&[1,2].includes(m.g)&&!ports.includes(m.c))tab=1;step();if(innerWidth<851&&['興建','築路','出貨'].includes(m.type))$('field').scrollIntoView({block:'nearest'})}
 function back(){dismissFlips();if(undo.length){s=undo.pop();reset();step()}}
 function pass(){if(s.ap||who().i)return;undo=[];settle();reset();step();scrollTo(0,0)}
 function select(c){filterG=-1;city=city===c?-1:c;tab=0;render();if(innerWidth<851)$('panel').scrollIntoView({block:'start'})}
 function change(t){filterG=-1;tab=t;city=-1;render()}
-function map(){return `<div class="map"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${join(edges.map(([a,b],k)=>{let l=s.roads[k],u=xy[a],v=xy[b],line=(color,w,d='')=>'<line x1="'+u[0]+'" y1="'+u[1]+'" x2="'+v[0]+'" y2="'+v[1]+'" stroke="'+color+'" stroke-width="'+w+'" vector-effect="non-scaling-stroke" stroke-dasharray="'+d+'"/>';return l?line('#fff4ce',l.lv*3+4)+line(colors[l.i],l.lv*3+1)+(l.lv===2?line('#ffefd5',2,'3 4'):''):line('#fff7df',4)+line('#5e442d',2,'6 4')}))}</svg>${join(names.map((n,i)=>`<button class="loc ${ports.includes(i)?'port':''} ${city===i?'sel':''}" style="left:${xy[i][0]}%;top:${xy[i][1]}%" onclick="select(${i})">${n}${ports.includes(i)?' ⚓':''}<div class="tiles">${s.city.filter(f=>f.c===i).map(badge).join('')}</div></button>`))}</div>`}
+const herald=['茶枝','雙帆','山岳','旭日']
+const devices=[
+'<path d="M18 30Q19 13 28 8M19 23Q12 24 9 15Q17 14 19 23ZM21 17Q17 11 22 7Q27 11 21 17ZM20 25Q23 16 31 17Q30 26 20 25Z"/>',
+'<path d="M7 25H33L28 30H12ZM19 8V22H9Q17 16 19 8ZM22 10L31 22H22Z"/>',
+'<path d="M5 27L14 12L18 18L23 8L35 27ZM19 21L23 18L27 21L23 14Z" fill-rule="evenodd"/><circle cx="12" cy="10" r="2"/>',
+'<circle cx="20" cy="18" r="7"/><path d="M8 26H32M12 30H28M20 6V8M9 18H6M31 18H34M10 9L12 11M30 9L28 11" fill="none" stroke-width="2.4"/>']
+function crest(i){
+return `<span class="crest" title="${houses[i]} · ${herald[i]}" aria-label="${houses[i]}的${herald[i]}徽章"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="${colors[i]}" stroke="#472d16" stroke-width="1.5"/><circle cx="20" cy="20" r="17" fill="none" stroke="#ffe4a1" stroke-width="1.5"/><g stroke="#fff0b8" fill="#fff0b8" stroke-linejoin="round" stroke-linecap="round">${devices[i]}</g></svg></span>`}
+let latestMove=null,zoomBoard=false
+function positions(c){
+ let row=Array(4).fill(null)
+ for(let f of s.city.filter(f=>f.c===c)){
+ let k=Number.isInteger(f.slot)&&f.slot>=0&&f.slot<4&&!row[f.slot]?f.slot:row.indexOf(null)
+ if(k>=0)row[k]=f
+ }return row
+}
+function pickPlot(c,j){
+ if(who().i||!s.ap||s.done)return
+ let ms=moves(who()).filter(m=>m.type==='興建'&&m.c===c)
+ if(!ms.length){town(c);return}
+ city=c;filterG=-1;tab=0;render()
+ pop(names[c]+' · 第 '+(j+1)+' 格','<p>挑選要興建的產業，費用已包含用煤及手牌折扣。</p>'+actions.map((m,i)=>actionButton(m,i,j)).join('')+btn('查看城市','town('+c+')','full'))
+}
+function town(c){
+ let r=positions(c),can=!who().i&&s.ap&&!s.done,ms=can?moves(who()):[],build=ms.some(m=>m.type==='興建'&&m.c===c)
+ pop(names[c]+(ports.includes(c)?' · 沿海':' · 內陸'),`<small>已使用 ${r.filter(Boolean).length} / 4 格。每家洋行最多兩座，同城不能重複興建同一產業。</small>
+ <div class="plots">${r.map((f,j)=>f?siteRow(f):'<button class="vacant" '+(build?'':'disabled')+' onclick="pickPlot('+c+','+j+')">第 '+(j+1)+' 格 · '+(build?'興建':'空地')+'</button>').join('')}</div>
+ ${can&&!build?'<p>本城已無符合條件的建地。</p>':''}
+ <h3>相鄰商路</h3>${edges.map((e,k)=>{if(!e.includes(c))return '';let l=s.roads[k];return btn((l?crest(l.i):'')+names[e.find(v=>v!==c)]+'　'+(l?houses[l.i]+(l.lv===1?' · 水路':' · 鐵路'):'尚未開通'),'roadInfo('+k+')','roadChoice')}).join('')}`)
+}
+function roadInfo(k){
+ let e=edges[k],l=s.roads[k],a=!who().i&&s.ap?moves(who()).find(m=>m.k===k):null
+ let info=l?crest(l.i)+' '+houses[l.i]+' · '+(l.lv===1?'水路':'鐵路')+'<p>其他商行每次通行支付 '+2*l.lv+' 元。</p>':'<p>此段尚未開通。</p>'
+ if(a){tab=1;city=-1;filterG=-1;render();info+=actionButton(a,actions.findIndex(x=>x.k===k))}
+ else if(!l)info+='<small>需從自家據點或已有路線延伸，並在自己的行動時間興建。</small>'
+ pop(e.map(i=>names[i]).join(' ─ '),info)
+}
+function guideBoard(){
+ pop('輿圖圖例',`<p>點空格即可選擇建築。點已放置的圖板可查庫存、等級和持有人，點地名可看整座城市和相鄰商路。</p>
+ <p>虛線代表待建路段。藍色水道與雙軌鐵路中央的徽章標示持有人，點路段可查費用或施工。</p>
+ <p>紅帆船標示海運。出貨時，貨物沿實際路線運往指定港市，再由帆船出港。船隻僅顯示運輸，不另計庫存。</p>
+ <p>建築框色代表商行，數字是庫存，✓ 代表已翻面。以下徽章為遊戲原創。</p>
+ ${houses.map((n,i)=>'<div class="flex line">'+crest(i)+'<b>'+n+'</b>　'+herald[i]+'</div>').join('')}`)
+}
+function actionButton(m,i,slot=-1){
+return `<button class="action" ${m.ok?'':'disabled'} onclick="box.close();play(${i},${slot})">${m.g!=null?'<span class="thumb">'+art(m.g)+'</span>':''}<b>${m.cost?m.cost+' 元':''}</b>${m.title}<small>${m.desc}</small><small>${m.pts&&s.players[0].hand.includes(4)?'商船加成已計入':m.card>=0?'使用'+cards[s.players[0].hand[m.card]]+'，已折 2 元':'棄 '+cards[s.players[0].hand[discard]]}${m.ok?'':' · 現金不足'}</small></button>`
+}
+function townToken(c){
+ let r=positions(c),port=ports.includes(c)
+ return `<div class="settlement ${port?'coast':''} ${city===c?'chosen':''}" style="left:${xy[c][0]}%;top:${xy[c][1]}%">
+ <button class="cityName" onclick="town(${c})" aria-label="${names[c]}城市詳情">${port?'<span class="anchor">⚓︎</span>':''}${names[c]}</button>
+ <div class="sockets">${r.map((f,j)=>{
+ if(!f)return '<button class="socket blank" aria-label="'+names[c]+'第'+(j+1)+'格興建" onclick="pickPlot('+c+','+j+')" '+(who().i||!s.ap?'disabled':'')+'>＋</button>'
+ let status=f.flip?'✓':f.g===0?f.q:f.g<3?f.lv:''
+ return `<button class="socket built" style="--house:${colors[f.i]}" aria-label="${names[c]}第${j+1}格${houses[f.i]}${shops[f.g]}" onclick="inspectBoard(${f.g},${s.city.indexOf(f)})">${art(f.g,f.flip)}<span class="tinyMark">${short[f.g]}${status}</span>${crest(f.i)}</button>`
+ }).join('')}</div></div>`
+}
+function toggleMap(){zoomBoard=!zoomBoard;let w=$('pan');w.classList.toggle('zoom',zoomBoard);$('magnify').textContent=zoomBoard?'縮回全圖':'放大地圖';drawLinks()}
+function map(){
+return `<div class="case"><div class="pan ${zoomBoard?'zoom':''}" id="pan"><div class="map" id="field">
+<div id="links"></div><span class="moored" aria-hidden="true"></span>
+${names.map((_,i)=>townToken(i)).join('')}</div></div>
+<div class="keybar"><span class="samples"><i></i>水路　<i class="ties"></i>鐵路</span><button onclick="guideBoard()">圖例</button><button id="magnify" onclick="toggleMap()">${zoomBoard?'縮回全圖':'放大地圖'}</button></div></div>`}
+function drawLinks(){
+ let field=$('field');if(!field)return
+ let w=field.clientWidth,h=field.clientHeight
+ $('links').innerHTML=edges.map(([a,b],k)=>{
+ let l=s.roads[k],dx=(xy[b][0]-xy[a][0])*w/100,dy=(xy[b][1]-xy[a][1])*h/100,len=Math.hypot(dx,dy),angle=Math.atan2(dy,dx)
+ let t=l?l.lv===2?'rail':'canal':'plan'
+ return `<button class="route ${t}" aria-label="${names[a]}至${names[b]}${l?houses[l.i]+(l.lv===1?'水路':'鐵路'):'待建商路'}" onclick="roadInfo(${k})" style="--owner:${l?colors[l.i]:'#a47236'};left:${xy[a][0]}%;top:${xy[a][1]}%;width:${len}px;--theta:${angle}rad"><i></i>${l?'<span class="routeSeal">'+crest(l.i)+'</span>':''}</button>`
+ }).join('')
+}
+const sizeWatch=new ResizeObserver(drawLinks)
+function startField(){
+ sizeWatch.disconnect();let m=$('field');if(!m)return
+ drawLinks();sizeWatch.observe(m)
+ let a=latestMove;latestMove=null
+ if(!a||a.type!=='出貨'||(a.i&&fast))return
+ if(zoomBoard)$('pan').scrollTo(m.clientWidth*xy[a.b][0]/100-$('pan').clientWidth/2,m.clientHeight*xy[a.b][1]/100-$('pan').clientHeight/2)
+ let path=[a.c];for(let k of a.path)path.push(edges[k].find(v=>v!==path[path.length-1]))
+ let pt=i=>({left:xy[i][0]+'%',top:xy[i][1]+'%'})
+ let ship=document.createElement('div');ship.className='sailing'
+ ship.innerHTML='<span>'+crest(a.i)+goods[a.g]+' · '+names[a.b]+'</span>'
+ m.append(ship);let end=pt(a.b),dest={left:(a.b===2?98:a.b===11?93:2)+'%',top:(a.b===2?3:a.b===11?96:Math.max(5,xy[a.b][1]-9))+'%'}
+ let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+ let dur=reduced?0:Math.min(1600,450*(path.length-1))
+ if(dur){
+ let cargo=document.createElement('span');cargo.className='parcel';cargo.innerHTML=crest(a.i)+cubes(a.g,1);m.append(cargo)
+ cargo.animate(path.map(pt),{duration:dur,easing:'ease-in-out'}).onfinish=()=>cargo.remove()
+ }
+ ship.animate([{...end,opacity:0},{...end,opacity:1,offset:.15},{...(reduced?end:dest),opacity:0}],{delay:dur,duration:1350,fill:'both'}).onfinish=()=>ship.remove()
+}
+
 
 function render(){
+let previousPan=[$("pan")?.scrollLeft||0,$("pan")?.scrollTop||0]
 let p=s.players[0],busy=who().i,ms=moves(p)
 actions=ms.filter(a=>a.type===types[tab]&&(filterG===-1||a.g===filterG)&&(city<0||a.c===city||a.b===city||edges[a.k]?.includes(city))).sort((a,b)=>a.pts?b.pts-a.pts||b.gain-a.gain:a.cost-b.cost)
-let hint=!own(p).length?'點圖板選產業，試試大稻埕製茶廠，再築路至淡水。':!ms.some(m=>m.pts)?'煤用完即翻面。茶或糖須送到沿海。✓ 可擴廠，滿級後選生產。':'出貨優先列出高分選項，淨收已扣運費與路費。'
+let hint=!own(p).length?'點地圖上的 ＋ 興建。試試大稻埕製茶廠，再接淡水。':!ms.some(m=>m.pts)?'煤用完即翻面。茶或糖須送到沿海。✓ 可擴廠，滿級後選生產。':'出貨優先列出高分選項，淨收已扣運費與路費。'
 app.innerHTML=`<header class="flex spread"><strong class="serif">島嶼商路</strong><b>${era()===1?'水運':'鐵路'} · 第 ${s.r} / 24 輪</b><div class="flex">${btn('帳冊','ledger()')+btn('規則','rules()')+btn('選單','menu()')}</div></header>
 <div class="game"><section>${map()}${rack()}<div class="players">${join(s.order.map(i=>btn(dot(i)+' '+(i?houses[i]:'你')+' '+score(s.players[i])+'分','ledger()')))}</div>
 <div class="flex spread under"><span>手牌 · 點選備用棄牌</span><span>✓ 已翻面・⚓ 沿海</span></div>
@@ -280,8 +445,8 @@ ${busy||!s.ap?(busy?'':btn('結束回合','pass()','primary full'))+'<h3>最新�
 ${filterG>=0&&city<0?'<div class="flex spread"><b>'+shops[filterG]+' · 興建地點</b>'+btn('全部產業','change(0)')+'</div>':''}
 ${city>=0?'<div class="flex spread"><b>'+names[city]+'</b>'+btn('看全部','change(tab)')+'</div>'+s.city.filter(f=>f.c===city).map(siteRow).join(''):''}
 <div class="hint">${tab===5?'借款會累積利息，終局每筆未還扣 10 分。':hint}</div>
-<div class="actions">${actions.map((m,i)=>`<button class="action" ${m.ok?'':'disabled'} onclick="play(${i})">${m.g!=null?'<span class="thumb">'+art(m.g)+'</span>':''}<b>${m.cost?m.cost+' 元':''}</b>${m.title}<small>${m.desc}</small><small>${m.pts&&p.hand.includes(4)?'商船加成已計入':m.card>=0?'使用'+cards[p.hand[m.card]]+'，已折 2 元':'棄 '+cards[p.hand[discard]]}${m.ok?'':' · 現金不足'}</small></button>`).join('')||'<p>'+['這裡沒有空位，請改選其他城市。','要從自家據點延伸。鐵路時代可改建水路。','目前沒有可升級的廠房。','已翻面且當期滿級才能再營運。','茶廠或糖廠須有貨並接通沿海城市。'][tab]+'</p>'}</div><small>${s.log[0]||'點地名可篩選，點行動類別可看全部。'}</small>`}
-</section></div>`}
+<div class="actions">${actions.map((m,i)=>`<button class="action" ${m.ok?'':'disabled'} onclick="play(${i})">${m.g!=null?'<span class="thumb">'+art(m.g)+'</span>':''}<b>${m.cost?m.cost+' 元':''}</b>${m.title}<small>${m.desc}</small><small>${m.pts&&p.hand.includes(4)?'商船加成已計入':m.card>=0?'使用'+cards[p.hand[m.card]]+'，已折 2 元':'棄 '+cards[p.hand[discard]]}${m.ok?'':' · 現金不足'}</small></button>`).join('')||'<p>'+['這裡沒有空位，請改選其他城市。','要從自家據點延伸。鐵路時代可改建水路。','目前沒有可升級的廠房。','已翻面且當期滿級才能再營運。','茶廠或糖廠須有貨並接通沿海城市。'][tab]+'</p>'}</div><small>${s.log[0]||'點地名查看據點，點空格指定建築位置。'}</small>`}
+</section></div>`;startField();if(zoomBoard)$("pan").scrollTo(...previousPan)}
 let filterG=-1,showFlips=true,noticeTimer
 const conditions=['最後一塊煤被用完','整批茶葉售往港口或海外','整批砂糖售往港口或海外','任一家洋行透過這座港口售茶或糖','造船完工當下'],finish=['煤礦出清','茶葉裝船','砂糖裝船','貨船離港','新船下水']
 const points=(g,l)=>[3+l,4+2*l,4+2*l,3+l,10+2*l][g]
@@ -327,7 +492,7 @@ function showResults(start){
  }
  if(!tiles.length)return
  dismissFlips()
- let msg=document.createElement('div');msg.id='turns';msg.setAttribute('role','status');msg.innerHTML=tiles.join('');document.body.append(msg)
+ let msg=document.createElement('div');msg.id='turns';if(latestMove?.type==='出貨')msg.classList.add('afterSailing');msg.setAttribute('role','status');msg.innerHTML=tiles.join('');document.body.append(msg)
  noticeTimer=setTimeout(dismissFlips,1900)
 }
 document.addEventListener('pointerdown',dismissFlips)
