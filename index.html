@@ -14,12 +14,12 @@ header{color:var(--paper);padding:10px 1vw;max-width:1550px;margin:auto}header b
 .cube:after{background:linear-gradient(90deg,var(--face) 50%,var(--side) 50%);clip-path:polygon(0 23%,50% 48%,100% 23%,100% 74%,50% 100%,0 74%)}
 .market .cube,.stocks .cube{width:20px;height:20px;margin:0 4px 0 0}
 .tiles .cube{width:12px;height:12px;margin:0 2px 0 0}
-.etch{display:block;background-image:url(day.webp);background-size:300% 200%;background-position:var(--x) var(--y);background-repeat:no-repeat;aspect-ratio:1;border-radius:4px}
-.night{background-image:url(dusk.webp)}
+.etch{display:block;background:var(--model) center/contain no-repeat,radial-gradient(ellipse at 50% 38%,#fff9dc,#eacd8f);aspect-ratio:1;border-radius:4px}
+
 .rack{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:9px 0}
 .rack button{position:relative;overflow:hidden;padding:3px;border:1px solid #d6b364;box-shadow:0 3px 4px #051f1c50;background:#f4dea6;color:#183e37;transition:translate .2s}
 .rack button:hover{translate:0 -2px}
-.rack button .etch{width:100%;aspect-ratio:auto;height:clamp(68px,7vw,103px);background-size:300% auto}
+.rack button .etch{width:100%;aspect-ratio:auto;height:clamp(68px,7vw,103px);}
 .rack button strong{display:block;letter-spacing:.08em;padding:3px 0 1px}
 .rack em{position:absolute;right:6px;top:6px;border-radius:3px;color:#fff4d2;background:#103832ed;padding:0 5px;font:700 14px/1.65 system-ui;border:1px solid #e5c17f}
 .rack button.chosen{background:#f6ba51;outline:2px solid #ffc457}
@@ -58,12 +58,12 @@ header{color:var(--paper);padding:10px 1vw;max-width:1550px;margin:auto}header b
 
 .cube.g1{--top:#cce583;--face:#81ab43;--side:#456f2a}
 .cube.g2{--top:#fffde5;--face:#f7e0ab;--side:#c79854}
-.etch.crop{background-image:url(tea.webp);background-size:200% 200%;background-position:0 0}
-.etch.crop2{background-position:100% 0}
-.etch.crop1.night{background-position:0 100%}
-.etch.crop2.night{background-position:100% 100%}
-.rack button .etch.crop{background-size:200% 200%}
-.rack button .etch:not(.crop){background-size:300% 200%}
+
+
+
+
+
+
 .cover nav{gap:8px}
 @media(max-width:850px){}
 .case{border:3px solid #80512f;outline:1px solid #dfb875;background:linear-gradient(95deg,#402617,#77431d 50%,#422716);border-radius:7px;box-shadow:inset 0 0 0 1px #f9d791,0 5px 10px #05171188;padding:5px 5px 0}
@@ -217,6 +217,15 @@ dialog.folioDesk{max-width:calc(100vw - 6px);width:calc(100vw - 8px);max-height:
 .cover h1{padding-left:.06em}
 @media(max-width:850px){.cover{padding:30px 6vw;background:radial-gradient(ellipse 76% 52% at center,#fff4d4fa 12%,#fff1d1e8 53%,transparent 100%),var(--art) 59% center/cover}}
 @media(max-height:740px){.cover{padding-block:27px}.cover h1{font-size:clamp(42px,12vw,64px);margin-top:8px}.cover p{margin:4px 0}.cover .rack{max-width:295px;margin-top:8px}.cover nav{gap:6px;margin-top:9px}.cover nav button{padding-block:9px}}
+
+.etch.night{background:var(--model) center/contain no-repeat,radial-gradient(ellipse at 50% 53%,#ffcc81,#82524b 68%,#353044)}
+.folio .etch{box-shadow:inset 0 0 0 1px #7b532967}
+.folio .etch:not(.night){background-position:50% 52%,center}
+.cover .etch,.built .etch,.shelf .etch,.thumb .etch,.sitePiece .etch,.cityslot .etch{background-size:114% auto,cover}
+.built .etch{background-size:auto 113%,cover}
+@media(max-width:850px) and (orientation:portrait){
+.cover,.case .map{--art:url(map-tall.webp)}
+}
 </style><main id="app"></main><dialog id="box"></dialog><input type=file accept=".json" id="file" hidden><script>
 const names='淡水 大稻埕 基隆 新竹 苗栗 鹿港 臺中 埔里 嘉義 安平 臺南 打狗'.split(' '),xy=[[16,10],[50,11],[84,10],[33,29],[67,29],[15,48],[49,48],[84,48],[60,68],[16,68],[35,88],[79,89]],ports=[0,2,5,9,11],edges='01 12 03 13 14 24 34 35 36 46 47 56 58 59 67 68 78 89 8a 8b 9a ab'.split(' ').map(x=>[...x].map(y=>parseInt(y,16))),goods=['煤炭','茶葉','砂糖'],shops=['煤礦坑','製茶廠','製糖廠','港口','造船廠'],cards=['礦契','茶契','糖契','路權','商船','銀票','通行帖'],levels=['入門','一般','老手','大師'],colors=['#137264','#b64432','#465ba3','#945291'],houses=['德記洋行','怡記洋行','和記洋行','東興洋行'],events=['風平浪靜','煤荒','茶價上揚','糖市熱絡','航運補貼','工程補貼','銀行緊縮','海外旺季'],pick=n=>Math.floor(Math.random()*n),sum=a=>a.reduce((x,y)=>x+y,0),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),shuffle=a=>{for(let i=a.length-1;i;i--){let j=pick(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 let s
@@ -636,7 +645,8 @@ ${city>=0?'<div class="flex spread"><b>'+names[city]+'</b>'+btn('看全部','cha
 let filterG=-1,showFlips=true,noticeTimer
 const conditions=['最後一塊煤被用完','整批茶葉售往港口或海外','整批砂糖售往港口或海外','任一家洋行透過這座港口售茶或糖','造船完工當下'],finish=['煤礦出清','茶葉裝船','砂糖裝船','貨船離港','新船下水']
 const points=(g,l)=>[3+l,4+2*l,4+2*l,3+l,10+2*l][g]
-const art=(g,rev=false,inner='')=>'<span class="etch '+([1,2].includes(g)?'crop crop'+g+' ':'')+(rev?'night':'')+'" style="--x:'+([0,50,100][g%3])+'%;--y:'+(g>2?100:0)+'%">'+inner+'</span>'
+const models=['coal','tea','sugar','port','shipyard']
+const art=(g,rev=false,inner='')=>`<span class="etch ${rev?'night':''}" style="--model:url(art/${models[g]}-${rev?'back':'front'}.webp)">${inner}</span>`
 const cubes=(g,n)=>Array.from({length:n},()=>'<i class="cube g'+g+'" aria-hidden="true"></i>').join('')
 function rack(guide=false){
 return '<div class="rack" aria-label="五種產業圖板">'+shops.map((name,g)=>{
