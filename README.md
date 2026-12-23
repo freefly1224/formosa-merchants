@@ -1,7 +1,9 @@
 # 島嶼商路
 
-[進入工業版](https://freefly1224.github.io/formosa-merchants/) · [舊版茶糖米與原存檔](https://freefly1224.github.io/formosa-merchants/classic.html)
+[開始遊戲](https://freefly1224.github.io/formosa-merchants/) · [煤鐵棉版](https://freefly1224.github.io/formosa-merchants/industrial.html) · [茶糖米版](https://freefly1224.github.io/formosa-merchants/classic.html)
 
-以安平洋行與跨年代臺灣產業為靈感的遊戲改編，商號經營關係、分廠配置及經濟數值皆為虛構。開啟遊戲的「史實原型」可看史料。三種貨物為煤炭、鋼鐵與棉花，產業包含煤礦坑、煉鐵廠、棉花廠、港口與造船廠。
+這款台灣產業策略遊戲改編自不同年代的產業史。地點配置、商號投資、成本、產量與計分均為遊戲設定。遊戲內的「史實原型」列有史料連結。
 
-進度保存在本機瀏覽器，兩版各自存檔，換裝置前請匯出備份。
+- 五種圖板分別是煤礦坑、製茶廠、製糖廠、港口和造船廠。點圖板可看正反面與用料。翻看插畫不會觸發得分。
+- 煤炭用於建設和生產。茶葉與砂糖分開計價，透過港口或海外市場銷售。點城市可查看當地各商行的圖板。
+- 各版進度分別保存在這台裝置的瀏覽器。換裝置前，請從選單匯出存檔，到相同版本匯入。

@@ -1,0 +1,223 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>島嶼商路｜臺灣產業策略桌遊</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#153934;color:#203c35;font:16px/1.55 system-ui,sans-serif;--paper:#fff6df;--gold:#d7b16c;--green:#134e43;--art:url(map.webp)}h1,h2,h3,.serif,button,select{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;font-weight:800}button,select{color:inherit;background:var(--paper);border:1px solid #ad9466;border-radius:5px;cursor:pointer;padding:10px;font-size:16px;touch-action:manipulation}button:hover{filter:brightness(.94)}button:active{transform:translateY(1px)}button:disabled{opacity:.55;cursor:default}.primary,.on{background:var(--green);color:#fff6df}.primary{box-shadow:inset 0 0 0 3px var(--green),inset 0 0 0 4px var(--gold);padding:14px 24px;letter-spacing:3px;font-size:18px}.flex{display:flex;align-items:center;gap:8px}.spread{justify-content:space-between}.wrap{flex-wrap:wrap}.fill{flex:1}.full{width:100%}
+.cover{min-height:100svh;background:linear-gradient(90deg,#fff2d0 0%,#fff2d0f5 18%,#fff2d0b8 34%,transparent 63%),var(--art) center/cover;display:flex;align-items:center;padding:7vw;position:relative}.cover:after{content:"";inset:14px;position:absolute;border:4px double #ab813e;pointer-events:none}.cover article{width:min(430px,100%);text-align:center}.seal{background:#ae3726;color:#fff1cf;display:inline-block;font: bold 18px serif;padding:6px;outline:1px solid #ad3726;outline-offset:2px;border-radius:2px;transform:rotate(-4deg);letter-spacing:3px}.cover h1{font-size:clamp(48px,7vw,96px);letter-spacing:.06em;margin:18px 0 0;line-height:1.25;text-shadow:1px 2px #ffedbc;white-space:nowrap}.en{letter-spacing:.24em;font:bold 14px Georgia;color:#804526}.cover nav{display:grid;gap:12px;max-width:310px;margin:35px auto 0}.cover nav button{flex:1}.cover nav>.primary{font-size:21px}.cover p{font-weight:bold;letter-spacing:2px}.paper,dialog{background:linear-gradient(120deg,#fff9e9,#f4e5be);border:1px solid var(--gold);border-radius:7px}.paper{padding:14px}dialog{width:min(510px,94vw);color:inherit;max-height:90svh;padding:22px;box-shadow:0 18px 65px #0006}dialog::backdrop{background:#081d1bd1}h2,h3,p{margin:8px 0}h3{color:#8e3f26}.line{border-top:1px solid #b19a6c80;padding:11px 0}.close{padding:4px 12px;font-size:21px}.dot{display:inline-grid;place-items:center;color:white;width:32px;height:32px;border-radius:50%;font:bold 18px serif;box-shadow:inset 0 0 0 2px #ffffff55}
+header{color:var(--paper);padding:10px 1vw;max-width:1550px;margin:auto}header button{background:transparent;padding:7px 11px}header strong{font-size:22px;letter-spacing:3px}.game{max-width:1550px;margin:auto;display:grid;grid-template-columns: minmax(0,1fr) clamp(330px,30vw,430px);padding:0 1vw 12px;gap:12px}.map{height:clamp(500px,calc(100svh - 233px),880px);background:var(--art) center/100% 100%;position:relative;border:3px double var(--gold);border-radius:6px;isolation:isolate}.map svg{position:absolute;width:100%;height:100%}.loc{position:absolute;translate:-50% -50%;padding:5px 9px;line-height:1.3;white-space:nowrap;border:2px solid #674825;box-shadow:0 3px 6px #0005;border-radius:4px}.port{color:#fff5d4;background:#173a42;border-color:#ead399}.loc.sel{outline:4px solid #f4a837;z-index:3}.loc small{display:block}.tile{display:inline-block;padding:2px 4px;color:white;font-size:14px;border-radius:2px;margin:1px}.players{color:#fff3d6;display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.players button{flex:1;padding:6px;background:#214a43;border-color:#b6995f88;white-space:nowrap}.cards{display:flex;gap:6px}.cards button{flex:1;min-width:0;padding:7px 0;font-size:16px;border-bottom:4px solid #b89355}.cards .on{border-color:#eeb749}.cards small{display:block;font-size:12px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 0}.tabs button{padding:8px 0}.market{background:#173e38;color:#ffecca;border-radius:4px;padding:9px}.market b{color:#ffcf72;font: bold 20px Georgia}.actions{overflow-y:auto;max-height:clamp(240px,calc(100svh - 525px),710px)}.action{display:block;text-align:left;width:100%;margin-bottom:6px;padding:10px}.action b{float:right;color:#933e27}.action small,small{font:14px/1.5 system-ui}.action small{display:block;margin-top:3px}.hint{padding:9px;background:#e8d7ab;border-left:3px solid #ab462a;margin:8px 0;font-size:14px}.row{margin:10px 0}.under{color:var(--paper);font-size:14px;padding:8px 0}.under button{padding:5px 9px}.price{font-weight:700;color:#953a21}select{padding:8px 28px 8px 12px;appearance:none;background:linear-gradient(45deg,transparent 50%,#685035 50%) right 14px center/5px 5px no-repeat,linear-gradient(135deg,#685035 50%,transparent 50%) right 9px center/5px 5px no-repeat,var(--paper)}
+@media(max-width:850px){.game{display:block;padding:0 8px 12px}.cover{background:linear-gradient(#fff1cfe8 5%,#ffefcbcd 41%,transparent 79%),var(--art) 59% center/cover;justify-content:center;align-items:start;padding-top:10svh}.cover h1{font-size:clamp(45px,14vw,79px)}.cover nav{margin-top:20px}.map{height:clamp(365px,87vw,520px)}.loc{font-size:14px;padding:5px 4px}.tile{font-size:12px;padding:2px}.loc small{font-size:12px}.players{gap:3px}.players button{font-size:14px;padding:4px}.players .dot{width:22px;height:22px;font-size:14px}.actions{max-height:none}.paper{padding:10px}header{padding:8px}header strong{display:none}header button{font-size:14px;padding:7px}header .flex{gap:4px}.under{font-size:13px}.cards button{padding:4px 0}.tabs{grid-template-columns:repeat(6,1fr)}.tabs button{font-size:14px}.cover:after{inset:8px}}
+.cube{display:inline-block;width:10px;height:10px;border:1px solid #fff8;box-shadow:inset -2px -2px #0003;margin-right:3px}.g0{background:#151515}.g1{background:#f48b2e}.g2{background:#fff}.tiles{display:grid;grid-template-columns:auto auto}.tile{font-size:13px;padding:3px}.loc{padding:4px}.cover nav{margin-top:17px}.cover a{border-radius:4px}.paper .line{padding:6px 0}.players button{white-space:normal}a{color:#126453}
+@media(max-width:850px){.map{height:clamp(440px,100vw,570px)}.tile{font-size:12px;padding:1px}.tile i{display:none}.loc{font-size:13px}.players button{min-width:40%}.cover{padding-top:6svh}.cover article{max-width:100%}.cover p{font-size:16px}.cover nav{max-width:275px}}
+</style><main id="app"></main><dialog id="box"></dialog><input type=file accept=".json" id="file" hidden><script>
+const names='淡水 大稻埕 基隆 新竹 苗栗 鹿港 臺中 埔里 嘉義 安平 臺南 打狗'.split(' '),xy=[[24,11],[51,15],[78,9],[32,29],[60,31],[18,47],[42,47],[73,50],[52,65],[19,71],[34,84],[65,88]],ports=[0,2,5,9,11],edges='01 12 03 13 14 24 34 35 36 46 47 56 58 59 67 68 78 89 8a 8b 9a ab'.split(' ').map(x=>[...x].map(y=>parseInt(y,16))),goods=['煤炭','鋼鐵','棉花'],shops=['煤礦坑','煉鐵廠','棉花廠','港口','造船廠'],cards=['礦契','鐵契','棉契','路權','商船','銀票','通行帖'],levels=['入門','一般','老手','大師'],colors=['#137264','#b64432','#465ba3','#945291'],houses=['德記洋行','怡記洋行','和記洋行','東興洋行'],events=['風平浪靜','煤荒','鋼價上揚','棉市熱絡','航運補貼','工程補貼','銀行緊縮','海外旺季'],pick=n=>Math.floor(Math.random()*n),sum=a=>a.reduce((x,y)=>x+y,0),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),shuffle=a=>{for(let i=a.length-1;i;i--){let j=pick(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+let s
+function draw(){if(!s.deck.length)s.deck=shuffle(Array.from({length:39},(_,i)=>i%13===12?6:i%13%6));return s.deck.pop()}
+function contract(first=false){return {g:2,n:1+pick(2),p:ports[pick(5)]}}
+function fresh(ds){
+s={version:2,r:1,ev:0,next:1+pick(7),deck:[],city:[],roads:{},price:[3,4,9],orders:Array.from({length:4},()=>contract(true)),log:[],order:ds.map((_,i)=>i),turn:0,ap:2,done:false,players:ds.map((d,i)=>({i,d,cash:36,debt:0,hand:[],vp:0,sold:[0,0,0],spent:0,contracts:0,tech:0,bonus:[],income:2}))}
+for(let p of s.players)p.hand=[2,3,4,draw(),draw()]
+}
+const era=()=>s.r>12?2:1,who=()=>s.players[s.order[s.turn]],own=p=>s.city.filter(f=>f.i===p.i),links=p=>Object.keys(s.roads).filter(k=>s.roads[k].i===p.i).map(Number),log=t=>s.log.unshift('第'+s.r+'輪・'+t)
+function travel(p,start){
+let dist=names.map(()=>Infinity),paths=names.map(()=>[]),seen=new Set;dist[start]=0
+for(let n=0;n<12;n++){
+let a=dist.reduce((m,d,i)=>!seen.has(i)&&d<(dist[m]??Infinity)?i:m,-1);if(a<0)break;seen.add(a)
+for(let k in s.roads){let e=edges[k];if(!e.includes(a))continue;let b=e.find(v=>v!==a),l=s.roads[k],d=dist[a]+(l.i===p.i?0:l.lv*2)+.01;if(d<dist[b]){dist[b]=d;paths[b]=paths[a].concat(+k)}}
+}return {dist,paths}}
+const prototypes=['八斗子清國井','中鋼一號高爐','臺南紡織','安平港','臺灣船渠'],short=['煤','鐵','棉','港','船'],need=[[],[0],[0,1],[1],[0,0,1,1]],titles=['採煤','煉鐵','紡棉','開港','造船']
+function building(f){return names[f.c]+'・'+shops[f.g]}
+function moves(p){
+ let ms=[],mine=own(p),net=new Set([...mine.map(f=>f.c),...links(p).flatMap(k=>edges[k])])
+ let supply=[0,1].map(g=>s.city.map((f,id)=>({f,id})).filter(z=>z.f.g===g&&z.f.q).sort((a,b)=>(b.f.i===p.i)-(a.f.i===p.i)||a.f.q-b.f.q).flatMap(z=>Array(z.f.q).fill(z.id)))
+ function add(type,title,desc,base,card,data,ai,requirements=[]){
+ let j=card<0?-1:p.hand.indexOf(card);if(card>=0&&j<0)j=p.hand.indexOf(6)
+ let pool=supply.map(x=>x.slice()),mat=[],cost=base,preview=[],extra=0
+ for(let g of requirements){let id=pool[g].shift(),f=s.city[id],v=f?(f.i===p.i?0:2):s.price[g];mat.push({g,id,v});cost+=v
+ preview.push(short[g]+'・'+(f?houses[f.i][0]+names[f.c]:'市價')+v)
+ if(f&&f.i===p.i)extra+=2}
+ cost=Math.max(0,cost-(j>=0?2:0)-(s.ev===5&&['築路','興建','擴廠'].includes(type)?2:0))
+ ms.push({type,title,desc:desc+(preview.length?'｜用料 '+preview.join('、'):''),cost,card:j,mat,...data,ai:ai+extra+(j>=0?1:0)-cost*.27,ok:p.cash>=cost})
+ }
+ for(let c=0;c<12;c++){
+ let here=s.city.filter(f=>f.c===c)
+ if(here.length>=4||mine.filter(f=>f.c===c).length>=2)continue
+ for(let g of (ports.includes(c)?[0,1,3,4]:[0,1,2])){
+ if(mine.some(f=>f.c===c&&f.g===g))continue
+ let aligned=[2,11,10,9,2][g]===c,fee=(net.size&&!net.has(c)?3:0),nice=mine.some(f=>f.g===g&&!f.flip)
+ let ai=[12-supply[0].length,11-supply[1].length,15,11,14][g]+(nice?-8:0)+(net.has(c)?3:0)+(g===4&&p.cash<24?-8:0)
+ if(g===3&&!s.city.some(h=>h.c===c&&h.g===3&&!h.flip)&&s.city.some(h=>h.g===2&&!h.flip&&travel(p,h.c).dist[c]<Infinity))ai+=10;let t=['供應 2 煤','供應 2 鐵','備妥 1 批棉花','接受 1 批棉花','完工即得 12 分'][g]
+ add('興建',names[c]+'・'+shops[g],prototypes[g]+'型｜'+t+(fee?'，跨區＋3':'')+(aligned?'，原型區−2':''),[5,6,7,5,11][g]+fee-(aligned?2:0),g<3?g:4,{c,g},ai,need[g])
+ }}
+ for(let [k,e] of edges.entries()){
+ let l=s.roads[k];if(l&&(l.lv===2||l.i!==p.i||era()===1))continue
+ if(!e.some(v=>net.has(v)))continue
+ let useful=e.some(c=>mine.some(f=>f.c===c&&f.g===2&&!f.flip&&!ports.some(b=>travel(p,c).dist[b]<Infinity)))
+ add('築路',e.map(c=>names[c]).join(' ─ '),(l?'改建鐵路':era()===1?'開通水路':'鋪設鐵路')+'，每次收 '+era()*2+' 元路費',l?3:4,3,{k},(useful?18:4)+(e.some(c=>ports.includes(c))?4:0),era()===1?[0]:[0,1])
+ }
+ for(let f of mine){
+ let {c,g,q,lv}=f,id=s.city.indexOf(f)
+ if(f.flip){
+ let up=lv<=era(),next=lv+Number(up)
+ add(up?'擴廠':'生產',building(f)+(up?' 升至 '+next+' 級':' 再營運'),g===4?'造新船，立即得 '+(10+2*next)+' 分':'重啟一輪，重新達成條件可再計分',([4,5,6,4,12][g]+(up?2:0)-p.tech),g<3?g:4,{id,c,g,next},[9-supply[0].length,9-supply[1].length,14,13,12][g]+(up?2:0),need[g])
+ continue
+ }
+ if(g===2){
+ let {dist,paths}=travel(p,c)
+ for(let b of ports)if(dist[b]<Infinity){
+ let path=paths[b],rail=path.every(k=>s.roads[k].lv===2),toll=Math.floor(dist[b]),idx=s.orders.findIndex(o=>o.p===b&&o.n<=lv)
+ let docks=s.city.map((h,i)=>h.g===3&&h.c===b&&!h.flip?i:-1).filter(i=>i>=0)
+ for(let dock of [...docks,-1]){
+ let port=s.city[dock],gain=s.price[2]+(lv-1)*3+(idx>=0?5:0)+(port?3:s.ev===7?4:-2)+(p.hand.includes(4)?3:0)-toll+(s.ev===4?2:0)
+ if(gain+p.cash<0)continue
+ let pts=4+lv*2+(rail?3:0)+(idx>=0?3:0)
+ add('出貨',names[c]+'棉花 至'+names[b]+'・'+(port?houses[port.i]:'海外'),(idx>=0?'履約，':'')+'淨收 '+gain+' 元，得 '+pts+' 分（路費 '+toll+'）'+(port?'，港主另得 '+(3+port.lv)+' 分':''),0,-1,{id,b,c,path,idx,gain,pts,g,dock},18+pts+gain*.45+(port?.i===p.i?6:0))
+ }}
+ }
+ }
+ if(p.tech<3)add('商務','改良工法 '+(p.tech+1)+' 級','擴廠與再營運省 1 元，終局每級 3 分',8+p.tech*2,5,{op:1},s.r<16?10:4,[1])
+ if(p.debt<3)add('商務','向銀行借款','取得 20 元，每輪付息，未還終局扣 10 分',0,-1,{op:2},p.cash<7&&s.r<22?14:-6)
+ if(p.debt)add('商務','償還一筆貸款','減少利息與終局扣分',20,-1,{op:3},p.cash>29||s.r>=22?26:0)
+ add('商務','接散工','領 5 元並換 5 張牌',0,-1,{op:4},p.cash<7?9:0)
+ return ms
+}
+function flip(f){
+ if(f.flip)return
+ f.flip=true;f.q=0
+ let p=s.players[f.i],v=[3+f.lv,4+f.lv,4+2*f.lv,3+f.lv,10+2*f.lv][f.g]
+ p.vp+=v;log(houses[p.i]+' '+building(f)+' 翻面 ＋'+v+'分')
+}
+function act(p,a,j){
+ if(!a.ok)throw Error('funds')
+ p.cash-=a.cost;p.spent+=a.cost
+ if(a.pts&&p.hand.includes(4))j=p.hand.indexOf(4)
+ if(j>=0)p.hand.splice(j,1,draw())
+ for(let {g,id,v} of a.mat){
+ let f=s.city[id]
+ if(f){let seller=s.players[f.i];seller.cash+=v;seller.sold[g]++;if(!--f.q)flip(f)}
+ else s.price[g]=Math.min(7,s.price[g]+1)
+ }
+ let {c,g,id,k,op}=a,f=s.city[id]
+ if(a.type==='興建'){f={c,g,lv:1,i:p.i};s.city.push(f)}
+ if(a.type==='興建'||a.next){
+ f.lv=a.next||1;f.flip=false;f.q=g<2?2:1
+ if(g===4)flip(f)
+ if(g<2)s.price[g]=Math.max(2,s.price[g]-1)
+ }
+ if(a.type==='築路')s.roads[k]={i:p.i,lv:era()}
+ if(a.type==='出貨'){
+ flip(f);p.cash+=a.gain;p.vp+=a.pts-4-2*f.lv;p.sold[2]++
+ if(a.dock>=0){let h=s.city[a.dock];s.players[h.i].cash+=3;flip(h)}
+ for(let h of a.path){let l=s.roads[h];if(l.i!==p.i)s.players[l.i].cash+=l.lv*2}
+ if(a.idx>=0){s.orders[a.idx]=contract();p.contracts++}
+ s.price[2]=Math.max(6,s.price[2]-2)
+ }
+ if(op===1)p.tech++
+ if(op===2){p.debt++;p.cash+=20}
+ if(op===3)p.debt--
+ if(op===4){p.cash+=5;p.hand=p.hand.map(draw)}
+ log(houses[p.i]+' '+a.title+(a.cost?' −'+a.cost+'元':'')+(a.pts?' 淨收'+a.gain+'元（共'+a.pts+'分）':''));s.ap--
+}
+function tally(p){
+ let route=sum(links(p).map(k=>s.roads[k].lv+edges[k].filter(c=>s.city.some(f=>f.c===c&&f.flip)).length)),lead=sum(p.sold.map((n,g)=>n&&n===Math.max(...s.players.map(z=>z.sold[g]))?4:0))
+ return {route,lead,total:route+lead}}
+
+function settle(){
+if(++s.turn===s.players.length){
+s.turn=0
+if(s.r%12===0){for(let p of s.players){let x=tally(p);p.bonus.push(x);p.vp+=x.total;p.sold=[0,0,0];p.income=2;log(houses[p.i]+' 時代結算 ＋'+x.total+'分')}
+if(s.r===24){s.done=true;return}
+s.pause=true}
+s.r++;if(s.r===13)s.orders=s.orders.map(()=>contract());s.ev=s.next;s.next=pick(8)
+s.price=s.price.map((v,g)=>g===2?clamp(v+1+(s.ev===3?3:0),6,14):clamp(v+(s.ev===g+1?3:-1),2,7))
+s.order.sort((a,b)=>s.players[a].spent-s.players[b].spent)
+for(let p of s.players){p.spent=0;let v=p.cash+3+Math.min(4,own(p).filter(f=>f.flip).length)-p.debt*(s.ev===6?2:1);if(v<0)p.vp+=v;p.cash=Math.max(0,v)}
+}
+s.ap=2
+}
+function score(p){return p.vp+3*p.tech+Math.floor(p.cash/8)-10*p.debt}
+function bot(p){
+let ms=moves(p).filter(m=>m.ok)
+for(let m of ms){
+let v=m.ai
+if(p.d>=2){
+if(m.g===3&&m.next&&s.city.some(h=>h.g===2&&!h.flip&&travel(p,h.c).dist[m.c]<Infinity))v+=6;if(m.pts&&m.idx>=0)v+=5
+if(m.k!=null&&edges[m.k].some(c=>s.orders.some(o=>o.p===c)))v+=3
+if(m.g===3&&s.city.some(f=>f.g===2&&!f.flip&&travel(p,f.c).dist[m.c]<Infinity))v+=4
+if(p.d===3){
+let old=structuredClone(s),i=p.i,base=score(p)+tally(p).total
+act(p,m,m.card);let delta=score(p)+tally(p).total-base
+v+=delta*.55
+if(s.ap&&s.r<24)v+=Math.max(...moves(p).filter(x=>x.ok).map(x=>x.ai))*.36
+if(s.r===24)v=delta*4+m.ai*.15
+s=old;p=s.players[i]
+}}
+m.rank=v+Math.random()*[26,10,5,1][p.d]}
+let best=ms.sort((a,b)=>b.rank-a.rank)[0];act(who(),best,best.card>=0?best.card:0)
+}
+const $=id=>document.getElementById(id),app=$('app'),box=$('box'),key='island-merchant-v2',btn=(t,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+t+'</button>',dot=i=>'<span class="dot" style="background:'+colors[i]+'">'+houses[i][0]+'</span>',join=a=>a.join(''),types=['興建','築路','擴廠','生產','出貨','商務'],eff=['採煤','煉鐵','紡棉','築路','出貨','工法','萬用'],evDesc=['本輪沒有額外效果','市場煤價上漲','市場鐵價上漲','棉花收購價上漲','每批出貨加 2 元','築路與興建省 2 元','本輪每筆利息 2 元','海外改為加收 4 元']
+let ds=[-1,1,2],tab=0,city=-1,discard=0,actions=[],undo=[],saving=true,fast=false,timer,playing=false
+try{s=JSON.parse(localStorage.getItem(key))}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{saving=false}}
+function pop(title,body,lock=false){box.innerHTML='<div class="flex spread"><h2>'+title+'</h2>'+(lock?'':btn('×','box.close()','close'))+'</div>'+body;box.oncancel=e=>{if(lock)e.preventDefault()};box.showModal();box.scrollTop=0}
+function home(){playing=false;clearTimeout(timer);box.close();app.innerHTML=`<section class="cover"><article><span class="seal">臺灣</span><h1>島嶼商路</h1><div class="en">FORMOSA &nbsp; MERCHANTS</div><p>煤鐵・棉紡・海運</p><nav>${s?btn(s.done?'查看終局':'繼續遊戲 · 第 '+s.r+' 輪','resume()','primary'):''}${btn('開始新局','setup()',s?'':'primary')}<div class="flex">${btn('遊戲規則','rules()')+btn('讀取存檔',"$('file').click()")}</div><button onclick="historyBook()">史實原型 · 跨年代改編</button><a href="classic.html" style="background:#fff5dc;color:#164437;padding:5px">舊版茶糖米與原存檔</a></nav></article></section>`}
+function setup(n=ds.length-1){ds.length=n+1;for(let i=1;i<=n;i++)ds[i]??=1
+pop('開設商行',`<p>你經營德記洋行，與電腦商行競爭 24 輪。</p><h3>對手人數</h3><div class="flex">${join([1,2,3].map(i=>btn(i+' 位','setup('+i+')','fill '+(i===n?'on':''))))}</div><h3>對手難度</h3>${join(ds.map((d,i)=>i?`<div class="flex line">${dot(i)}<b class="fill">${houses[i]}</b><select aria-label="${houses[i]}難度" onchange="ds[${i}]=+this.value">${join(levels.map((l,k)=>'<option value="'+k+'" '+(d===k?'selected':'')+'>'+l+'</option>'))}</select></div>`:''))}<small>入門較常嘗試不同路線，一般重視收益，老手會搶訂單與交通要道，大師還會試算下一步。所有人使用相同規則。</small><p>${s?'開新局會取代目前進度。'+btn('先匯出','backup()'):''}</p>${btn('開局營業','fresh(ds);resume()','primary full')}`)}
+function historyBook(){
+pop('臺灣產業原型',`<p>玩家是德記洋行，對手為怡記、和記、東興。四者取自<a href="https://web.tainan.gov.tw/tnanping/cp.aspx?n=20609&s=7242" target="_blank" rel="noopener">安平五洋行</a>。</p><div class="hint">跨年代遊戲改編。廠名取材自以下案例，地圖中各地分廠、投資關係、產量與年代均為虛構。點原型名稱可看史料。</div>${[
+['基隆八斗子清國井','1876 年開鑿的官營煤礦。','https://tcmb.culture.tw/zh-tw/detail?id=258758&indexCode=Culture_Place'],
+['中鋼一號高爐','高雄小港，1977 年點火。','https://tcmb.culture.tw/zh-tw/detail?id=117000003450&indexCode=MOCCOLLECTIONS'],
+['臺南紡織','1955 年成立，生產棉紗等紡織品。遊戲將棉品統稱為棉花。','https://www.tainanspin.com.tw/index.php?id=2&index=4&lang=cht&option=module&task=pageinfo'],
+['安平港','清代開港後，洋行在此設點貿易。','https://web.tainan.gov.tw/tnanping/cp.aspx?n=20609&s=7242'],
+['臺灣船渠株式會社','前身為 1919 年創立的基隆船渠會社。','https://art.archives.gov.tw/tw/art/1850.html']
+].map(([n,t,u],i)=>'<div class="line"><b>'+shops[i]+' · <a target="_blank" rel="noopener" href="'+u+'">'+n+'</a></b><br>'+t+'</div>').join('')}`)}
+function rules(){pop('商行手冊',`<p>兩個時代各 12 輪，每輪每家 2 次行動，花費較少者下輪先動，同額依原順序。最後總分最高者勝，可並列。</p>
+<h3>第一筆生意</h3>在大稻埕興建棉花廠，築路接淡水。下一輪在淡水建港，再選出貨到德記洋行，同時翻兩塊。也能直接從沿海城市賣到海外。
+<h3>三種貨物，五種產業</h3>
+${['煤礦坑供應 2 煤。最後一塊用完得 3＋等級分。','煉鐵廠用 1 煤，供應 2 鐵。最後一塊用完得 4＋等級分。','棉花廠用 1 煤、1 鐵。每批棉花數量等於廠級，售出整批得 4＋等級×2 分。','港口用 1 鐵。任何人透過它賣棉，港主得 3 元及 3＋等級分。每次開港接一批。','造船廠用 2 煤、2 鐵。造船當下得 10＋等級×2 分，沒有船隻貨物。'].map((t,i)=>'<div class="line">'+badge({g:i,q:1,i:0})+' '+t+'</div>').join('')}
+<h3>翻面與再次營運</h3>地圖底色代表商行，✓ 代表翻面，已入帳的分數保留。翻面後可擴廠重啟，水運最高二級，鐵路最高三級；當期滿級可用「生產」再營運。每城限 4 座，每家限 2 座且不能同類。沿海可建港與船廠，內陸可建棉廠，煤鐵各地皆可。
+<h3>原料如何結算</h3>煤、鐵共用全島市場。自家免費優先，其次每塊 2 元向別家買，優先清空少量庫存。沒貨才向市場買，按行動前單價結帳，每塊推升市價 1 元。新供應降 1 元，每輪通常再降 1 元，行情 2～7 元。庫存耗盡時，分數歸供應商。
+<h3>運輸與外銷</h3>從自家據點延伸，水路用 1 煤，鐵路和改建另用 1 鐵。共用路網自動選低路費路線，借水路每段 2 元、鐵路 4 元。全鐵路加 3 分。棉價為每批基價，每升一級多收 3 元。走已開港加 3 元，走海外通常減 2 元。指定港市達到訂單最低量，加 5 元及 3 分。棉價每批跌 2 元，每輪回升 1 元，範圍 6～14 元。
+<h3>手牌與資金</h3>對應牌或通行帖自動折 2 元。商船可折港口、造船費或出貨多收 3 元。無適用牌時棄選中的牌並補新牌。每輪基礎收入 3 元，每座翻面產業再加 1 元，最多加 4 元。每筆貸款 20 元、利息 1 元，最多三筆。現金不足扣分。
+<h3>結算</h3>每時代結束，水路 1 分、鐵路 2 分，每端有翻面產業再加 1 分。煤鐵供應量、棉花出貨批次的各項正數領先者加 4 分，可並列。終局每 8 元 1 分、工法每級 3 分、貸款每筆扣 10 分。帳冊含現金與負債換算。<p>${btn('查看歷史原型','historyBook()')}</p>`)}
+function badge(f){return '<span class="tile" style="background:'+colors[f.i]+'">'+(f.flip?'✓':f.g<3?'<i class="cube g'+f.g+'"></i>':'')+short[f.g]+(!f.flip&&f.g<3?(f.g===2?f.lv:f.q):'')+'</span>'}
+
+function resume(){box.close();playing=true;undo=[];reset();step();scrollTo(0,0)}
+function reset(){city=-1;discard=0;tab=moves(s.players[0]).some(m=>m.pts)?4:0}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));a.download='島嶼商路工業版-第'+s.r+'輪.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('file').onchange=async e=>{let old=s;try{let f=e.target.files[0];if(!f)return;if(f.size>500000)throw Error();let x=JSON.parse(await f.text());if(!Array.isArray(x.log)||x.log.some(t=>typeof t!=='string'||/[<>]/.test(t))||!Array.isArray(x.players)||x.players.length<2||x.players.length>4||!x.order.includes(0)||!Number.isInteger(x.r)||x.r<1||x.r>24||x.players.some((p,i)=>p.i!==i||p.hand.length!==5))throw Error()
+function check(o){if(typeof o==='object'&&o!==null){for(let k of Object.keys(o)){if(!/^[a-zA-Z0-9]+$/.test(k))throw Error();check(o[k])}}else if(typeof o!=='boolean'&&!Number.isSafeInteger(o))throw Error()}
+let {log,...data}=x;check(data);if(x.order.length!==x.players.length||new Set(x.order).size!==x.order.length||x.order.some(i=>!x.players[i])||x.ap<0||x.ap>2||x.players.length>4||x.turn<0||x.turn>=x.players.length||x.version!==2||x.city.length>48||x.deck.length>39||x.orders.length!==4)throw Error();if(old&&!confirm('用這份存檔取代目前進度？'))return;s=x;moves(s.players[0]);resume()}catch{s=old;home();if(s)save();alert('這份檔案無法讀取，請選擇遊戲匯出的 JSON 存檔。')}finally{e.target.value=''}}
+function menu(){pop('商行選單',`<p>${saving?'已自動儲存在本機':'無法自動存檔，請手動匯出'}</p><div style="display:grid;gap:10px">${btn('匯出存檔','backup()')+btn('匯入存檔',"$('file').click()")+btn('對手速度 · '+(fast?'快速':'一般'),'fast=!fast;menu()')+btn('回到入口','home()')+btn('返回遊戲','box.close()','primary')}</div>`)}
+function ledger(){pop('商行帳冊',s.players.map(report).join('')+'<h3>交易紀錄</h3>'+s.log.map(t=>'<div class="line">'+t+'</div>').join(''))}
+function report(p){return `<div class="line">${dot(p.i)} <b>${houses[p.i]} · ${p.i?levels[p.d]:'你'}　${score(p)} 分</b><br>現金 ${p.cash} 元・貸款 ${p.debt} 筆・工法 ${p.tech} 級<br>履約 ${p.contracts} 次・${own(p).length} 廠・${links(p).length} 路<br>${!s.done?'本期供煤、供鐵與售棉  '+p.sold.map((n,g)=>goods[g]+n).join(' / ')+'<br>':''}${p.bonus.map((x,i)=>['水運','鐵路'][i]+'結算　路 '+x.route+'＋領先 '+x.lead).join('<br>')}<br><small>累計 ${p.vp} ＋現金 ${Math.floor(p.cash/8)} ＋工法 ${p.tech*3} − 負債 ${p.debt*10}</small></div>`}
+function end(){let rank=s.players.slice().sort((a,b)=>score(b)-score(a));pop('終局 · '+(score(rank[0])===score(s.players[0])?'你贏了！':'商行排名'),'<p>勝出商行　'+rank.filter(p=>score(p)===score(rank[0])).map(p=>houses[p.i]).join('、')+'</p>'+rank.map(report).join('')+btn('回到入口','home()','primary full'),true)}
+function step(){clearTimeout(timer);save();render();if(s.done)return end()
+if(s.pause)return pop('水運時代結算','<p>新訂單已到。接下來可以改建鐵路，全程鐵路加 3 分，也能把廠房升到三級。</p>'+s.players.map(report).join('')+btn('進入鐵路時代','box.close();s.pause=false;step()','primary full'),true)
+if(who().i)timer=setTimeout(()=>{if(box.open){step();return}bot(who());if(!s.ap)settle();reset();step()},fast?35:530)}
+function play(i){let m=actions[i];if(who().i||!s.ap||!m.ok)return
+undo.push(structuredClone(s));act(who(),m,m.card>=0?m.card:discard);reset();if(m.type==='興建'&&m.g===2)tab=1;step()}
+function back(){if(undo.length){s=undo.pop();reset();step()}}
+function pass(){if(s.ap||who().i)return;undo=[];settle();reset();step();scrollTo(0,0)}
+function select(c){city=city===c?-1:c;tab=0;render();if(innerWidth<851)$('panel').scrollIntoView({block:'start'})}
+function change(t){tab=t;city=-1;render()}
+function map(){return `<div class="map"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${join(edges.map(([a,b],k)=>{let l=s.roads[k],u=xy[a],v=xy[b],line=(color,w,d='')=>'<line x1="'+u[0]+'" y1="'+u[1]+'" x2="'+v[0]+'" y2="'+v[1]+'" stroke="'+color+'" stroke-width="'+w+'" vector-effect="non-scaling-stroke" stroke-dasharray="'+d+'"/>';return l?line('#fff4ce',l.lv*3+4)+line(colors[l.i],l.lv*3+1)+(l.lv===2?line('#ffefd5',2,'3 4'):''):line('#fff7df',4)+line('#5e442d',2,'6 4')}))}</svg>${join(names.map((n,i)=>`<button class="loc ${ports.includes(i)?'port':''} ${city===i?'sel':''}" style="left:${xy[i][0]}%;top:${xy[i][1]}%" onclick="select(${i})">${n}${ports.includes(i)?' ⚓':''}<div class="tiles">${s.city.filter(f=>f.c===i).map(badge).join('')}</div></button>`))}</div>`}
+
+function render(){
+let p=s.players[0],busy=who().i,ms=moves(p)
+actions=ms.filter(a=>a.type===types[tab]&&(city<0||a.c===city||a.b===city||edges[a.k]?.includes(city))).sort((a,b)=>a.pts?b.pts-a.pts||b.gain-a.gain:a.cost-b.cost)
+let hint=!own(p).length?'試試大稻埕棉花廠，再築路至淡水。港口、船廠限沿海。':!ms.some(m=>m.pts)?'煤鐵用完即翻面。棉廠需通往沿海。✓ 可擴廠，滿級後選生產。':'出貨優先列出高分選項，淨收已扣運費與路費。'
+app.innerHTML=`<header class="flex spread"><strong class="serif">島嶼商路</strong><b>${era()===1?'水運':'鐵路'} · 第 ${s.r} / 24 輪</b><div class="flex">${btn('帳冊','ledger()')+btn('規則','rules()')+btn('選單','menu()')}</div></header>
+<div class="game"><section>${map()}<div class="players">${join(s.order.map(i=>btn(dot(i)+' '+(i?houses[i]:'你')+' '+score(s.players[i])+'分','ledger()')))}</div>
+<div class="flex spread under"><span>手牌 · 點選備用棄牌</span><span>✓ 已翻面・⚓ 沿海</span></div>
+<div class="cards">${join(p.hand.map((v,i)=>btn(cards[v]+'<small>'+eff[v]+(v===4?' +3':' −2')+'</small>','discard='+i+';render()',i===discard?'on':'')))}</div></section>
+<section class="paper" id="panel"><div class="flex spread"><b>德記洋行　${p.cash} 元</b><small>收入 ${3+Math.min(4,own(p).filter(f=>f.flip).length)}・貸款 ${p.debt}</small></div>
+<div class="market row flex spread">${s.price.map((n,i)=>'<span><i class="cube g'+i+'"></i>'+goods[i]+' <b>'+n+'</b></span>').join('')}</div>
+<div class="flex spread"><b class="price">${events[s.ev]}</b><small>${s.r<24?'下輪・'+events[s.next]:'最後一輪'}</small></div><small>${evDesc[s.ev]}</small>
+<div class="row"><b>港口訂單</b> <small>每單另加 5 元、3 分</small><div class="flex wrap">${s.orders.map(o=>'<small style="width:47%">◆ '+names[o.p]+'　'+goods[o.g]+' × '+o.n+'</small>').join('')}</div></div>
+<div class="line flex spread"><b>${busy?houses[busy]+' 思考中…':'剩餘 '+s.ap+' 次行動'}</b>${undo.length?btn('復原','back()'):''}</div>
+${busy||!s.ap?(busy?'':btn('結束回合','pass()','primary full'))+'<h3>最新動態</h3>'+s.log.slice(0,9).map(t=>'<div class="line">'+t+'</div>').join(''):`
+<div class="tabs">${join(types.map((t,i)=>btn(t,'change('+i+')',i===tab?'on':'')))}</div>
+${city>=0?'<div class="flex spread"><b>'+names[city]+'</b>'+btn('看全部','change(tab)')+'</div>'+s.city.filter(f=>f.c===city).map(f=>houses[f.i]+' '+prototypes[f.g]+'型 Lv.'+f.lv+' '+(f.flip?'✓ 已翻面':f.g===3?'待接貨':'庫存 '+(f.g===2?f.lv:f.q))).join('<br>'):''}
+<div class="hint">${tab===5?'借款會累積利息，終局每筆未還扣 10 分。':hint}</div>
+<div class="actions">${actions.map((m,i)=>`<button class="action" ${m.ok?'':'disabled'} onclick="play(${i})"><b>${m.cost?m.cost+' 元':''}</b>${m.title}<small>${m.desc}</small><small>${m.pts&&p.hand.includes(4)?'商船加成已計入':m.card>=0?'使用'+cards[p.hand[m.card]]+'，已折 2 元':'棄 '+cards[p.hand[discard]]}${m.ok?'':' · 現金不足'}</small></button>`).join('')||'<p>'+['這裡沒有空位，請改選其他城市。','要從自家據點延伸。鐵路時代可改建水路。','目前沒有可升級的廠房。','已翻面且當期滿級才能再營運。','棉花廠須有貨並接通沿海城市。'][tab]+'</p>'}</div><small>${s.log[0]||'點地名可篩選，點行動類別可看全部。'}</small>`}
+</section></div>`}
+home()
+</script></html>
