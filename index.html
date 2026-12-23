@@ -261,6 +261,20 @@ dialog.folioDesk{max-width:calc(100vw - 6px);width:calc(100vw - 8px);max-height:
 .course footer{margin-top:12px;font-size:14px}
 @media(max-width:500px){.course button{padding:8px}.funds{font-size:14px;gap:4px}.lessonMap{padding:12px 3%}.lessonHand{padding:7px 2px;font-size:13px}.lessonHand span{padding:3px 4px}.course footer{gap:4px}.course footer small{font-size:13px}.course header b{font-size:17px}.lessonChoices button{flex-basis:140px}}
 .lessonText h2:focus{outline:none}.lessonChoices .primary{letter-spacing:.04em}.course .lessonChoices button:hover{box-shadow:inset 0 0 0 2px #d3a24d}.lessonMap{background-image:linear-gradient(#ffe9b522,#fff0bc33),var(--art)}
+.cover nav .learnPair{display:grid;grid-template-columns:1.2fr 1fr;gap:6px}
+.learnPair button{padding-inline:3px;font-size:16px;letter-spacing:0}
+.advanced .funds{margin-top:10px}
+.catalog{border-radius:9px;margin-top:14px}
+.catalog .chapter{display:grid;grid-template-columns:18% 1fr auto;gap:10px;align-items:center;text-align:left;width:100%;margin:8px 0;padding:8px;background:#f8e5b6;color:#17463d}
+.catalog .chapter:hover{background:#ffdc80}
+.chapter small{display:block;font:15px/1.5 system-ui;margin-top:4px;color:#4a3524}
+.chapter strong{font-size:14px}
+.catalog p:last-child{font-size:14px;margin-bottom:0}
+.advanced .lessonLane span{display:inline-block}
+.advanced .railStudy i{height:11px;border-block:3px solid #333;background:repeating-linear-gradient(90deg,#683f24 0 5px,transparent 5px 10px)}
+.advanced .loanNum{font:bold 22px serif}
+.advanced .lessonTown small{min-height:22px}
+@media(max-width:400px){.advanced header b{font-size:16px}.advanced .lessonTown small{font-size:12px}.advanced .lessonText{padding:11px}.chapter strong{writing-mode:vertical-rl}.cover nav .learnPair button{font-size:15px}}
 </style><main id="app"></main><dialog id="box"></dialog><input type=file accept=".json" id="file" hidden><script>
 const names='淡水 大稻埕 基隆 新竹 苗栗 鹿港 臺中 埔里 嘉義 安平 臺南 打狗'.split(' '),xy=[[16,10],[50,11],[84,10],[33,29],[67,29],[15,48],[49,48],[84,48],[60,68],[16,68],[35,88],[79,89]],ports=[0,2,5,9,11],edges='01 12 03 13 14 24 34 35 36 46 47 56 58 59 67 68 78 89 8a 8b 9a ab'.split(' ').map(x=>[...x].map(y=>parseInt(y,16))),goods=['煤炭','茶葉','砂糖'],shops=['煤礦坑','製茶廠','製糖廠','港口','造船廠'],cards=['礦契','茶契','糖契','路權','商船','銀票','通行帖'],levels=['入門','一般','老手','大師'],colors=['#137264','#b64432','#465ba3','#945291'],houses=['德記洋行','怡記洋行','和記洋行','東興洋行'],events=['風平浪靜','煤荒','茶價上揚','糖市熱絡','航運補貼','工程補貼','銀行緊縮','海外旺季'],pick=n=>Math.floor(Math.random()*n),sum=a=>a.reduce((x,y)=>x+y,0),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),shuffle=a=>{for(let i=a.length-1;i;i--){let j=pick(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 let s
@@ -454,7 +468,7 @@ let ds=[-1,1,2],tab=0,city=-1,discard=0,actions=[],undo=[],saving=true,fast=fals
 try{s=JSON.parse(localStorage.getItem(key))}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{saving=false}}
 function pop(title,body,lock=false){box.classList.remove("folioDesk");box.innerHTML='<div class="flex spread"><h2>'+title+'</h2>'+(lock?'':btn('×','box.close()','close'))+'</div>'+body;box.oncancel=e=>{if(lock)e.preventDefault()};box.showModal();box.scrollTop=0}
-function home(){sizeWatch.disconnect();latestMove=null;dismissFlips();playing=false;clearTimeout(timer);box.close();app.innerHTML=`<section class="cover"><article><span class="seal">臺灣</span><h1>島嶼商路</h1><div class="en">FORMOSA &nbsp; MERCHANTS</div><p>煤炭・茶葉・砂糖</p>${rack(true)}<nav>${btn("新手教學 · 第一筆茶","beginLesson()","learnStart")}${s?btn(s.done?'查看終局':'繼續遊戲 · 第 '+s.r+' 輪','resume()','primary'):''}${btn('開始新局','setup()',s?'':'primary')}<div class="flex">${btn('遊戲規則','rules()')+btn('讀取存檔',"$('file').click()")}</div><button onclick="historyBook()">史實原型 · 跨年代改編</button></nav></article></section>`}
+function home(){sizeWatch.disconnect();latestMove=null;dismissFlips();playing=false;clearTimeout(timer);box.close();app.innerHTML=`<section class="cover"><article><span class="seal">臺灣</span><h1>島嶼商路</h1><div class="en">FORMOSA &nbsp; MERCHANTS</div><p>煤炭・茶葉・砂糖</p>${rack(true)}<nav><div class="learnPair">${btn("新手教學","beginLesson()","learnStart")}${btn("進階教學","courseList()","learnStart")}</div>${s?btn(s.done?'查看終局':'繼續遊戲 · 第 '+s.r+' 輪','resume()','primary'):''}${btn('開始新局','setup()',s?'':'primary')}<div class="flex">${btn('遊戲規則','rules()')+btn('讀取存檔',"$('file').click()")}</div><button onclick="historyBook()">史實原型 · 跨年代改編</button></nav></article></section>`}
 function setup(n=ds.length-1){ds.length=n+1;for(let i=1;i<=n;i++)ds[i]??=1
 pop('開設商行',`<p>你經營德記洋行，與電腦商行競爭 24 輪。開局後點「圖板」查看庫存、升級與分配資金。</p><h3>對手人數</h3><div class="flex">${join([1,2,3].map(i=>btn(i+' 位','setup('+i+')','fill '+(i===n?'on':''))))}</div><h3>對手難度</h3>${join(ds.map((d,i)=>i?`<div class="flex line">${dot(i)}<b class="fill">${houses[i]}</b><select aria-label="${houses[i]}難度" onchange="ds[${i}]=+this.value">${join(levels.map((l,k)=>'<option value="'+k+'" '+(d===k?'selected':'')+'>'+l+'</option>'))}</select></div>`:''))}<small>入門較常嘗試不同路線，一般重視收益，老手會搶訂單與交通要道，大師還會試算下一步。所有人使用相同規則。</small><p>${s?'開新局會取代目前進度。'+btn('先匯出','backup()'):''}</p>${btn('開局營業','fresh(ds);resume()','primary full')}`)}
 function historyBook(){
@@ -820,7 +834,7 @@ function drawLesson(){
  title='第一筆生意完成！'
  body='你收到 '+delta+' 元，拿到 '+p.vp+' 分。製茶廠 6 分、履約 3 分'+(dock?'、港口 4 分':'')+(paid?'、外銷預算 1 分':'')+'。'+(dock?'兩座建築都已翻面，下輪收入增至 '+revenue(p)+' 元。':'港口還能接貨。按「上一步」可以改走自家港口，比較差別。')
  tip='正式局先看訂單，再選產地和港口。試試「興建 → 築路 → 結束回合 → 興建港口 → 出貨」。正式局有 24 輪，最後還會結算現金、路網和貸款等項目。'
- choices=hasGame?btn('回首頁保留原局','leaveLesson()','primary'):btn('設定新局 · 1 位對手','leaveLesson(true)','primary')+btn('回首頁','leaveLesson()')
+ choices=btn('進階教學','courseList()')+(hasGame?btn('回首頁保留原局','leaveLesson()','primary'):btn('設定新局 · 1 位對手','leaveLesson(true)','primary')+btn('回首頁','leaveLesson()'))
  break}
  }
  app.innerHTML=`<section class="school"><div class="course">
@@ -834,6 +848,191 @@ function drawLesson(){
  })
  document.querySelector('.lessonText h2').focus({preventScroll:true})
  scrollTo(0,0)
+}
+
+// Four short positions. The normal save is never assigned to the practice board.
+const courses=[
+ ['借貸與還款','趕在銀行緊縮前，替淡水港籌錢。',3],
+ ['搶占商路','與怡記洋行爭奪大稻埕到淡水的水路。',1],
+ ['產業升級','一張兩批茶的訂單，該擴廠還是分店生產？',1],
+ ['水運轉鐵路','算完第 12 輪路網分，再安排下個時代。',4]
+]
+const passedCourses=new Set()
+function studyPage(content){
+ app.innerHTML='<section class="school"><div class="course advanced">'+content+'</div></section>'
+ document.querySelector('.advanced h2')?.focus({preventScroll:true})
+ scrollTo(0,0)
+}
+function courseList(){
+ lesson=null;box.close()
+ studyPage(`<header><b>島嶼商路 · 進階教學</b>${btn('回首頁','home()')}</header>
+ <div class="lessonText catalog"><h2 tabindex="-1">四堂商行實戰課</h2>
+ <p>從預設局面開始。每次做完選擇，都能退一步比較另一條路。</p>
+ ${courses.map(([title,desc,g],i)=>btn(art(g,passedCourses.has(i))+'<span><b>0'+(i+1)+'　'+title+'</b><small>'+desc+'</small></span><strong>'+(passedCourses.has(i)?'已練習':'›')+'</strong>','startCourse('+i+')','chapter')).join('')}
+ <p>本頁只記錄這次練習，不會改動正式存檔。</p></div>`)
+}
+function startCourse(id){
+ practice(()=>{
+  fresh(id===1?[-1,0]:[-1])
+  let p=who()
+  s.r=[4,6,9,12][id];s.next=id===0?6:0
+  s.ap=id===1||id===3?1:2;p.planLocked=s.ap===1
+  p.hand=[1,3,4,2,0];s.deck=Array(24).fill(0)
+  s.orders=[{g:1,n:id===2?2:1,p:0}]
+  p.cash=[7,16,18,25][id]
+  function site(c,g,lv=1,flip=false,i=0){s.city.push({c,g,lv,flip,i,q:flip?0:1,slot:0})}
+  if(id===1){site(1,1);site(0,3,1,false,1);s.players[1].hand=[3,1,2,4,5]}
+  if(id===2){site(1,1,1,true);s.roads[0]={i:0,lv:1};s.roads[2]={i:0,lv:1}}
+  if(id===3){site(1,1,2);site(0,3,1,true);s.roads[0]={i:0,lv:1}}
+  lesson={id,game:s,n:0,history:[],choices:[]}
+ })
+ showCourse()
+}
+function courseBack(){
+ if(!lesson.history.length)return courseList()
+ lesson.game=lesson.history.pop();lesson.choices.pop();lesson.n--;showCourse()
+}
+function coursePlan(){
+ let {id,n,choices}=lesson,p=who(),all=moves(p),find=fn=>all.find(fn)
+ let op=k=>find(m=>m.op===k),road=find(m=>m.k===0),up=find(m=>m.type==='擴廠'&&m.g===1)
+ let ship=find(m=>m.type==='出貨'&&m.b===0&&m.dock===-1)
+ let title,body,tip='',opts=[]
+ const pickAction=(text,move,detail)=>opts.push({text,move,detail:detail??(move.type==='出貨'?'收 '+move.gain+' 元 · 得 '+move.pts+' 分':'付 '+move.cost+' 元')})
+ const next=(text,detail)=>opts.push({text,detail})
+ if(id===0){
+  if(n===0){
+   title='借一筆，還是先接散工？'
+   body='這輪要建淡水港，下輪銀行緊縮。借款能保留周轉金，接散工則會換掉整手牌。兩種做法都用一次行動。'
+   pickAction('借款',op(2),'拿 20 元 · 增加一筆債務');pickAction('接散工',op(4),'拿 5 元 · 換 5 張牌')
+   tip='每筆貸款平常每輪付 1 元，銀行緊縮時付 2 元。最多借三筆，終局每筆未還扣 10 分。'
+  }else if(n===1){
+   title='用籌到的錢建港'
+   let port=find(m=>m.type==='興建'&&m.g===3&&m.c===0)
+   body='港口要 5 元，市場買煤 3 元。'+(port.card>=0?'手上的商船牌再折 2 元。':'換牌後少了商船牌，這次要付全額。')
+   pickAction('興建淡水港',port)
+  }else if(n===2){
+   title='把利息算進收入'
+   body='這輪行動用完了。下輪銀行緊縮，收入 '+revenue(p)+' 元，扣利息 '+levy(p)+' 元。預計現金剩 '+(p.cash+revenue(p)-levy(p))+' 元。'
+   next('進入第 5 輪','領收入並付息')
+  }else if(n===3&&p.debt){
+   title='一次還清，還是保留現金？'
+   body='現在還款可以免掉以後的利息，但手上只剩 '+(p.cash-20)+' 元。繼續借著，下一輪又要付息。'
+   pickAction('償還一筆',op(3));pickAction('先留現金接散工',op(4),'再拿 5 元 · 保留貸款')
+  }else{
+   title=p.debt?'現金多，負債也還在':choices[0]?'靠散工完成建港':'已還清貸款'
+   body=choices[0]?'你沒付利息，也沒用掉還款的行動。接散工適合只差一點現金的時候，但換牌可能讓後續成本上升。':p.debt?'手上仍有 '+p.cash+' 元，若留到終局會因這筆債扣 10 分。把周轉金用在能回收的生意，別忘了留一次行動還款。':'你付了 2 元利息，還款又用掉一次行動。開港有了著落，但現金吃緊，下一步可接散工。'
+  }
+ }
+ if(id===1){
+  let mine=s.roads[0]?.i===0
+  if(n===0){
+   title='最後一次行動，先占哪裡？'
+   body='你在大稻埕有茶，怡記在淡水有港。這一段還沒人鋪，輪到怡記時它會優先築路。你可以搶先，也能留錢借道。'
+   pickAction('搶先築水路',road);pickAction('接散工，讓出路權',op(4),'拿 5 元 · 換牌')
+   tip='商路可以共用。借別人的水路每段付 2 元，鐵路每段付 4 元。對手的行動依教案固定。'
+  }else if(n===1){
+   title=mine?'這段路歸你':'怡記搶先開通了水路'
+   body='怡記已完成回合。'+(mine?'你走自己的路免付路費，別家經過則要付你 2 元。':'借道時你付 2 元給怡記。這段路日後也只有怡記能改建鐵路。')+'這次只比較路費，指定賣到海外，不使用怡記的港口。'
+   pickAction('從淡水出貨',ship);tip='預估收入已扣路費。'+(p.hand.includes(4)?'手上的商船牌另加 3 元。':'接散工後沒有商船加成。')
+  }else{
+   title=mine?'路權和路網分都保住了':'少花建設費，多付過路費'
+   body='這一趟路費 '+(mine?0:2)+' 元。按目前局面，你的路網在時代結算可得 '+tally(p).route+' 分。'+(mine?'水路本身 1 分，大稻埕已有翻面茶廠再加 1 分。':'這段路歸怡記，路網分也算給它。')
+   tip='只走一次可以借道。這條路造價 5 元，若用三次，自建可省下 6 元路費。比較時也要考慮手牌和行動。'
+  }
+ }
+ if(id===2){
+  let flourished=choices[0]===0
+  if(!n){
+   title='淡水訂單要求一次交兩批茶'
+   body='大稻埕的一級製茶廠已翻面。可升級成二級廠，或在同樣通往淡水的新竹另開一級廠。不同廠的貨不能合併履約。'
+   pickAction('大稻埕升二級',up);pickAction('新竹另建一級廠',find(m=>m.type==='興建'&&m.c===3&&m.g===1))
+   tip='擴廠不占新庫存，但舊廠會轉回營運面，暫時少 1 元收入。水運最高二級，鐵路時代最高三級。'
+  }else if(n===1){
+   title=flourished?'一座二級廠，剛好履約':'一座新廠，只能賣一批'
+   body='現在每輪收入 '+revenue(p)+' 元，製茶廠庫存剩 '+inventory(p,1)+' 座。'+(ship.idx>=0?'出貨會多收 5 元、加 3 分。':'仍可賣到海外，但拿不到履約獎勵。')
+   pickAction(names[ship.c]+'出貨至淡水',ship)
+  }else{
+   title=p.contracts?'拿到兩批茶的訂單獎勵':'保留舊廠收入，換取更多據點'
+   body='這次出貨得到 '+p.vp+' 分。現在每輪收入 '+revenue(p)+' 元，庫存還有 '+inventory(p,1)+' 座。'+(flourished?'二級茶廠翻面得 8 分，履約再得 3 分。':'兩座一級廠都已翻面，各提供 1 元收入。想拿兩批訂單，還是得擴廠。')
+   tip='正式局點「擴廠」升級。滿級後可用「生產」重新營運，原本拿到的分數會保留。'
+  }
+ }
+ if(id===3){
+  let sold=choices[0]===0,rail=s.roads[0].lv===2
+  if(!n){
+   title='第 12 輪，最後一次行動'
+   body='淡水港已翻面，大稻埕二級廠有茶。現在賣能完成舊訂單、增加翻面據點。留到下輪則可先改鐵路，爭取全程鐵路加分。'
+   pickAction('趕在結算前出貨',ship);pickAction('接散工，留茶到下輪',op(4),'拿 5 元 · 換牌')
+   tip='第 12、24 輪結算路網與銷量領先分（每項 4 分）。這裡只模擬你的商行，練習局賣出茶就能取得茶葉領先分。'
+  }else if(n===1){
+   let x=tally(p)
+   title='先算水運時代的獎勵'
+   body='水路 1 分，兩端有 '+(x.route-1)+' 個已翻面的據點。路網 '+x.route+' 分，銷量領先 '+x.lead+' 分。結算後舊訂單會換掉，水路仍可使用。'
+   next('結算，進入鐵路時代','時代獎勵 ＋'+x.total+' 分')
+  }else if(n===2){
+   title='第 13 輪，安排兩次行動'
+   body='水運獎勵已入帳 '+p.bonus[0].total+' 分。新訂單要砂糖，這批茶只能一般銷售。'+(sold?'舊廠已翻面，可以先擴到三級，再用水路出貨。':'改建自家水路要用 2 煤。全程鐵路出貨多 3 分，混用水路沒有加成。')
+   if(sold)pickAction('升級三級製茶廠',up)
+   else {pickAction('把水路改成鐵路',road);pickAction('保留水路，接散工',op(4),'拿 5 元 · 換牌')}
+  }else if(n===3){
+   title=rail?'全程走鐵路':'從既有水路出貨'
+   body='現在是 '+s.city[0].lv+' 級製茶廠。'+(rail?'整條路都已改建，這次多拿 3 分。':'水路仍可出貨，但沒有全程鐵路加分。')+'自家商路免路費。'
+   pickAction('茶葉出貨至淡水',ship)
+  }else{
+   title=sold?'先履約，再擴廠':rail?'舊貨搭上新鐵路':'保留現金，沿用水路'
+   body='這段練習共得 '+p.vp+' 分，包含水運結算 '+p.bonus[0].total+' 分。'+(sold?'先賣掉庫存，才能在新時代升三級。這輪兩次行動已用完，下輪再評估改建。':rail?'鐵路的好處還包括路網基礎分從 1 變 2，其他商行經過也要付 4 元。':'你省下改建費用，代價是少了全程鐵路的 3 分。')
+   tip='轉換時代前，先看快到期的訂單和能翻面的據點，再決定要留哪些貨。第 24 輪結束就計算總分，不再領收入。'
+  }
+ }
+ return {title,body,tip,opts}
+}
+function takeCourse(id,n,j){
+ if(lesson?.id!==id||lesson.n!==n)return
+ practice(()=>{
+  let option=coursePlan().opts[j];if(!option)return
+  let m=option.move
+  lesson.history.push(structuredClone(s));lesson.choices.push(j)
+  let doMove=a=>act(who(),a,a.card>=0?a.card:0,true)
+  if(m)doMove(m)
+  else {settle();s.pause=false;s.next=0;if(id===3)s.orders=[{p:0,g:2,n:1}]}
+  if(id===1&&!n){
+   settle()
+   // Script the competitor using legal actions, including construction costs.
+   let rivalMove=(test)=>doMove(moves(who()).find(test))
+   if(!s.roads[0])rivalMove(a=>a.k===0)
+   else rivalMove(a=>a.type==='興建'&&a.g===0&&a.c===0)
+   rivalMove(a=>a.type==='興建'&&a.g===0&&a.c===4)
+   settle();s.next=0
+  }
+  lesson.n++
+ })
+ showCourse()
+}
+function showCourse(){
+ practice(()=>{
+  let {id,n,history}=lesson,p=who(),{title,body,tip,opts}=coursePlan(),done=!opts.length
+  if(done)passedCourses.add(id)
+  let road=s.roads[0],left=s.city.find(f=>f.c===0&&f.g===3),right=s.city.find(f=>f.c===3)||s.city.find(f=>f.c===1)
+  function placard(label,img,note){return '<div class="lessonTown"><b>'+label+'</b>'+img+'<small>'+note+'</small></div>'}
+  function tile(f,label,empty){return placard(label,f?art(f.g,f.flip):'<div class="unbuilt">'+empty+'</div>',f?(f.i?'怡記 · ':'')+f.lv+' 級'+(f.flip?' · 已翻面':' · 營運中'):'')}
+  let leftCard=id===0?placard('銀行','<div class="unbuilt loanNum">'+p.debt*20+' 元</div>','待還本金'):tile(left,'淡水',id===2?'海外市場':'港口')
+  let rightCard=id===0?tile(left,'淡水','待建港口'):tile(right,names[right.c],'茶廠')
+  let mid=id===0?'借款 '+p.debt+' 筆':road?(road.i?'怡記':'自家')+(road.lv===2?'鐵路':'水路'):'尚未築路'
+  if(id===2&&right.c===3){
+   leftCard=tile(s.city[0],'大稻埕','')
+   mid='各通淡水';road=null
+  }
+  let controls=opts.map((o,i)=>btn(o.text+'<small>'+o.detail+'</small>','takeCourse('+id+','+n+','+i+')',i?'':'primary')).join('')
+  if(done)controls=btn('重試這一關','startCourse('+id+')')+(id<3?btn('下一關 · '+courses[id+1][0],'startCourse('+(id+1)+')','primary'):btn('回課程選單','courseList()','primary'))
+  let prev=history[history.length-1]?.players[0],signed=x=>x>0?'＋'+x:String(x)
+  studyPage(`<header><b>0${id+1} · ${courses[id][0]}</b>${btn('離開教學','leaveLesson()')}</header>
+   <div class="funds"><span>第 ${s.r} 輪</span><span>剩 ${s.ap} 次行動</span><b>現金 ${p.cash} 元</b><b>得分 ${p.vp}</b></div>
+   <div class="lessonMap">${leftCard}<div class="lessonLane ${road?'open':''} ${road?.lv===2?'railStudy':''}">${road&&road.lv===1?'<img src="junk.webp" alt="">':''}<span>${mid}</span><i></i></div>${rightCard}</div>
+   <div class="lessonHand">${prev?'上一步　現金 '+signed(p.cash-prev.cash)+' 元　得分 '+signed(p.vp-prev.vp)+' 分':'練習局面　'+(id===0?'下輪銀行緊縮':id===2?'淡水收茶 2 批':'淡水收茶 1 批')}</div>
+   <div class="lessonText"><h2 tabindex="-1">${done?'結算 · ':''}${title}</h2><p>${body}</p>
+   <div class="lessonChoices">${controls}</div><aside>${tip}</aside></div>
+   <footer>${btn('課程選單','courseList()')}<small>練習不覆蓋存檔</small>${n?btn('上一步','courseBack()'):btn('重練','startCourse('+id+')')}</footer>`)
+ })
 }
 
 home()
