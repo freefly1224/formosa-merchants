@@ -362,7 +362,38 @@ dialog:has(.familyScene){padding:16px}
  @keyframes page8{from{opacity:.35;transform:perspective(1100px) rotateY(12deg)}to{opacity:1;transform:none}}
  @keyframes ink8{0%,18%{filter:grayscale(1) sepia(.8) blur(5px);opacity:.1;clip-path:circle(0 at 53% 43%)}70%{clip-path:circle(84% at 53% 43%)}100%{filter:none;opacity:1;clip-path:circle(110% at 53% 43%)}}
 }
-</style><main id="app"></main><dialog id="box"></dialog><input type=file accept=".json" id="file" hidden><script>
+#opBox{background:#132823;color:#fff1cb;inset:0;margin:auto;border:none;border-radius:0;width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;padding:0;text-align:center;isolation:isolate}
+#opBox[open]{display:flex;flex-direction:column;justify-content:space-between}
+#opBox::backdrop{background:#122524}
+#opBg,#opBg picture,#opBg img,.opVeil{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#opBg{z-index:-2;overflow:hidden}
+#opBg img{transform:scale(1.055)}
+.opVeil{z-index:-1;background:linear-gradient(#0c1d20c9,transparent 32%,#0b201e80 55%,#081b1afa 100%)}
+@media(prefers-reduced-motion:no-preference){#opBg picture{animation:opFade 1.4s both} @keyframes opFade{from{opacity:0}to{opacity:1}}}
+#opBox header,.opTools{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#opBox header{margin:0 auto;width:100%;background:transparent;position:static;padding:max(5vh,env(safe-area-inset-top)) 6vw 0;letter-spacing:.14em;font-size:clamp(17px,3vw,26px);color:inherit}
+#opBox section{width:min(92%,800px);margin:0 auto;padding-bottom:max(6vh,env(safe-area-inset-bottom));text-shadow:0 2px 6px #000}
+#opBox h2{font-size:clamp(21px,5.8vw,48px);line-height:1.6;margin:8px 0 18px;color:inherit;letter-spacing:.05em}
+#opBox small{color:#ffe0a0;letter-spacing:.19em;font-size:14px}
+#opBox button{color:#173832;min-height:44px;padding:8px 16px;font-size:16px}
+#opBox header b{font-size:inherit}#opBox #opQuit{color:#fff1ca;background:#102320bf;border:1px solid #ffdf99}
+#opBox #opSeek{width:min(96%,480px);height:32px;margin:auto;padding:0;accent-color:#ffd488;cursor:pointer}
+#opBox [hidden]{display:none}
+.opTools{justify-content:center;margin:6px auto 12px;font-variant-numeric:tabular-nums}
+#opError:not(:empty){background:#532d22;padding:6px}
+.cover nav .opSongs{display:grid;grid-template-columns:1.45fr 1fr;gap:6px}
+.cover nav .opSongs button{font-size:14px;padding-inline:3px;line-height:1.4}
+.cover nav .opSongs small{display:block;font-size:12px;color:inherit}
+@media(max-height:470px){#opBox header{padding-top:8px}#opBox h2{margin:0;font-size:24px}#opBox section{padding-bottom:4px}.opTools{margin:0 auto}}
+</style><dialog id="opBox" aria-label="島嶼商路 開場音樂">
+<div id="opBg"></div><div class="opVeil"></div>
+<header><b>島嶼商路</b><button id="opQuit" onclick="opExit()"></button></header>
+<section><small id="opKind"></small><h2 id="opWord"></h2>
+<div id="opError" role="status"></div>
+<input type="range" min="0" step="0.1" id="opSeek" aria-label="歌曲進度">
+<div class="opTools"><button id="opToggle" onclick="opToggle()"></button><span id="opTime"></span></div>
+<small id="opReplay">進入主選單後也能重播</small></section></dialog>
+<main id="app"></main><dialog id="box"></dialog><input type=file accept=".json" id="file" hidden><script>
 const names='淡水 大稻埕 基隆 新竹 苗栗 鹿港 臺中 埔里 嘉義 安平 臺南 打狗'.split(' '),xy=[[16,10],[50,11],[84,10],[33,29],[67,29],[15,48],[49,48],[84,48],[60,68],[16,68],[35,88],[79,89]],ports=[0,2,5,9,11],edges='01 12 03 13 14 24 34 35 36 46 47 56 58 59 67 68 78 89 8a 8b 9a ab'.split(' ').map(x=>[...x].map(y=>parseInt(y,16))),goods=['煤炭','茶葉','砂糖'],shops=['煤礦坑','製茶廠','製糖廠','港口','造船廠'],cards=['礦契','茶契','糖契','路權','商船','銀票','通行帖'],levels=['入門','一般','老手','大師'],colors=['#137264','#b64432','#465ba3','#945291'],houses=['德記洋行','怡記洋行','和記洋行','東興洋行'],events=['風平浪靜','煤荒','茶價上揚','糖市熱絡','航運補貼','工程補貼','銀行緊縮','海外旺季'],pick=n=>Math.floor(Math.random()*n),sum=a=>a.reduce((x,y)=>x+y,0),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),shuffle=a=>{for(let i=a.length-1;i;i--){let j=pick(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 let s
 function draw(){if(!s.deck.length)s.deck=shuffle(Array.from({length:39},(_,i)=>i%13===12?6:i%13%6));return s.deck.pop()}
@@ -563,7 +594,7 @@ let ds=[-1,1,2],tab=0,city=-1,discard=0,actions=[],undo=[],saving=true,fast=fals
 try{s=JSON.parse(localStorage.getItem(key))}catch{}
 function save(){if(s?.family)return saveFamily();try{localStorage.setItem(key,JSON.stringify(s))}catch{saving=false}}
 function pop(title,body,lock=false){box.classList.remove("folioDesk");box.innerHTML='<div class="flex spread"><h2>'+title+'</h2>'+(lock?'':btn('×','box.close()','close'))+'</div>'+body;box.oncancel=e=>{if(lock)e.preventDefault()};box.showModal();box.scrollTop=0}
-function home(){forced=-1;if(slotNo){s=normalGame;normalGame=null;slotNo=0;syncTarget=null;writeProblem="";saving=true}sizeWatch.disconnect();latestMove=null;dismissFlips();playing=false;clearTimeout(timer);box.close();app.innerHTML=`<section class="cover"><article><span class="seal">臺灣</span><h1>島嶼商路</h1><div class="en">FORMOSA &nbsp; MERCHANTS</div><p>煤炭・茶葉・砂糖</p>${rack(true)}<nav><button class="musicLabel8" onclick="jukebox8()">♫ 開場曲與配樂</button>${btn('時代大劇本<small>家族百年　1860 — 1960</small>','libraryHall()','century')}<div class="learnPair">${btn("新手教學","beginLesson()","learnStart")}${btn("進階教學","courseList()","learnStart")}</div>${s?btn(s.done?'查看終局':'繼續遊戲 · 第 '+s.r+' 輪','resume()','primary'):''}${btn('開始新局','setup()',s?'':'primary')}<div class="flex">${btn('遊戲規則','rules()')+btn('讀取存檔',"$('file').click()")}</div><button onclick="historyBook()">史實原型 · 跨年代改編</button></nav></article></section>`;sound8();refresh8()}
+function home(){forced=-1;if(slotNo){s=normalGame;normalGame=null;slotNo=0;syncTarget=null;writeProblem="";saving=true}sizeWatch.disconnect();latestMove=null;dismissFlips();playing=false;clearTimeout(timer);box.close();app.innerHTML=`<section class="cover"><article><span class="seal">臺灣</span><h1>島嶼商路</h1><div class="en">FORMOSA &nbsp; MERCHANTS</div><p>煤炭・茶葉・砂糖</p>${rack(true)}<nav><div class="opSongs"><button onclick="opShow(6)">▶ 平安，勿念<small>完整版 · 4:38</small></button><button onclick="opShow(5)">重播片頭<small>TV90 · 1:30</small></button></div><button class="musicLabel8" onclick="jukebox8()">♫ 台語主題曲與配樂</button>${btn('時代大劇本<small>家族百年　1860 — 1960</small>','libraryHall()','century')}<div class="learnPair">${btn("新手教學","beginLesson()","learnStart")}${btn("進階教學","courseList()","learnStart")}</div>${s?btn(s.done?'查看終局':'繼續遊戲 · 第 '+s.r+' 輪','resume()','primary'):''}${btn('開始新局','setup()',s?'':'primary')}<div class="flex">${btn('遊戲規則','rules()')+btn('讀取存檔',"$('file').click()")}</div><button onclick="historyBook()">史實原型 · 跨年代改編</button></nav></article></section>`;sound8();refresh8()}
 function setup(n=ds.length-1,story=false){ds.length=n+1;for(let i=1;i<=n;i++)ds[i]??=1
 pop(story?'開創家譜 '+targetSlot:'開設商行',`<p>${story?'林家以德記洋行為遊戲席位，四代共 48 輪。新家譜套用時代商情與新版結局。':'你經營德記洋行，與電腦商行競爭 24 輪。'}開局後點「圖板」查看庫存、升級與分配資金。</p>${coachSwitch()}<small>開啟後先看資金、商路和得分試算，確認才出手。可在選單切換。</small><h3>對手人數</h3><div class="flex">${join([1,2,3].map(i=>btn(i+' 位','setup('+i+','+story+')','fill '+(i===n?'on':''))))}</div><h3>對手難度</h3>${join(ds.map((d,i)=>i?`<div class="flex line">${dot(i)}<b class="fill">${houses[i]}</b><select aria-label="${houses[i]}難度" onchange="ds[${i}]=+this.value">${join(levels.map((l,k)=>'<option value="'+k+'" '+(d===k?'selected':'')+'>'+l+'</option>'))}</select></div>`:''))}<small>入門較常嘗試不同路線，一般重視收益，老手會搶訂單與交通要道，大師還會試算下一步。所有人使用相同規則。</small><p>${story?'家譜與自由對局分開儲存。':s?'開新局會取代目前進度。'+btn('先匯出','backup()'):''}</p>${btn(story?'翻開第一封家書':'開局營業',story?'startFamily()':'fresh(ds);resume()','primary full')}`)}
 function historyBook(){
@@ -1526,27 +1557,31 @@ function quick8(t=tab){
  <div class="flex spread"><b>可用 ${balance(who())} 元</b>${btn((forced<0?'自動配牌':'指定'+cards[who().hand[forced]])+' · 換牌','hand8(true)')}</div></div>
  ${order.map(i=>actionButton(actions[i],i)).join('')||'<p>目前沒有這類行動，請改選其他類別。</p>'}${btn('返回地圖','box.close();scrollTo(0,0)','full')}`)
 }
-const pieces8=['茶箱的彼一爿','河口初聲','帳簿易手','鐵道與風雨','重開門扉']
+const pieces8=['茶箱的彼一爿','河口初聲','帳簿易手','鐵道與風雨','重開門扉','平安，勿念 · TV90','平安，勿念 · 完整版']
 let player8,enabled8=false,track8=-1,custom8=-1,error8='',audioSeq=0
 const desired8=()=>custom8>=0?custom8:!playing||!s||s.done?0:s.family?gen()+1:Math.min(4,1+Math.floor((s.r-1)/6))
 function sound8(){
  if(!enabled8||typeof Audio==='undefined')return
+ if(playing&&custom8===6&&!opBox.open)custom8=-1
  let n=desired8()
  if(!player8){
   player8=new Audio()
   player8.ontimeupdate=markLyric8
-  player8.onended=()=>{if(enabled8){custom8=-1;track8=-1;sound8()}}
+  player8.onended=()=>{
+   if(track8===5&&opBox.open){opExit();return}
+   if(track8===6){enabled8=false;custom8=-1;refresh8();return}
+   if(enabled8){custom8=-1;track8=-1;sound8()}}
  }
  if(track8===n&&!player8.paused)return
- if(track8!==n){track8=n;player8.src='music/'+(n?'era'+n:'tea')+'.mp3'}
- player8.loop=n>0
+ if(track8!==n){track8=n;player8.src='music/'+(['tea','era1','era2','era3','era4','pingan-tv90','pingan-full'][n])+'.mp3'}
+ player8.loop=n>0&&n<5
  let id=++audioSeq
- player8.play().catch(()=>{if(id!==audioSeq)return;enabled8=false;error8='音樂暫停，請點曲名重試。';refresh8()})
+ player8.play().catch(()=>{if(id!==audioSeq)return;enabled8=false;error8=opBox.open?'播放失敗，請重試或返回選單。':'音樂暫停，請點曲名重試。';refresh8()})
  refresh8()
 }
 function refresh8(){
  if(typeof document.querySelectorAll!=='function')return
- document.querySelectorAll('.musicLabel8').forEach(x=>x.textContent=enabled8?'♫ '+pieces8[track8]:'♫ 開場曲與配樂')
+ document.querySelectorAll('.musicLabel8').forEach(x=>x.textContent=enabled8?'♫ '+pieces8[track8]:'♫ 台語主題曲與配樂')
  let el=$('active8');if(el)el.textContent=error8||(enabled8?'播放中 · '+pieces8[track8]:'音樂已關閉')
 }
 function listen8(n){
@@ -1564,13 +1599,71 @@ function markLyric8(){
 function jukebox8(){
  pop('島嶼留聲機',`<p id="active8" aria-live="polite"></p>
  <div class="hand8">${btn('隨劇情播放','listen8(-1)','primary')+btn('關閉音樂','listen8(-2)')}</div>
- <p>隨劇情播放會在首頁播開場曲，進入棋盤後依時代換曲。點曲名可指定播放。</p>
+ <p>隨劇情播放會在首頁播放台語主題曲器樂版，進入棋盤後依時代換曲。</p>
+ <div class="hand8">${btn('平安，勿念 · 完整版','opShow(6)')+btn('開場曲 · TV90','opShow(5)')}</div>
  ${btn('♪ 茶箱的彼一爿 · 器樂版','listen8(0)','full primary')}
  <details open><summary>台語歌詞 · 人聲待錄</summary><div id="lines8">${lines8.map(([t,l],i)=>'<div data-line="'+i+'">'+l+'</div>').join('')}</div></details>
- <h3>四代配樂</h3><div class="hand8">${pieces8.slice(1).map((t,i)=>btn('♫ '+t,'listen8('+(i+1)+')')).join('')}</div>
+ <h3>四代配樂</h3><div class="hand8">${pieces8.slice(1,5).map((t,i)=>btn('♫ '+t,'listen8('+(i+1)+')')).join('')}</div>
  ${btn('返回','box.close()','full')}`)
  refresh8();markLyric8()
 }
+const opLines=[[[5.45, "我說，媽，你別把門閂上"], [10.91, "等我回來還要吃晚飯"], [16.36, "那時深信有天還於舊都"], [21.82, "從南京再坐一程就到家"], [27.27, "風啊，請替我捎句話"], [32.73, "我平安，勿念"], [38.18, "遠眺的是離人"], [43.64, "淚眼婆娑的是媽媽"], [49.09, "一衣帶水隔開了"], [54.55, "三代人的傷"], [60.0, "日夜望向家鄉的方向"], [65.45, "爸，今晚回不回家吃飯"], [70.91, "我在台灣回頭一望"], [76.36, "他鄉也成了故鄉"], [81.82, ""]], [[10.91, "那年我把軍衣穿反了"], [16.36, "風把船吹得看不見岸"], [21.82, "我說，媽，你別把門閂上"], [27.27, "等我回來還要吃晚飯"], [32.73, "軍帽壓低雨打在眉上"], [38.18, "我從天黑苦守到天亮"], [43.64, "那時深信有天還於舊都"], [49.09, "從南京再坐一程就到家"], [54.55, "風啊，請替我捎句話"], [60.0, "我平安，勿念"], [65.45, "遠眺的是離人"], [70.91, "淚眼婆娑的是媽媽"], [76.36, "一衣帶水隔開了"], [81.82, "三代人的傷"], [87.27, "信紙薄得能透光"], [92.73, "怎麼摺也摺不短海峽"], [98.18, ""], [109.09, "隔壁嬸嬸把牆敲三下"], [114.55, "說是飯煮多了，來幫忙"], [120.0, "你去時只帶了一雙筷"], [125.45, "後來添了滿桌的碗"], [130.91, "信繞過香港才回到家"], [136.36, "弟弟說妹妹也有了白髮"], [141.82, "夢裡爹娘和弟妹的臉"], [147.27, "一年比一年淡"], [152.73, "風啊，請替我捎句話"], [158.18, "我平安，勿念"], [163.64, "媽把這五個字"], [169.09, "一筆一畫描在手心上"], [174.55, "一衣帶水隔開了"], [180.0, "三代人的傷"], [185.45, "她把回信寫了又刪"], [190.91, "最後也只剩下這五個字"], [196.36, "日夜望向家鄉的方向"], [201.82, "看著看著，頭髮白了"], [207.27, "如今你一出門就有人問"], [212.73, "爸，今晚回不回家吃飯"], [218.18, "風啊，請替我捎句話"], [223.64, "我平安，勿念"], [229.09, "遠眺的是離人"], [234.55, "淚眼婆娑的是媽媽"], [240.0, "一衣帶水隔開了"], [245.45, "三代人的傷"], [250.91, "我在台灣回頭一望"], [256.36, "他鄉也成了故鄉"], [261.82, "媽，我也當爺爺了"], [267.27, "我平安，勿念"], [272.73, ""]]], opBox=$('opBox'), opById=id=>document.getElementById('op'+id)
+let opMode=0,opScene='',opTimer
+function opClock(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function opDraw(){
+ if(!opBox.open)return
+ const full=opMode===6, bound=full?278.18:90, active=opMode&&track8===opMode&&player8
+ const t=active?player8.currentTime:0
+ const rows=opLines[full?1:0],line=rows.filter(x=>x[0]<=t).pop()
+ opById('Word').textContent=line?.[1]||'平安，勿念'
+ opById('Time').textContent=opClock(t)+' / '+opClock(bound)
+ opById('Seek').max=bound
+ opById('Seek').value=t
+ opById('Toggle').textContent=!active?'▶ 播放開場曲':active.ended?'▶ 重播':active.paused?'▶ 繼續':'Ⅱ 暫停'
+ opById('Error').textContent=error8||''
+ const scene=(full?[[0,'E01'],[54,'T02'],[109,'E04'],[131,'E07'],[152,'T02'],[196,'E12'],[218,'E01'],[261,'T02']]:[[0,'E01'],[27,'T02'],[49,'E07'],[65,'E12']]).filter(x=>x[0]<=t).pop()[1]
+ if(scene!==opScene){
+  opScene=scene
+  const pic=document.createElement('picture')
+  pic.innerHTML='<source media="(orientation:portrait)" srcset="scenes/'+scene+'-tall.webp"><img alt="" src="scenes/'+scene+'-wide.webp">'
+  const bg=opById('Bg')
+  bg.append(pic)
+  while(bg.children.length>2)bg.firstChild.remove()
+ }
+}
+function opShow(n){
+ if(box.open)box.close()
+ opMode=n
+ opById('Kind').textContent=n===6?'完整版　·　華語雙聲':'開場曲　·　TV90'
+ opById('Quit').textContent=n===6?'關閉並停播':n?'略過片頭':'直接進入遊戲'
+ opById('Seek').hidden=!n
+ opById('Replay').hidden=!!n
+ if(!opBox.open)opBox.showModal()
+ if(n){
+  if(track8===n&&error8)track8=-1
+  if(track8===n&&player8?.ended)player8.currentTime=0
+  listen8(n)
+ }
+ opDraw()
+ clearInterval(opTimer);opTimer=setInterval(opDraw,200)
+}
+function opToggle(){
+ if(!opMode)return opShow(5)
+ if(!player8||player8.paused)return opShow(opMode)
+ audioSeq++;player8.pause();opDraw()
+}
+function opExit(){
+ const was=opMode
+ clearInterval(opTimer);opMode=0;opBox.close()
+ listen8(-2);if(player8&&was){player8.currentTime=0;track8=-1}
+ try{sessionStorage.setItem('fm-op1','1')}catch{}
+}
+opBox.oncancel=e=>{e.preventDefault();opExit()}
+opById('Seek').oninput=e=>{if(player8&&Number.isFinite(player8.duration))player8.currentTime=+e.target.value}
+function opStart(){
+ try{if(sessionStorage.getItem('fm-op1'))return}catch{}
+ opShow(0)
+}
 
-home()
+home();opStart()
 </script></html>
