@@ -1,0 +1,25 @@
+{
+  "name": "渡火錄",
+  "short_name": "渡火錄",
+  "lang": "zh-Hant-TW",
+  "id": "/formosa-merchants/duhuolu/",
+  "start_url": "/formosa-merchants/duhuolu/",
+  "scope": "/formosa-merchants/duhuolu/",
+  "display": "standalone",
+  "theme_color": "#112f2c",
+  "background_color": "#112f2c",
+  "icons": [
+    {
+      "src": "/formosa-merchants/duhuolu/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/formosa-merchants/duhuolu/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
