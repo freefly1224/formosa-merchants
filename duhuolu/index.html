@@ -39,6 +39,97 @@
 @media(max-width:790px){.atlas-wrap{margin:16px 0;padding:8px}.atlas-head h3{font-size:1.12rem}.world-canvas{min-width:920px}.atlas-sub{font-size:12px}.town-canvas{min-height:255px}.town-canvas .atlas-pin{width:29%;font-size:14px;padding:4px 2px}.town-canvas .atlas-pin .pin-status{font-size:10px}.atlas-quick button{min-height:40px;font-size:13px;padding:5px 9px}}
 @media(max-width:365px){.town-canvas .atlas-pin{font-size:13px}.town-canvas .atlas-pin .pin-status{font-size:10px}.atlas-wrap{padding:6px}}
 
+
+/* 渡火錄 v3・江湖卷軸與人物行裝 */
+:root{--ink:#244239;--cinn:#9a4430;--sage:#3e6d59;--line:#cbb78a;--light:#f7f0dc;--gold:#ecd5a4}
+body{background:#102d27}
+.game{background:radial-gradient(ellipse at 10% 0,#345648,#132f28 70%);background-attachment:fixed;padding-inline:12px}
+.game>.column{max-width:1180px}
+.head{position:relative;border-bottom:1px solid #bb9c6b55}
+.head .logo{letter-spacing:.16em;color:#f1dba8;text-shadow:0 2px 10px #061f18}
+.head .logo:after{content:"";display:inline-block;width:10px;height:10px;margin-left:6px;background:#b95037;border:1px solid #f0c682;vertical-align:middle;transform:rotate(7deg)}
+.head .bars .track{background:#6a958b35;box-shadow:inset 0 1px 1px #051e18}
+.head .wallet{color:#fbe3a7;white-space:nowrap}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:0;max-width:1180px;box-shadow:0 3px 12px #0a211b6b;border-color:#c8a96c80;border-radius:2px 2px 0 0}
+.menu button{font-family:var(--serif);font-weight:700;min-height:50px;padding:8px 3px;color:#f4e4b9;transition:background .15s}
+.menu button.lit{color:#213d30;background:linear-gradient(145deg,#f4e3b5,#d7b87e);box-shadow:inset 0 -4px #9e4730}
+.menu .menu-more{display:none}
+.sheet{background-color:#f6eecf;background-image:radial-gradient(ellipse at 15% 8%,#fffaf0aa,transparent 45%),repeating-linear-gradient(95deg,#a8864910 0,transparent 1px,transparent 7px);border:1px solid #cbb98f;border-top:0;box-shadow:0 15px 40px #071c1666;min-width:0}
+.sheet h1,.sheet h2,.sheet h3{font-family:var(--serif);letter-spacing:.08em}
+.sheet h2{font-size:clamp(1.3rem,2.4vw,1.72rem)}
+.sheet h3{color:#495d3e}
+.sheet .card,.sheet button.tile{border-radius:5px;box-shadow:0 2px 6px #5d4c3210;background:linear-gradient(145deg,#fffcf2d9,#f4ead0bd);border-color:#bfae80}
+.sheet .night{border:1px solid #bfa16a;background:linear-gradient(145deg,#294b3c,#16372e);box-shadow:inset 0 0 0 3px #dbbd7420}
+.sheet .night h2{color:#ffe3a1}
+.sheet .badge{border-radius:3px;background:#a4492b;color:#fff1cd;border-color:#bc9b62;box-shadow:inset 0 0 0 2px #813b27;font-family:var(--serif)}
+.sheet .listitem{padding:12px;border:1px solid #cbbb9229;margin:5px 0;border-radius:4px;background:#fffaf063;min-width:0}
+.sheet .listitem>div:first-child{min-width:0;overflow-wrap:anywhere}
+.sheet .listitem .row{justify-content:flex-end}
+.sheet .tabs button{min-height:42px;padding:7px 10px;border-color:#b9a36e}
+.sheet .flash{animation:none}
+.ui-crumb{display:flex;align-items:center;gap:8px;border-bottom:2px solid #ae965a78;margin:0 0 17px;padding-bottom:8px;position:relative;color:#7d5a35;font-size:13px;font-weight:700;letter-spacing:.1em}
+.ui-crumb:after{content:"";position:absolute;right:0;bottom:-3px;width:48px;height:4px;background:linear-gradient(90deg,transparent,#9b492f)}
+.ui-crumb .ui-mark{display:inline-block;background:#9a4430;color:#fff0cc;padding:2px 4px;border-radius:2px;transform:rotate(-4deg);letter-spacing:0;font-family:var(--serif)}
+.ui-ornament{display:block;width:100%;height:35px;margin:4px 0 12px}
+.ui-tabs{display:flex;gap:7px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #bda675;padding-bottom:10px;margin:0 0 14px}
+.ui-tabs button{min-height:44px;min-width:95px}
+.doll-layout{display:grid;grid-template-columns:minmax(146px,1fr) minmax(220px,1.25fr) minmax(146px,1fr);grid-template-areas:"left figure right";gap:14px;align-items:stretch;margin:15px 0;background:linear-gradient(135deg,#e8dcc0,#f8efda);border:1px solid #bba471;border-radius:7px;padding:14px;position:relative}
+.doll-figure{grid-area:figure;min-width:0;text-align:center;padding:7px 9px 12px;border:1px solid #bca475;border-radius:90px 90px 4px 4px;background:#f7f0dc;position:relative;box-shadow:0 4px 12px #523f2419}
+.doll-figure svg{width:100%;height:auto;max-height:390px;display:block}
+.doll-figure h3{color:#603f29;margin:4px 0 2px}
+.doll-figure small{color:#725637}
+.doll-left,.doll-right{display:flex;flex-direction:column;gap:12px;justify-content:center;min-width:0}
+.doll-left{grid-area:left}.doll-right{grid-area:right}
+.gear-slot{display:block;width:100%;text-align:left;min-height:105px;border:1px solid #ad935f;background:linear-gradient(160deg,#fff8df,#e9d9b7);padding:10px 12px;border-radius:4px;box-shadow:inset 0 0 0 3px #f3e8ce,0 2px 5px #71532921;min-width:0;white-space:normal}
+.gear-slot .gear-notch{display:block;float:left;font-family:var(--serif);font-size:19px;font-weight:900;text-align:center;margin:2px 8px 4px 0;line-height:32px;width:34px;height:34px;background:#264d3c;border:1px solid #bda56b;color:#ffe8b4;box-shadow:inset 0 0 0 2px #18382c;border-radius:4px}
+.gear-slot .gear-label{display:block;font-size:12px;color:#795931;font-weight:700;letter-spacing:.1em}
+.gear-slot .gear-selected{display:block;font-family:var(--serif);font-weight:800;overflow-wrap:anywhere;line-height:1.4;font-size:17px;color:#253c2a}
+.gear-slot small{clear:both;color:#685936;margin:4px 0 0;overflow-wrap:anywhere;font-size:12px}
+.gear-slot .gear-click{display:block;margin-top:5px;color:#994b31;font-size:11px;letter-spacing:.05em}
+.gear-slot.gear-relic .gear-notch{background:#8c5131;box-shadow:inset 0 0 0 2px #6b3825}
+.gear-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 15px}
+.gear-metric{padding:9px 12px;border:1px solid #baa170;border-radius:4px;background:#fff9e9;min-width:0;text-align:center}
+.gear-metric small{font-size:12px;color:#806239}
+.gear-metric strong{font:800 21px var(--serif);color:#244b37;overflow-wrap:anywhere}
+.gear-picker{max-height:min(54svh,440px);overflow:auto;overscroll-behavior:contain;padding:0 4px}
+.gear-option{display:block;width:100%;text-align:left;padding:10px;margin:6px 0;line-height:1.4;border:1px solid #b8a16e;background:#fff7e4;border-radius:5px;min-height:50px}
+.gear-option small{font-size:12px;color:#675b42}
+.gear-option.is-on{border-color:#78905f;background:#d9e6c5;color:#29472d}
+.gear-option .gear-diff{color:#874630;display:block;font-size:12px;margin-top:4px}
+@media(max-width:790px){
+ .game{padding-inline:6px;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+ .game>.column{width:100%;min-width:0}
+ .head{display:grid;grid-template-columns:minmax(78px,1fr) minmax(112px,1.35fr) auto;gap:4px 8px;padding:8px 9px;align-items:center}
+ .head .logo{display:none}.head>.bars{grid-column:2;grid-row:1;min-width:0;width:100%;max-width:none}
+ .head .bars>div{font-size:12px;gap:4px}.head .bars .track{min-width:14px;height:6px}
+ .head .wallet{display:flex;gap:7px;align-items:center;grid-column:1/3;grid-row:2;min-width:0;font-size:12px;white-space:normal;overflow-wrap:anywhere;color:#ffe4aa}
+ .head .wallet small{font-size:11px;line-height:1.25}
+ .head>button{grid-column:3;grid-row:1/3;padding:7px 9px}
+ .head>div:first-of-type small{font-size:11px;line-height:1.35}
+ .menu{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;top:auto;padding:2px 3px max(4px,env(safe-area-inset-bottom));background:#112f27f7;z-index:6;box-shadow:0 -5px 15px #0e2a2077}
+ .menu .menu-secondary{display:none}.menu .menu-more{display:block}
+ .menu button{min-width:0;min-height:51px;padding:7px 1px;font-size:15px;line-height:1.2;white-space:nowrap}
+ .menu button.lit{box-shadow:inset 0 3px #a14c32}
+ .sheet{margin:0;padding:13px 12px 25px;overflow-wrap:anywhere}
+ .sheet .listitem{padding:9px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+ .sheet .listitem .row{justify-content:flex-start}
+ .sheet .listitem>div:first-child{min-width:min(100%,145px)}
+ .sheet .tabs{gap:5px}.sheet .tabs button{padding:7px 8px}
+ .ui-ornament{height:25px;margin:2px 0 7px}
+ .ui-crumb{font-size:12px;letter-spacing:.03em;margin-bottom:12px}
+ .doll-layout{gap:8px;padding:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"figure figure" "left right"}
+ .doll-figure{max-width:240px;width:100%;margin:auto;border-radius:70px 70px 4px 4px;padding:5px 6px 8px}
+ .doll-figure svg{max-height:265px}
+ .doll-left,.doll-right{gap:8px;justify-content:flex-start}
+ .gear-slot{min-height:110px;padding:8px;font-size:14px}
+ .gear-slot .gear-notch{width:28px;height:28px;line-height:26px;font-size:16px;margin-right:5px}
+ .gear-slot .gear-selected{font-size:15px}
+ .gear-slot .gear-label,.gear-slot small{font-size:11px}
+ .gear-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gear-metric strong{font-size:19px}
+}
+@media(max-width:365px){.menu button{font-size:13px}.head{gap:4px;grid-template-columns:minmax(70px,1fr) minmax(95px,1.35fr) auto}.sheet{padding-inline:9px}.gear-slot{padding:7px}.gear-slot .gear-selected{font-size:13px}}
+
 </style></head><body><main id="app"><p>正在展卷，若畫面停在此處，請以可執行 JavaScript 的瀏覽器開啟完整 HTML 檔案。</p></main><aside id="toast" role="status"></aside><dialog id="dialog"></dialog><input type="file" accept=".json,application/json" id="load" hidden><script>
 "use strict";
 const W=[{"name":"蘆渡","desc":"淺灘的蘆葦高過了馬背，渡棚裡掛著三十雙舊草鞋，掌篙的說，總有人要回來拿。","people":[{"name":"方汀蘭","job":"擺渡人","line":"上船先說一件快樂的事，這條河聽過太多哭聲。"},{"name":"董阿泉","job":"補網師","line":"魚能從破洞逃走，人情可沒這麼容易。"},{"name":"羅宜秋","job":"守燈人","line":"閘上若點起三盞紅燈，這裡就得連夜搬家。"},{"name":"田小五","job":"拾螺童","line":"那枚銅錢是螺吐給我的，借你看就好。"},{"name":"梅素","job":"絞纜工","line":"白麻繩沾了血，放到水裡會有人來問價。"},{"name":"許平","job":"賣茶人","line":"茶錢算船家的，船家說算你的。"},{"name":"梁彪","job":"腳夫","line":"一袋稻米兩個人扛，倒要我一個人簽收。"},{"name":"武彤","job":"箍桶匠","line":"盛過河泥的桶，刷十回還聞得見鐵鏽。"},{"name":"錢拾月","job":"船戶","line":"岸上那幾道白線，是我爹每年量的水位。"},{"name":"馬老祥","job":"魚販","line":"問河神吃什麼？我看吃秤砣，儘是沉的。"}],"bond":{"age":26,"gender":"女","like":"herb","date":"汀蘭帶你鑽進蘆花叢，船槳一收，兩人仰躺在甲板上，等一朵雲從船頭走到船尾。","request":"阿爹說末班船只要還有人等就得開，可我也想在天黑以前回家吃一回熱飯。","choices":[{"label":"排張輪值表","after":"你去挨家敲門，最後連賣茶的都學會了撐篙，汀蘭終於在晚飯時嚐到脆魚皮。"},{"label":"把飯帶上船","after":"你提了兩只冒著白煙的竹筒上船，往後渡口多了個規矩，末班船要先吃飯。"}],"vow":"我愛這條河，也愛岸上的人，你想去哪裡都說一聲，我給你留個靠窗的位子。","end":"每年蘆花白了，你們又會在那艘舊船上猜雲的形狀，猜輸的那個洗碗。"},"quest":{"title":"打不開的結","from":1,"to":1,"who":2,"text":"這張網上有個結，我解了半輩子。替我拿去石橋集，問問當年打結的人肯不肯鬆手？","finish":"他還留著啊？那是我綁的同心結，告訴他，婚宴我要坐主桌。"}},{"name":"石橋集","desc":"石橋兩頭分屬兩縣，橋心一張長凳上總坐滿了等人和解的街坊，腳下便是縣界。","people":[{"name":"柯景春","job":"代書","line":"我的字一向端正，惟獨替自己寫的情書歪了些。"},{"name":"曾六安","job":"算盤匠","line":"算盤少一珠，照樣算得出誰在短斤少兩。"},{"name":"邱朝雲","job":"織帶娘","line":"這一頭牽著誰的手，我閉著眼也知道。"},{"name":"柳心禾","job":"戲班旦角","line":"我站在橋上唱，兩縣都得給我貼賞。"},{"name":"路大同","job":"巡丁","line":"他們都說我管得寬，其實我就管半座橋。"},{"name":"胡舟","job":"賣傘人","line":"東頭下雨西頭晴，我這生意做得累。"},{"name":"辛眉","job":"洗衣婦","line":"那件官衣的領口，繡了個已故的名字。"},{"name":"金守信","job":"典當商","line":"好刀一把值五貫，好刀鞘有時值十貫。"},{"name":"林春燕","job":"糖畫師","line":"看你滿臉煞氣，給你畫隻小兔壓一壓。"},{"name":"龐有福","job":"傳話人","line":"傳好話免錢，傳壞話先說對方會不會武。"}],"bond":{"age":29,"gender":"男","like":"coin","date":"景春提議兩人隔著縣界各寫一紙訴狀，你寫他常忘了吃飯，他寫你笑起來叫人分心。","request":"我替鄰居寫了十年狀紙，越寫仇人越多，想把鋪子改成茶館，可又怕沒了收入。","choices":[{"label":"試辦一日茶會","after":"你搬出長凳，景春泡了茶，兩個告了三年狀的老頭為了搶著付帳又吵了一回。"},{"label":"兼寫家書","after":"你在門口掛起紅箋，第一封家書寫到夜半，景春才發現收信的人正是自己。"}],"vow":"往後我們有了爭執，先把話寫下來，等茶涼一點，我會把你的那頁讀出聲。","end":"橋心多了一只信匣，裝滿你們寫給彼此的家常話，最常見的一句是「飯在鍋裡」。"},"quest":{"title":"少一顆珠","from":1,"to":2,"who":2,"text":"把這副算盤送去南倉，少的那顆珠別補。我想知道對方上回怎麼算出全年無虧。","finish":"缺的正是萬位，每回算到這裡珠子就落桌下了，難怪帳房養的貓這麼胖。"}},{"name":"南倉","desc":"高腳穀倉一字排開，屋簷下垂著稻穗和捉鼠的銅鈴，風吹過來，半條街都在響。","people":[{"name":"游滿穗","job":"糧棧掌櫃","line":"你倒說說，一碗飯要經過多少雙手才吃得到？"},{"name":"蕭阿發","job":"點心師","line":"我的酥餅少了一角，幸好客人都說好兆頭。"},{"name":"洪守一","job":"查帳員","line":"滿倉的糧要是能吃，何必半夜運石子進去？"},{"name":"駱貴","job":"捕鼠人","line":"最懂糧價的還是老鼠，哪倉缺米牠先搬。"},{"name":"江小梅","job":"穀販","line":"米缸見底，才知道誰是肯分你半碗的人。"},{"name":"秦烈","job":"護倉武師","line":"夜裡有人對著倉門練刀，刀背上全是泥。"},{"name":"尤漢青","job":"糧船主","line":"我認得漲水的聲音，比打雷更近。"},{"name":"朱阿花","job":"繡娘","line":"把稻穗繡在袖裡，討個衣食無缺。"},{"name":"貝成材","job":"搭棚匠","line":"空倉的回音特別響，想不想去聽一回？"},{"name":"連玉竹","job":"釀酒人","line":"酒埕封了十年，醉過的人倒還沒醒。"}],"bond":{"age":32,"gender":"女","like":"coin","date":"滿穗挑了兩把米，讓你蒙眼嚐新舊，你一口說出灶邊藏著的醃瓜，惹她笑翻了飯碗。","request":"今年佃戶繳不齊租，叔父要我收回田地，我想保住他們，卻也得讓夥計領到工錢。","choices":[{"label":"改以工抵租","after":"你們翻修了老倉漏雨的屋頂，第一場雨過後，省下的糧剛好夠大家過冬。"},{"label":"合辦飯攤","after":"你幫忙洗了七天碗，門前的長隊繞了半條巷子，滿穗把田契一張張收回櫃裡。"}],"vow":"我會記得你喜歡鍋底那層焦香，至於帳本上那欄家人，我想請你親手落筆。","end":"你們家的飯桌年年加長，總有新來的夥計問，怎麼每鍋飯都要特地煮焦一點。"},"quest":{"title":"旺來的鏢","from":1,"to":3,"who":2,"text":"老闆點名要「旺來」，我把鳳梨做成一盒酥餅。幫我送去魚市，看看這趟生意能不能成？","finish":"原來是鳳梨酥！我家狗就叫旺來，叫牠去顧攤，這下全條街只有牠不能吃。","egg":"旺來顧攤","hint":"先到堆滿稻穀的地方，找一個在餅皮上壓花的人。"}},{"name":"魚市","desc":"天還沒亮，拍賣魚貨的喊聲已經蓋過雞啼，魚鱗貼在石階上，像一地碎銀。","people":[{"name":"蘇望海","job":"潛夫","line":"水底安靜得很，除了有個地方每晚都敲三下。"},{"name":"卓鶯","job":"修船師","line":"整條船都能換，唯獨船名不能隨便改。"},{"name":"潘金枝","job":"魚行老闆","line":"看好腳下，那隻黃狗比我還懂得招呼客人。"},{"name":"楊石榴","job":"賣冰人","line":"這塊冰從北邊運來，原來有現在三倍大。"},{"name":"溫啟","job":"蝦商","line":"蝦鬚捲成一團，那是水裡不對勁。"},{"name":"曹魁","job":"拍賣師","line":"我喊三聲就算數，你眨眼可算出價。"},{"name":"薄芸","job":"養蚌人","line":"有些蚌藏住一輩子的痛，也沒長出珍珠。"},{"name":"蔣通","job":"船牙","line":"想買船得先看底下有沒有鑿過又補的洞。"},{"name":"高念","job":"畫匠","line":"畫魚最難的是眼睛，畫人也是。"},{"name":"畢康","job":"秤師","line":"一把秤能稱活魚，稱不出誰把河賣了。"}],"bond":{"age":27,"gender":"男","like":"ore","date":"望海領你去水邊照燈，萬千小魚跟著兩團光游動，他故意讓兩道光偷偷碰在一起。","request":"我弟想跟我下水撈一只沉箱，當年師父就是在那個彎道失蹤，我不知道怎麼攔他。","choices":[{"label":"陪他畫水底圖","after":"你們把暗流畫在沙上，望海第一次說起師父的事，弟弟默默把鉛墜收進抽屜。"},{"label":"請船家拖網","after":"三家船戶合力拖回滿網破瓦，弟弟挑出一片青瓷，說這就算替師父帶回了東西。"}],"vow":"我以前只學過怎麼憋一口氣，遇見你以後，終於也肯浮上來說我會怕。","end":"望海教孩子們游水，第一堂課總在教人向岸上求救，你坐在岸邊負責回應。"},"quest":{"title":"無名船","from":1,"to":4,"who":2,"text":"把這塊船牌帶到望江樓，問那個常坐窗邊的人，想好新船叫什麼了嗎？我刻字的鑿子可都磨鈍了。","finish":"就刻「隨便」吧，我娘生前總說隨便去哪都好，只要我們一起上船。"}},{"name":"望江樓","desc":"一座酒樓蓋過老城牆，梯間掛滿行客留下的詩句，最頂上那層只許帶著故事的人進去。","people":[{"name":"杜如弦","job":"說書人","line":"別急著猜結局，茶還燙著呢。"},{"name":"孟秋露","job":"酒保","line":"客人都說酒淡，等他們走直了我再信。"},{"name":"康宜平","job":"行腳商","line":"這扇窗能看見我娘從前洗菜的石階。"},{"name":"任長策","job":"棋師","line":"賭一杯茶，三手之內你就要後悔。"},{"name":"牛海","job":"廚子","line":"我這鍋湯救過兩個幫派的交情。"},{"name":"衛寧","job":"跑堂","line":"臨江那桌有暗格，筷子輕輕敲一下就開。"},{"name":"郝惜花","job":"賣花人","line":"你要是送給自己，這枝就不收錢。"},{"name":"鄒雁","job":"吹笛人","line":"今夜風往北吹，關外的人或許也能聽見。"},{"name":"姜問渠","job":"落榜書生","line":"我把文章換了酒，總算有人說它值錢。"},{"name":"方懷禮","job":"退役校尉","line":"河上的火光有規矩，三短一長是換班。"}],"bond":{"age":31,"gender":"女","like":"coin","date":"如弦把醒木塞給你，自己坐到台下，一臉認真地追問兩個萍水相逢的人後來怎麼了。","request":"有位遺孀來求我改掉一段英雄傳，她說她的丈夫在橋上逃跑過，哪裡配得上滿堂掌聲？","choices":[{"label":"登門聽她說完","after":"你們聽到天亮，才知道那人轉身去抱了橋頭的孩子，如弦為她留了一個前排座位。"},{"label":"請她上台","after":"遺孀只說了句「那天他很害怕」，台下好幾個老兵跟著點頭，如弦悄悄放下醒木。"}],"vow":"我的故事裡向來少了一個願意聽到最後的人，今晚收了攤，能不能再陪我坐會兒？","end":"如弦年老時仍把醒木交給你，說這一段兩人都在場，總得換個人來講。"},"quest":{"title":"封了口的壺","from":1,"to":5,"who":2,"text":"這壺酒請你送到松關，千萬別讓人揭封。當年約好，等他肯認輸我才准他喝。","finish":"這局棋我贏定了，壺底壓著他上回偷走的那顆黑子，你聽，還在響呢。"}},{"name":"松關","desc":"松林遮住兩側陡坡，過關的人都往老樹上綁一截紅線，回程時再取下來給家人看。","people":[{"name":"裴松年","job":"巡山客","line":"樹枝往下折，是鹿經過，往上挑才是有人走。"},{"name":"何茂","job":"關吏","line":"我這張臉夠兇嗎？新來的都說我太好說話。"},{"name":"鄧雪生","job":"守關棋手","line":"關門一閉，天下就只剩十九條線。"},{"name":"謝照水","job":"樵夫","line":"鋸得這麼平整，山崩可沒這等本事。"},{"name":"翁玉緣","job":"松脂商","line":"這一滴松香封住的，是去年夏天的蟬。"},{"name":"莫長秀","job":"武館師傅","line":"想學功夫，先把氣喘勻了再爬這段坡。"},{"name":"阮星","job":"弓匠","line":"弓弦繃得太緊，夜裡自己就會斷。"},{"name":"花巧","job":"採菇人","line":"一場雨過後，山路會多出幾百把小傘。"},{"name":"祁大壯","job":"挑炭工","line":"我這擔炭過一個關，就要輕上兩斤。"},{"name":"於淮","job":"路祭僧","line":"過客腳下沾的泥，比書上的地圖還全。"}],"bond":{"age":35,"gender":"男","like":"herb","date":"松年編了個松針小鹿放在你掌中，你學他吹起葉笛，引來一頭真的小鹿遠遠張望。","request":"我守了十年山，有人出重金要買我認的老路，說為了通商，我看他們身上都背著弓。","choices":[{"label":"帶他們走官道","after":"你裝作不識山路，領著商隊兜回關口，松年在檢貨處找到一大疊收購鹿皮的契紙。"},{"label":"和山民一起守路","after":"山民們背著鋤頭來幫忙，獵商見狀打道回府，松年把大家的名字刻上第一塊路碑。"}],"vow":"我知道回家的路有幾百條，現在又多了一條，沿著你的腳印往前走就對了。","end":"秋天一到，你們就提著籃子去巡松林，籃底總會留幾顆栗子給那頭漸老的鹿。"},"quest":{"title":"空白過所","from":1,"to":6,"who":2,"text":"這張過所一個字也沒寫，卻蓋齊了章。幫我送給落霞驛的老友，問他這是給誰用的？","finish":"給我那匹老馬的，牠替官家送了十五年信，總該有一回自己挑去哪裡。"}},{"name":"落霞驛","desc":"老驛站倚著紅土坡，日落時西牆和路上的塵土一同發亮，連馬尾都鍍上一層金。","people":[{"name":"駱緋","job":"驛騎","line":"有些信得親手送到，收信人的表情也算回信。"},{"name":"陸阿弦","job":"風箏匠","line":"我這隻雁飛得可比驛馬遠，缺點是認不得路。"},{"name":"侯三通","job":"驛丞","line":"我最老的夥計吃草，還喜歡偷嚼人家的袖子。"},{"name":"杭雲","job":"裱畫匠","line":"牆上那幅落日是我畫的，底下藏著半幅軍圖。"},{"name":"包一信","job":"郵卒","line":"寄信人只畫一棵樹，我照樣知道要送哪間屋。"},{"name":"史紅豆","job":"餅嫂","line":"這餅中間穿了孔，趕路時能一串掛在腰間。"},{"name":"車正","job":"馬醫","line":"馬在裝跛，好傢伙，就等我拿麥芽出來。"},{"name":"祝雙","job":"裁縫","line":"驛卒的衣角要縫厚些，藏封信也不打眼。"},{"name":"歐陽玉","job":"鐫印師","line":"同一枚官印，不該有兩種不同的裂痕。"},{"name":"程笑","job":"牽馬童","line":"你說馬跑得快，牠的影子會不會跟丟？"}],"bond":{"age":24,"gender":"女","like":"ore","date":"駱緋牽兩匹馬去追落日，跑到山頂只剩一線餘暉，她說這次可算追到了，手還牽著。","request":"我收了封退回來的家書，弟弟在信封上寫了「查無此人」，他還在氣我離家那年失約。","choices":[{"label":"替她挑個回禮","after":"你們照著舊圖紮了隻風箏，回信只有歪歪扭扭五個字，問姊姊何時放。"},{"label":"陪她走回去","after":"她第一次沒有騎馬回家，弟弟在門後等了半天，最後忍不住衝出來幫她拎行李。"}],"vow":"我想把你的住處填在每一封信的背面，這樣就算寄丟了，也有地方可以回去。","end":"你們輪流出門，誰先回來就把報平安的風箏放得老高，十里外的旅人都看得見。"},"quest":{"title":"飛還是不飛","from":1,"to":7,"who":2,"text":"幫我把這隻紙雁送上斷劍坪，說好了讓劍客一劍斬斷牽線。這回記得提醒他，線在雁的下面！","finish":"上回還不是他把線繫在我腰帶上，我若真出劍，整座山可都有笑話聽了。"}},{"name":"斷劍坪","desc":"風吹著滿地斷劍低吟，偶爾有初出茅廬的劍客上山比武，走下來時手裡多半只剩劍鞘。","people":[{"name":"燕歸遲","job":"磨劍師","line":"刃口那道小缺，剛好卡住你不肯收手的一招。"},{"name":"白阿貴","job":"賣肉圓的","line":"我們家的丸子皮薄餡滿，爭議全在那口鍋。"},{"name":"樂清鋒","job":"試劍客","line":"我一生最難纏的對手，是南邊那個做風箏的。"},{"name":"石靈","job":"收鐵人","line":"這把號稱天下第一的劍，我已經撿到三把了。"},{"name":"管離","job":"唱名官","line":"報上名號，我只收十個字以內的。"},{"name":"馬思同","job":"敗劍客","line":"輸了一招，可我好像終於能睡個好覺了。"},{"name":"阿佑","job":"小學徒","line":"師父說斷劍能換糖，我今天撿了兩顆糖。"},{"name":"屈嵐","job":"抄譜人","line":"山上賣的劍譜，第七頁全被人撕去了。"},{"name":"墨來","job":"製鞘師","line":"鞘做好那天，客人說自己已決定封劍。"},{"name":"安九","job":"茶棚主人","line":"我這桌子換過四輪，誰再劈就請誰賠。"}],"bond":{"age":30,"gender":"男","like":"ore","date":"歸遲挑了兩截斷刃，磨成一雙小魚，湊在一起正好首尾相連，你偷偷交換了魚尾上的繩色。","request":"昔日同門送來把破劍，想請我修成原樣，那是他贏我的劍，也是我負氣砸斷的。","choices":[{"label":"把裂口鑲成金線","after":"你幫他穩住劍柄，金色裂痕從此留在劍脊上，同門說這回連那場架也一併留住了。"},{"label":"重鑄一對短劍","after":"你添了最後一鏟炭，兩人各取一把，重演當年的招式，這回都在最後半寸停了手。"}],"vow":"我的手習慣了跟鐵打交道，要是握疼了你，記得提醒我，別讓我猜。","end":"歸遲偶爾再上劍坪，腰間只掛著一尾小鐵魚，另一尾在你手裡輕輕敲著拍子。"},"quest":{"title":"油與蒸氣之爭","from":1,"to":8,"who":2,"text":"白石堡下了戰帖，問肉圓究竟該用蒸的還是炸的。替我送去這兩顆，叫他吃完再拔刀！","finish":"我拔刀是要切開分著吃啊！左手一顆彰化油泡肉圓，右手一顆清蒸肉圓，空手才會打架。","egg":"肉圓南北決","hint":"斷劍堆裡有位不用劍的高手，門前擺了蒸籠和油鍋。"}},{"name":"白石堡","desc":"白岩砌成的厚牆能抵擋風雪，城裡卻連一口井都沒有，每天清早都有人推車下坡載水。","people":[{"name":"尹雁書","job":"築城師","line":"磚縫能讓水過，才不至於讓一座城跟著水走。"},{"name":"閻七","job":"鑿石工","line":"石頭裡也有脾氣，順著它的紋路才劈得開。"},{"name":"施明火","job":"堡中主廚","line":"我這把刀見過最多的對手，叫做紅蔥頭。"},{"name":"冷雲岫","job":"運水人","line":"這坡早上特別難爬，倒是講悄悄話的好地方。"},{"name":"郭開","job":"戍卒","line":"守這堵牆十年，今天頭一回看它滲出水。"},{"name":"楊珀","job":"石雕師","line":"請神像往旁邊一點，底下那塊石頭刻著字。"},{"name":"傅四海","job":"測繪官","line":"府裡要我少畫一條河，我說紙上放得下。"},{"name":"鹿米","job":"鴿舍主人","line":"腳繫黑線的鴿子從來不在日間出門。"},{"name":"烏青","job":"鍋匠","line":"鍋底破了好補，信任破了就難嘍。"},{"name":"陳喜木","job":"木架工","line":"我做的梯子有一階會響，專防半夜偷酒的。"}],"bond":{"age":36,"gender":"女","like":"ore","date":"雁書帶你爬上最高的角樓，一起畫日影移動的軌跡，畫到黃昏，紙上已是兩個相依的人。","request":"老城牆裂了一道口，父親當年監工的石印就在旁邊，堡主叫我趁夜拿灰抹平。","choices":[{"label":"召集老師傅會勘","after":"你舉著燈讓老人們摸過石縫，他們認出埋在牆裡的舊水道，雁書連夜重畫了圖。"},{"label":"拓下石印再拆牆","after":"你把拓片收進布袋，第一塊石頭落下，背後露出她父親刻的警語，寫著逢水必開。"}],"vow":"想請你和我留一扇隨時能開的門，讓風進來，也讓我們都有出門的自由。","end":"堡中終於有了蓄水池，池邊鋪著兩人一起挑的石磚，下過雨便浮出一幅牽手的影子。"},"quest":{"title":"一塊會唱的石頭","from":1,"to":9,"who":2,"text":"把這塊石頭帶去雁門鎮，讓吹號的敲敲看。若還是沒聲音，你就說是山裡風大。","finish":"聽見沒有？石頭一敲，門外那群羊都回來了，比我吹了三十年的號還準。"}},{"name":"雁門鎮","desc":"北風裡飄著羊奶香，候鳥飛過時全鎮都要停一停手上的活，看看歸雁排成了什麼字。","people":[{"name":"巴圖","job":"馴馬師","line":"馬若回頭看你，先停下來，牠多半想跟你商量。"},{"name":"杜香梨","job":"皮匠","line":"做靴最費工的是鞋底，誰跑過遠路誰就懂。"},{"name":"羅北風","job":"牧羊人","line":"號角吹長了，羊以為我要牠們接著睡。"},{"name":"鐵木昭","job":"馬販","line":"這匹黑馬識得你，昨晚夢裡見過吧。"},{"name":"韓小晴","job":"乳酪商","line":"我把這塊乳酪藏了一冬，終於等到懂吃的。"},{"name":"賀光","job":"邊地嚮導","line":"霧起了別追雁，牠們走的路人走不了。"},{"name":"魯天心","job":"製弦人","line":"一匹好馬掉的尾毛，能拉出最像風的聲音。"},{"name":"辛大武","job":"巡夜人","line":"城門沒開，昨晚卻少了十二輛糧車。"},{"name":"歸小冬","job":"旅店掌櫃","line":"我家每個房間都能看見日出，記得早起。"},{"name":"鄔如意","job":"彩繪師","line":"畫馬只畫三隻腳，留一隻給牠自己跑。"}],"bond":{"age":28,"gender":"男","like":"herb","date":"巴圖讓你選一匹馬去看雁，自己卻跟在馬旁步行，說這樣兩個人正好能平視說話。","request":"有匹馬曾經救過我的命，如今牠老了，主人卻想把牠賣給運貨的商隊再走一趟雪路。","choices":[{"label":"找老兵合夥認養","after":"幾個老兵一聽見馬名就帶著草料來了，巴圖這才知道，牠救過的人足以排滿整條街。"},{"label":"拿馴馬手藝交換","after":"你幫忙顧馬廄，巴圖花了半個月教會商隊如何馴幼駒，老馬站在旁邊神氣地當監工。"}],"vow":"草原上認路靠星辰，到了人群中，我只消聽見你的笑聲，就能認出該往哪裡走。","end":"你們住處的院門一年比一年寬，先是為了迎老馬進屋，後來還得容牠帶著一群小馬。"},"quest":{"title":"永遠少一隻","from":1,"to":10,"who":2,"text":"帶這隻皮靴到青瓷鎮，問窯主為何連著三年都只訂左腳。右腳的鞋楦都快長菇了。","finish":"我用左腳踢開柴門，右腳那隻還跟新的一樣，叫他下回乾脆替我做個門把吧！"}},{"name":"青瓷鎮","desc":"沿溪的窯火徹夜通紅，家家戶戶把燒壞的青瓷片鑲進牆面，月光一照，整座鎮都亮起來。","people":[{"name":"祝凝碧","job":"拉坯師","line":"泥巴一旦在掌心轉起來，心裡的雜音就停了。"},{"name":"嚴長興","job":"瓷商","line":"缺了角的碗喝湯不方便，拿來種花倒正好。"},{"name":"簡鈞","job":"窯主","line":"我這雙靴子可得分開算年紀。"},{"name":"鬱秀","job":"調釉師","line":"這抹青是雨後第三天才有的顏色。"},{"name":"郎一平","job":"押車人","line":"運十車瓷器的路，總比運十車金子顛。"},{"name":"沈山","job":"淘泥工","line":"河床新翻出一截陶管，粗得能鑽進個人。"},{"name":"徐圓","job":"瓷偶師","line":"要不要捏個你？那道眉毛可得另收錢。"},{"name":"錢紅玉","job":"挑碗工","line":"碗底朝天晾，才看得清楚哪個偷蓋了印。"},{"name":"王鷺","job":"收柴人","line":"西窯停燒了，收的柴倒比往年還多。"},{"name":"何問竹","job":"篆刻師","line":"印一落下去，這碗就有了身世。"}],"bond":{"age":25,"gender":"女","like":"ore","date":"凝碧教你捏一只杯子，輪盤忽然加快，兩雙手沾著泥黏在一起，杯口就此歪向了一邊。","request":"今年選送官窯的名單上有我的碗，落款卻是師兄，師父說女子入不了京，何必爭這一筆？","choices":[{"label":"把製坯過程畫下來","after":"你描下她十指的動作，畫冊傳到京裡，買碗的人開始點名要看祝師傅的手藝。"},{"label":"另開小窯","after":"你們搭起一座只容得下十只碗的小窯，第一窯全有些歪，卻被街坊搶著買回家。"}],"vow":"往後你的杯子破了我來補，我的手凍了就交給你，這一樁交換，你覺得合算嗎？","end":"那只歪杯子傳了好幾代，每次有人拿出來喝茶，總得把你們的故事重新講一遍。"},"quest":{"title":"會漏的藥缽","from":1,"to":11,"who":2,"text":"請把這藥缽送回藥王埠，我補了三回還是漏。問問對方，那一排小洞到底是怎麼磨出來的？","finish":"誰叫你補了？這是我拿來瀝水的，徒弟啊，去把鑽子再拿來。"}},{"name":"藥王埠","desc":"河邊十幾條舢舨都撐起了藍布棚，曬藥的竹匾疊得比人還高，連風裡都有一點苦。","people":[{"name":"蒲常安","job":"行醫郎中","line":"先坐一會兒，讓我聽你把話說完。"},{"name":"陶笙","job":"藥材商","line":"稀罕的藥材常有，只肯收本錢的大夫難得。"},{"name":"倪采","job":"藥鋪師傅","line":"再精巧的藥秤，也量不出病人的苦。"},{"name":"湯圓圓","job":"熬粥人","line":"新米熬得慢，正好聽完隔壁的故事。"},{"name":"招小福","job":"藥童","line":"我今天認出七個字，其中六個都是欠。"},{"name":"鮑望","job":"船醫","line":"半夜有人叫我出診，病人的鋪位上卻只有官帽。"},{"name":"冷遠","job":"抄方人","line":"有位郎中筆跡太好認，連假方都指名找他。"},{"name":"芮寶音","job":"賣香包的","line":"這包繡的是老虎，別老說像小貓。"},{"name":"胡芳","job":"背簍匠","line":"下雨天藥簍底要墊高，腳下都是泥。"},{"name":"倪紅鯉","job":"送藥人","line":"那條船明明掛著喪幡，卻日日有人要藥錢。"}],"bond":{"age":37,"gender":"男","like":"herb","date":"常安把診牌翻了面，領你去河邊吃粥，才剛說完今天歇診，就有三隻小貓排到跟前。","request":"老病人留下的欠條堆了半箱，他的兒子天一亮就要來還債，聽說還準備賣掉自家的船。","choices":[{"label":"查回過去的船資","after":"你翻出常安多年搭船的紀錄，父子從沒收過渡錢，兩筆帳一抵，竟還欠他一頓飯。"},{"label":"改作義渡","after":"你們約定往後船遇到急病就載來看診，小船掛上新旗的那天，常安親自去繫了繩。"}],"vow":"我總勸人多歇息，自己卻做不到，以後你喊我一聲，我就收起藥箱陪你去曬太陽。","end":"埠頭每旬都有一天掛著休診的牌子，你們帶著幾隻貓去曬太陽，偶爾也替牠們聽脈。"},"quest":{"title":"一張開給樹的方子","from":1,"to":12,"who":2,"text":"這張藥方的病人叫老杏，藥引居然要半桶水。請幫我問問杏林村，病人到底有多大？","finish":"三個人都抱不住啦！老杏樹病了，我家小孫女學大夫寫張方子哄牠開心。"}},{"name":"杏林村","desc":"杏樹底下擺著一排矮竹椅，歇腳的過路人坐下來就能聽見各家的柴米事和遠山裡的祕密。","people":[{"name":"范小棠","job":"接生婆","line":"我接過一百個孩子，每個人第一句話都一樣響。"},{"name":"吳金滿","job":"喜餅師","line":"新郎記得來，新娘也記得來，就怕客人忘了帶肚子。"},{"name":"葉杏枝","job":"果農","line":"這棵樹見過五代人，一到春天還是害羞得臉紅。"},{"name":"陳古意","job":"磨豆人","line":"第一碗豆漿給早起的，第二碗給沒睡的。"},{"name":"翁阿財","job":"總鋪師","line":"人多了添副碗筷就行，別讓誰站著吃。"},{"name":"方志高","job":"私塾師","line":"孩子把河道畫歪了，我去看過才知道是地圖錯了。"},{"name":"金小柔","job":"縫被人","line":"這件百家被裡有塊布，來自十年前的舊渡。"},{"name":"甘國寶","job":"炊粿師","line":"這籠底下那一片最香，你別告訴前頭的人。"},{"name":"孔大山","job":"修井人","line":"井壁留了幾道手印，像有人從底下爬上來。"},{"name":"高月白","job":"牧童","line":"別追那頭牛，牠比你認得回家的路。"}],"bond":{"age":33,"gender":"女","like":"herb","date":"小棠請你猜樹下這群孩子有幾個是她接生的，等你數完，她笑著指向旁邊那位年輕的爹。","request":"我替許多孩子記過生辰，卻不知道自己哪天出生，養母走前只留下一片乾掉的杏花。","choices":[{"label":"去找老鄰居","after":"你們問到夜深，有位老人記得那天冰雹打落了花，村志上果然留著那場春雹的日子。"},{"label":"一起選一天","after":"你們決定每年第一朵杏花落下便煮兩碗麵，第一年等了半天，最後還是風來幫忙。"}],"vow":"若有一天我也忘了日子，你就拾片花瓣放在掌心，我會記得有人盼著我來到世上。","end":"每逢春天，小棠總在桌上擺滿湯麵，當年爭相讓你數的孩子如今已經會替你們添湯。"},"quest":{"title":"流水席少一桌","from":1,"to":13,"who":2,"text":"請把這張喜帖送到棲鶴山，師父回我「我呷八」。我先替他加了一桌，問他另外七位吃不吃素？","finish":"我講的是「我呷飽」！既然桌子都開了，山上七個徒弟，還不快去幫人家擺碗筷？","egg":"呷飽未","hint":"杏花下的喜餅師，為一句台語多算了七副碗筷。"}},{"name":"棲鶴山","desc":"木階一路深入雲裡，山腰的拳館養了幾隻愛偷鞋的鶴，初來的弟子常常光腳下山。","people":[{"name":"凌霄白","job":"觀鳥人","line":"牠肯背對著你梳毛，已經算很喜歡你了。"},{"name":"葉七絃","job":"琴師","line":"我彈琴的時候，山雀最愛幫我補那個高音。"},{"name":"常覺","job":"拳師","line":"練功前先填飽肚子，免得蹲馬步時滿腦子想著飯。"},{"name":"鶴娘","job":"養鶴人","line":"丟鞋了？去後院找那隻脖子最長的。"},{"name":"金安石","job":"鋪階匠","line":"山階數不完，是因為我每年都多鋪幾步。"},{"name":"藍秀川","job":"茶農","line":"雲從東邊來，明早的茶葉上就有甜味。"},{"name":"樊真","job":"道士","line":"我算出你今天要來，門口那串鈴鐺告訴我的。"},{"name":"劉珊","job":"砍竹人","line":"山後有人在試新弩，一整排竹子都穿了洞。"},{"name":"寧天鷺","job":"拳館弟子","line":"師父教的第一招就是單腳站，說是防鶴偷鞋。"},{"name":"孫平凡","job":"挑夫","line":"每次上山帶百斤米，下山還得背一個扭腳的。"}],"bond":{"age":29,"gender":"男","like":"herb","date":"霄白帶你躲在芒草後頭，等了半天才發覺身後有隻鶴，也陪你們安靜地等了半天。","request":"畫冊要送到城裡賣，畫商卻叫我把鳥巢的位置也標上去，說這樣才能賣個好價錢。","choices":[{"label":"只畫羽毛與腳印","after":"你們補了十頁特寫，小讀者開始比對自家窗邊的訪客，山林裡依然只留著鳥的足跡。"},{"label":"帶人到山下看鳥","after":"你在溪邊支起竹棚，霄白教人分辨鳴聲，畫商帶頭掏錢買了第一張聽鳥的席位。"}],"vow":"你不必為了我把翅膀收起來，我會在每個換季的清晨，替你留一塊安靜的草地。","end":"霄白的最後一本畫冊只畫了背影，兩個人和一隻鶴，蹲在草叢裡等著同一片天空。"},"quest":{"title":"寄給泉水的曲子","from":1,"to":14,"who":2,"text":"帶這張曲譜到冷泉，讓守泉的人照著哼一遍。我老覺得最後一節少了個聲音。","finish":"你往池子裡丟顆小石頭，聽見那一聲沒？他當年掉下水的時候就是這個調。"}},{"name":"冷泉","desc":"溫泉街盡頭只有一口冷泉，泉眼每隔一刻便吐出一串銀泡，老客人拿它來算煮茶的時間。","people":[{"name":"冷映雪","job":"湯屋主人","line":"手腳泡暖了，腦子裡那些煩心的事就慢一點了。"},{"name":"易小旗","job":"繡旗人","line":"我繡的船旗，遠在海上都認得出哪一面朝北。"},{"name":"吳澄","job":"守泉人","line":"我今天已經聽了十七回同一串水泡。"},{"name":"朱明珠","job":"梳頭娘","line":"保管你的頭髮走出這扇門時，比主人還神氣。"},{"name":"王舒","job":"浴巾商","line":"這條柔軟的要留給常來泡腳的阿婆。"},{"name":"魏問天","job":"地理師","line":"泉水忽冷忽熱，八成是山裡有人改了水道。"},{"name":"杜阿吉","job":"煮蛋人","line":"你要哪一顆？畫了笑臉的那顆我自己留。"},{"name":"沙月","job":"按摩師","line":"別逞強，你的肩膀早就把實話都說了。"},{"name":"占冬","job":"砌池匠","line":"池邊這塊石頭磨得最圓，大家都搶這裡坐。"},{"name":"蕭光遠","job":"賦閒官員","line":"來這兒只准稱我老蕭，別叫那兩個字。"}],"bond":{"age":39,"gender":"女","like":"coin","date":"映雪在打烊後留下一盆熱水，你們並肩泡腳，試著用腳趾把水面那輪月亮分成兩半。","request":"有人出高價包下整座湯屋，條件是趕走來免費泡腳的老人，可我今年還得換一根大梁。","choices":[{"label":"另闢一座小池","after":"你們將院裡的石槽改成泡腳池，老人家添了張棋桌，連包場的客人都跑來湊熱鬧。"},{"label":"邀街坊一同修梁","after":"街坊抬著工具來了，映雪負責供熱湯，換梁那天，老木匠堅持用自己的名字題款。"}],"vow":"我一個人撐起過這間店，最歡喜的是現在打烊了，還有人跟我一起把燈一盞盞吹熄。","end":"你們在湯屋門前擺了兩張躺椅，客人總說有一對老人家，腳趾還會在水裡打架。"},"quest":{"title":"逆風的旗","from":1,"to":15,"who":2,"text":"這面船旗做好了，勞你送去海陵。問船長怎麼把魚繡得倒過來，難道要牠翻肚嗎？","finish":"掛這面旗時，海面下的潛夫就該上來了，站在水裡看，那條魚才是正的。"}},{"name":"海陵","desc":"石頭城聳立在海角，退潮時才露出的石階通向一座空廟，廟裡的香火卻從來不曾間斷。","people":[{"name":"藍既明","job":"領港人","line":"別追海上那顆星，那是我掛在桅杆上的燈。"},{"name":"張瑤","job":"撿貝人","line":"我撿的貝殼都有一對，想分開賣還真捨不得。"},{"name":"鄒八方","job":"船長","line":"要在我船上做事，第一天先學怎麼看旗。"},{"name":"衛長波","job":"潮汐官","line":"晚潮早了半刻，記在簿上的時辰卻不准改。"},{"name":"喬青","job":"船帆匠","line":"最上等的帆布要補過一次，才知道牢不牢。"},{"name":"宋元寶","job":"貨棧夥計","line":"今天收進十箱磚，抬起來跟棉花差不多重。"},{"name":"施素貞","job":"香客","line":"廟裡沒有神像，我來替海上的人求個好天氣。"},{"name":"仇玉","job":"雇船客","line":"船能開到哪裡，我這一袋盤纏就花到哪裡。"},{"name":"汪棟","job":"燈塔守","line":"我眼裡那圈光，閉起眼睛還看得清清楚楚。"},{"name":"倪善水","job":"海菜販","line":"海菜一曬就捲，連陽光也給捲進去了。"}],"bond":{"age":34,"gender":"男","like":"ore","date":"既明讓你掌舵，自己站在身後唸出星名，等你穩穩駛過礁石，才發現他早就鬆開了手。","request":"有艘船走私被扣，船員的家人求我作證當晚有霧，那晚我看得分明，可船員並不知情。","choices":[{"label":"找出分貨的紀錄","after":"你們從貨棧查到封箱時辰，貨物上船時封條完好，真正調包的是碼頭上的管事。"},{"label":"請全體船員出庭","after":"你陪他一戶戶敲門，七個人分別畫出的貨艙圖一模一樣，唯獨船主多畫了一扇暗門。"}],"vow":"我最驕傲的本事，是把人平安送到岸上，今天想請你等一等，讓我也跟著下船。","end":"那座空廟裡多了你們留的一盞燈，凡是摸黑上岸的人，都能就著它點亮自己的燈籠。"},"quest":{"title":"海裡來的耳朵","from":1,"to":16,"who":2,"text":"把這對貝殼送到鹽洲，叫老朋友貼在耳邊聽。我替他收了整整一季的海風。","finish":"一邊是海風，一邊是她在叫我回去吃飯，幸虧我還聽得出來。"}},{"name":"鹽洲","desc":"一方方鹽田把天切成小塊，遠遠看去像撒了雪，光腳走過田埂，腳心立刻燙得跳起來。","people":[{"name":"莊晴鹽","job":"鹽工領班","line":"明天曬不曬得成鹽，看今晚螞蟻把窩搬多高。"},{"name":"溫香","job":"醃菜師","line":"醃菜最費的東西是耐性，鹽還排第二。"},{"name":"張遠山","job":"鹽車夫","line":"每往內陸走一里，都想回頭看看海在不在。"},{"name":"鄔景","job":"度量官","line":"官秤年年換，鹽工的手可沒變輕過。"},{"name":"郭阿蘭","job":"草帽匠","line":"帽沿放寬半寸，臉上就能少曬一道黑。"},{"name":"白一舟","job":"引水人","line":"這座小閘平時只管引潮，上月被人換了鐵鎖。"},{"name":"曾發","job":"鏟鹽人","line":"鹽堆底下會藏著什麼？我昨晚鏟出一把劍。"},{"name":"嚴芝","job":"管帳娘子","line":"看見紅字別慌，有時只是墨汁用完了。"},{"name":"申有德","job":"鹽商","line":"好鹽撒在指頭上，曬著太陽像一把碎星。"},{"name":"南溪","job":"賣涼水的","line":"這一桶今天已經裝了七回，難怪扁擔要彎。"}],"bond":{"age":28,"gender":"女","like":"coin","date":"晴鹽挑了兩雙木屐，帶你走過映著晚霞的鹽田，你故意踩亂步子，她竟跟著跳起舞來。","request":"連日大雨，工頭要我辭掉一半人，我娘當年就是這樣被趕走的，我不想替他念這份名單。","choices":[{"label":"提議輪班","after":"你們逐個問清誰家急著開伙，輪班的木牌掛起來，最先讓出頭一天工錢的是工頭自己。"},{"label":"把空棚借給漁戶","after":"你幫忙撐起竹架，鹽工接了補網的活，雨停那天，工頭自己把名單折了艘紙船。"}],"vow":"日頭再毒也會落下去，若是哪天你過得辛苦，就來我身邊歇腳，木屐一直替你留著。","end":"每年第一場大雨來臨，鹽棚裡就響起一陣木屐聲，你們領著一群孩子跳起那支奇怪的舞。"},"quest":{"title":"一甕過路費","from":1,"to":17,"who":2,"text":"幫我把這甕菜送到鷗浦，說是上回搭船的船錢。對方若嫌少，就請他先打開蓋子。","finish":"她連我這口甕都還記得！當年我娘出嫁時帶來的，還刻著一隻歪嘴鷗。"}},{"name":"鷗浦","desc":"白鷗擠滿了漁寮的屋脊，賣小吃的攤販只要敲兩下鐵勺，就有一群白影準時落在棚外。","people":[{"name":"余清帆","job":"修帆人","line":"海風最愛欺負破口，你拿過來，我給你補牢。"},{"name":"吳阿梅","job":"魚丸攤主","line":"我這鍋湯裡還藏著一個江湖上最大的誤會。"},{"name":"謝鷗生","job":"船夫","line":"看見這隻歪嘴鷗沒有？我娘刻在哪，我就找得到家。"},{"name":"卓一葦","job":"筏師","line":"竹筏只坐得下兩人，那隻鷗只好算行李。"},{"name":"龍阿珠","job":"蚵農","line":"我家蚵架上掛著風鈴，風一大就得收工。"},{"name":"卜來","job":"趕鳥人","line":"我穿這件白袍上工，牠們都當我是自己人。"},{"name":"辛蕾","job":"編籠師","line":"蟹籠編得再緊也會空，除非先管好小偷。"},{"name":"童心","job":"灘畫師","line":"潮來之前只畫一遍，畫壞了請大海幫忙。"},{"name":"任微","job":"尋親人","line":"我哥的船在名冊上沉了三回，我還在等他回家。"},{"name":"聞喜","job":"唱曲人","line":"費心聽我唱完這一段，下一段就輪你接了。"}],"bond":{"age":26,"gender":"男","like":"herb","date":"清帆剪了一小塊剩布替你做風帆，你們用椰殼船比賽，兩艘船都被同一隻白鷗叼走。","request":"海上失蹤的父親留下一卷好布，娘想做成壽衣，我卻想留給他回來時補船，我們僵了三年。","choices":[{"label":"織一張兩用的毯","after":"你們替毯角縫上繩環，冷了能蓋，揚起來也能作帆，他娘裹著毯子睡了久違的好覺。"},{"label":"兩人各分一半","after":"你下剪那刻，他們都哭了，第二天清帆卻發現母親把最舊的帆也洗乾淨交到了他手上。"}],"vow":"我不知道每次出航能帶回什麼，能答應你的是，起風以前我會來問你想不想一起走。","end":"漁寮裡那面小帆年年添一塊布，從你們兩人的手帕一直補到能載著整桌朋友出去看海。"},"quest":{"title":"沒有魚的丸","from":1,"to":18,"who":2,"text":"客人堅持要一碗「貢丸」，我找遍碼頭也沒人捕過貢魚。勞你問潮生港那位師傅，這魚到底長什麼樣子？","finish":"貢丸的「摃」是拿木槌敲肉啦！真要我畫一條給你也行，四條腿、捲尾巴，還會哼哼叫。","egg":"貢魚去哪了","hint":"白鷗守著的湯鍋旁，有人正在找一條四隻腳的魚。"}},{"name":"潮生港","desc":"船影在長堤外排成黑壓壓的一行，翻過堤頂，滿眼都是各色旗幟和等貨上岸的手推車。","people":[{"name":"閔千燈","job":"港口譯官","line":"想學別人的話，得先學會聽別人怎麼笑。"},{"name":"龔無缺","job":"貨主","line":"箱子這麼輕，你猜是生意太好還是太差？"},{"name":"林新竹","job":"肉舖師傅","line":"我一揮木槌，隔壁打鐵的都要跟我對拍子。"},{"name":"池逢","job":"驗貨吏","line":"這幾只箱子上的官封，跟河工領餉的印一樣。"},{"name":"連阿寶","job":"苦力","line":"我肩上的繭，比這碼頭的老木板還厚。"},{"name":"郎珍","job":"珍珠商","line":"月下看珠，容易把眼前的人也當寶貝。"},{"name":"溫福","job":"稅吏","line":"少報了一隻貓，這船的名冊得重抄。"},{"name":"于秋野","job":"繪圖師","line":"天晴時站在防波堤上，能看見海那頭的山。"},{"name":"喬其","job":"辮繩匠","line":"船繩斷了別扔，我能拿它編成一張搖床。"},{"name":"石玉音","job":"報時人","line":"潮水推著銅槌走，敲到第五響就得收橋。"}],"bond":{"age":30,"gender":"女","like":"coin","date":"千燈教你用三種話說晚安，最後一種她遲遲不肯翻譯，直到小販笑說那句其實是留下來吧。","request":"朋友托我翻譯婚書，我才發現兩家人把「回鄉」當成了相反的方向，明天就是迎親的日子。","choices":[{"label":"請新人自己寫下家鄉","after":"兩張紙攤開，寫的都是碼頭旁那間小屋，千燈笑著把兩張紙一起夾進婚書裡。"},{"label":"擺一桌雙鄉宴","after":"你們湊出兩地的菜色，席間兩位母親聊起做菜的手藝，約好輪流去對方家裡住上一季。"}],"vow":"我有許多說愛的法子，最喜歡的一種，是你開門的時候，我剛好煮好第二碗湯。","end":"你學會了千燈教的每一句晚安，卻還是偏愛最後那句，因為每回說完她都會留下來。"},"quest":{"title":"空箱有價","from":1,"to":19,"who":2,"text":"替我送這只空箱到島心寨，價錢照舊。可別好奇打開來看，裡面的東西最怕見光。","finish":"果然好黑！我們戲班要演一場日蝕，這箱子裝的是他家最厚實的黑布簾，縫在內壁呢。"}},{"name":"島心寨","desc":"寨門用擱淺的船身搭成，十幾種口音在曬魚架下交錯，問誰是寨主，人人都指向潮水。","people":[{"name":"江渡白","job":"海上調解人","line":"上岸前先把刀留船上，吵起架來比較盡興。"},{"name":"燕阿浪","job":"拾荒客","line":"風浪把東西送到我腳邊，偶爾我也替它跑跑腿。"},{"name":"裘小飛","job":"皮影班主","line":"隔一塊布，這尾小蝦也能變成條蛟龍。"},{"name":"謝暮","job":"教拳師","line":"人在甲板上站穩了，平地的招式就都得重學。"},{"name":"吳心月","job":"曬魚人","line":"我曬的魚乾連貓都不敢碰，旁邊有狗。"},{"name":"任元","job":"海圖商","line":"這片空白我故意留的，給迷路的人添一筆。"},{"name":"丁九斤","job":"大鍋廚","line":"每人帶把米來，今夜就沒人餓著回去。"},{"name":"錢稜","job":"換錢人","line":"島上最值錢的是乾柴，金子點不起灶火。"},{"name":"景蘭","job":"看寨人","line":"那群穿官衣的上了島，只問哪裡能買一條退路。"},{"name":"晏安","job":"製鼓人","line":"我的鼓皮繃得緊，連潮水推上來也會響。"}],"bond":{"age":41,"gender":"男","like":"ore","date":"渡白找來兩張長凳，請你評一樁懸了十年的案子，兩隻貓究竟算誰家的，貓卻都坐到你身上。","request":"寨裡兩家為了沉船打了一年，船身值不了幾個錢，偏偏船頭刻著我過世兄長的名字。","choices":[{"label":"把船頭立在寨門","after":"大家抬著船頭穿過沙灘，渡白伸手摸過那幾個字，兩家人各自扶住了他一邊肩膀。"},{"label":"請兩家輪流講往事","after":"講到半夜，眾人才明白兩家都是被同一條船救起的，渡白端出兄長留下的最後一罈酒。"}],"vow":"你願意和我一起坐這條長凳嗎？有些事判不出個輸贏，坐久一點，心就有地方放了。","end":"渡白把調解的差事交給年輕人，你們最常爭的事只剩誰去開門，放那兩隻老貓進來。"},"quest":{"title":"漂流的奏摺","from":1,"to":20,"who":2,"text":"這封奏摺從海上漂來，寫的是河道一切安好。請送回鏡京問問，平安的河怎會把整張書桌都沖來了？","finish":"原來那天弄丟的是這一封！上頭催著報平安，我的另一封水災急件還壓在案頭呢。"}},{"name":"鏡京","desc":"宮牆腳下是一條筆直的御河，白日倒映著金瓦，到了夜裡，水面只見幾條無燈的官船。","people":[{"name":"溫墨華","job":"檔案官","line":"要找被抹去的名字，得把紙翻過來，看看筆尖留下的痕。"},{"name":"喻清","job":"禮官","line":"行禮講求分寸，多彎一寸腰，身後的人就得多彎兩寸。"},{"name":"何良","job":"奏事吏","line":"我這書桌換了三回，第一回是水，第二回是火。"},{"name":"卓雪","job":"修史人","line":"每一頁空白都有人爭著要填進自己的名字。"},{"name":"樂君","job":"御街樂師","line":"宮門內外聽同一首曲，竟能聽出兩種天氣。"},{"name":"聞九章","job":"老御史","line":"殿上說河清海晏，殿外怎麼排滿了逃難的人？"},{"name":"簡鬆","job":"轎夫","line":"簾子一落，裡頭的人常忘了我們也有耳朵。"},{"name":"桂玉","job":"賣扇人","line":"扇上畫的是京城的背面，客人都搶著買。"},{"name":"華中正","job":"門衛","line":"令牌可以換人拿，腳步聲可學不來。"},{"name":"平蕪","job":"洗筆匠","line":"今天又洗出一盆紅水，昨晚應該刪了不少字。"}],"bond":{"age":32,"gender":"女","like":"herb","date":"墨華帶你登上藏書閣，找出兩人出生那年的天候簿冊，她說想知道你來時天上有沒有星星。","request":"我在廢紙堆裡找到母親的請願書，當年收件卻不曾遞上去的，正是教我識字的恩師。","choices":[{"label":"陪她問個明白","after":"老人取出一包退件，掌印鮮紅，原來他試過十七次，墨華坐下來替他磨了最後一回墨。"},{"label":"重抄一份遞上去","after":"你守在窗前等墨乾，墨華署上自己的名字，這一次她把收執聯穩穩收進了懷裡。"}],"vow":"世上有些名字被人寫了又刪，你的名字我想寫在家裡，跟我並排，誰也拿不走。","end":"墨華編了一部小小的家史，裡面沒記封賞，倒是把你第一次為她磨墨的日子圈了起來。"},"quest":{"title":"行禮的尺寸","from":1,"to":21,"who":2,"text":"把這把尺送到北市，叫木匠照著做一張矮凳。陛下說不用太高，我琢磨這句話已經三天了。","finish":"他說不用太高，是叫你別把帽子做得那麼高！上回你進門，帽尖把門楣都刮花了。"}},{"name":"北市","desc":"早市散去，夜市接著開張，走過掛滿紅燈的牌樓，眼前能從針線攤一路逛到異獸棚。","people":[{"name":"姚聞笙","job":"街頭戲法師","line":"你先選一枚錢，等等，我的心怎麼也落進你手裡了？"},{"name":"嚴有光","job":"燈籠商","line":"紙燈能照一夜，欠我的錢可亮了三年。"},{"name":"卞全","job":"木匠","line":"給宮裡做東西，先得弄清楚哪句話算數。"},{"name":"黃柚","job":"賣柚人","line":"你挑大顆的，我把皮剝成小帽送你。"},{"name":"錢常樂","job":"市井掮客","line":"買消息也講時辰，清晨最鮮，午後就打折。"},{"name":"朱衣","job":"相撲手","line":"我上台前只喝一碗甜湯，碗有臉盆那麼大。"},{"name":"王大雁","job":"養鳥商","line":"這隻鸚鵡會背河工名冊，原主人才急著賣。"},{"name":"龔秀娥","job":"打簪人","line":"好簪子拔下來還能開鎖，這句話別往外傳。"},{"name":"林桃","job":"剪紙師","line":"我剪兩人牽手從不斷紙，斷了就得重來。"},{"name":"柯懷玉","job":"糖水攤主","line":"夜裡來的客人都喜歡再添一匙甜。"}],"bond":{"age":25,"gender":"男","like":"coin","date":"聞笙把你借來的手絹變成一串紙花，散場後卻在攤下找了半天，才小聲說手絹真的不見了。","request":"有人冒我的名號行騙，受害的是教我第一套戲法的師娘，她怕我傷心，反過來叫我別管。","choices":[{"label":"設一場辨真假演出","after":"你在台下出題，師娘當眾拆穿那人袖中的機關，聞笙這才知道自己也只學了她的一半。"},{"label":"陪師娘沿街討公道","after":"每過一個攤子就多一個證人，到最後師娘收回本錢，還收了一群想學戲法的新徒弟。"}],"vow":"我的戲法有一百種，喜歡你卻沒留後手，往後你坐在哪一排，哪一排就是頭等座。","end":"你們巡演多年，第一排永遠擺著一條手絹，聞笙堅持說等有一天找回來就把它還你。"},"quest":{"title":"白日燈火","from":1,"to":22,"who":2,"text":"這盞燈請你大白天送去文津，到了日落就不作數了。欠錢的人說要等他見到白日點燈才肯還。","finish":"正好，我在燻舊書裡的蟲，把燈放這兒吧，連本帶利都給你，算他猜中了我的用處。"}},{"name":"文津","desc":"河畔兩岸盡是書肆，一艘往返的小船載人也載書，看客在這頭借，能在那頭還。","people":[{"name":"秦予墨","job":"刻書師","line":"刻字要倒著讀，有些道理也得倒過來想。"},{"name":"楊真珠","job":"茶坊姑娘","line":"我們家賣茶也借書，最常有人捧著空碗來續故事。"},{"name":"孔行之","job":"藏書客","line":"舊書裡最有趣的，往往是上個人留下的紙條。"},{"name":"唐正聲","job":"校勘師","line":"這句少了個「不」，竟讓兩個死對頭拜了堂。"},{"name":"游一心","job":"書船主人","line":"我不催人還書，只求別把湯汁也一同還來。"},{"name":"黎晝","job":"造紙人","line":"紙裡摻了碎布，有時還能辨出當年衣衫的顏色。"},{"name":"嚴寬","job":"蒙師","line":"弟子問水往低處流，為何賑銀都往上走。"},{"name":"古尋","job":"舊書販","line":"藏寶圖我有一筐，你想去哪座山尋寶？"},{"name":"石又晴","job":"磨墨人","line":"墨香太濃，蓋過書香也是不美。"},{"name":"柳浮生","job":"寫戲人","line":"等我寫完最後一幕，就請你來當第一個觀眾。"}],"bond":{"age":27,"gender":"女","like":"ore","date":"予墨替你刻了一枚藏書章，你往她掌心輕輕一按，紅字正好落在生命線和另一條紋路之間。","request":"一名無名女子送來詩稿，家人要我銷毀書版，說她既然出嫁，就不該讓旁人知道她寫過詩。","choices":[{"label":"把書版交回本人","after":"你們趕到渡船邊，女子抱著沉重的木版，忽然笑著問能不能教她自己印第一本書。"},{"label":"請她親自題序","after":"你們等到一封回信，短短四個字「我願留名」，予墨把這四字刻在全書最前頭。"}],"vow":"我喜歡把日子一筆一畫刻下來，往後若有刻錯的地方，我們一起想辦法把它變成花。","end":"兩枚藏書章陸續印遍河岸的書肆，後來借書的人都以為這兩個名字原來就是一行詩。"},"quest":{"title":"珍珠換一碗茶","from":1,"to":23,"who":2,"text":"長明寺說要「珍珠奶茶」，我搖了一罐奶茶，現在就差珍珠。你先替我去問，他們要多大的？","finish":"我要的是「真珠，奶茶！」我叫她的名字呀！既然問了，麻煩加粉圓、半糖少冰，竹管記得挑粗的。","egg":"半糖少冰","hint":"書船停靠的茶坊裡，有人把自己的名字寫進了茶單。"}},{"name":"長明寺","desc":"山門裡有一條長廊，兩側油燈一字排開，半夜僧人巡廊添油，牆上的影子就跟著長高。","people":[{"name":"聞止","job":"修鐘匠","line":"鐘有了裂縫，我倒能聽出它藏了幾年的話。"},{"name":"釋了塵","job":"知客僧","line":"施主想求清靜，請先幫我把那隻公雞請出去。"},{"name":"湛心","job":"典茶僧","line":"清茶也好，奶茶也好，喝完總得自己洗碗。"},{"name":"普安","job":"掃地僧","line":"落葉日日都有，急著掃完反而錯過了秋天。"},{"name":"樓靜","job":"抄經人","line":"經卷背面寫了七個名字，墨跡比經文還新。"},{"name":"尚鴻","job":"香燭商","line":"小燭賣給盼天亮的人，大燭賣給不想睡的人。"},{"name":"謝一禾","job":"寺田佃戶","line":"我捐的這盞燈，照得見山下那塊田。"},{"name":"容鶴","job":"修像師","line":"佛像的眉頭往上提一點，看來就願意聽人抱怨。"},{"name":"蕭念慈","job":"避難客","line":"十年前我也在這廊下睡過，那時只剩半排燈。"},{"name":"柯三笑","job":"素齋廚","line":"吃不出肉味才好，我費心做的可是豆腐。"}],"bond":{"age":38,"gender":"男","like":"ore","date":"聞止用兩隻陶碗盛了不同深淺的水，你們敲出一段不成調的曲子，驚醒了樑上打盹的老貓。","request":"寺裡想把裂鐘熔了重鑄，鐘上刻著當年出錢修橋的百姓姓名，這世上恐怕只剩這一份。","choices":[{"label":"做一卷拓本","after":"你們貼紙撲墨一整夜，清早有位老婆婆來認出了丈夫的名字，把拓本抱在胸口好久。"},{"label":"把鐘身改作碑亭","after":"你畫了張圖，聞止把舊鐘穩穩架在路旁，過橋的人伸手就能碰到當年捐橋人的名字。"}],"vow":"你若在人群裡喚我，無論身邊多少口鐘在響，我都會循著那個聲音回到你眼前。","end":"往後你們每到一處都替人修鐘，臨走前總借兩隻碗敲一段曲子，還是偶爾會跑調。"},"quest":{"title":"半夜的公雞","from":1,"to":24,"who":2,"text":"勞你把這隻公雞送回西圩，牠每天半夜就把全寺叫醒。我們連著七天都做了兩次早課。","finish":"牠跟著水車轉，車一停就叫，這七天怕是有人半夜截了水，幸好你們發現了！"}},{"name":"西圩","desc":"矮堤環抱著一片低田，家家門後都擺著木盆，夏天洗瓜，水來了便拿來載孩子。","people":[{"name":"張望舒","job":"水車師","line":"這車每轉一圈，下面那塊田就能多活一天。"},{"name":"戚阿勇","job":"瓜農","line":"瓜熟了會響，耳朵貼近些，別讓旁人笑你。"},{"name":"古田","job":"水車看守","line":"我那隻雞在寺裡過得還好嗎？"},{"name":"韋苗","job":"插秧人","line":"田裡的腳印騙不了人，昨夜他們是往北走的。"},{"name":"柏翠","job":"編蓆人","line":"席子捲起來能擋雨，攤開又是一張床。"},{"name":"趙北","job":"堤防工","line":"水從腳底冒上來，這道堤就得有人盯著了。"},{"name":"譚雲","job":"饅頭師","line":"蒸籠一開，你跟我說什麼我都只聽見肚子叫。"},{"name":"康阿秀","job":"收租人","line":"這戶明明住著人，怎會被劃成了荒田？"},{"name":"吳十全","job":"養鴨人","line":"我家鴨子排起隊，比過路的官兵還整齊。"},{"name":"陳小渡","job":"小船匠","line":"木盆撐不了多遠，我給家家都留了一條繩。"}],"bond":{"age":31,"gender":"女","like":"herb","date":"望舒帶你坐在水車旁吃瓜，比賽誰能把瓜籽吐得最遠，兩個人最後都輸給一個六歲小孩。","request":"兩村共用一座水車，上游想在夜裡把水引走，下游的秧剛插好，再乾一天就活不成了。","choices":[{"label":"兩村輪流點香計時","after":"你們用兩炷等長的香排定引水時辰，夜裡輪值的人隔著田埂互送了一整晚的熱饅頭。"},{"label":"修好舊的支渠","after":"你們挖開淤泥，清水淌過兩邊的田地，孩子們追著第一條小魚一路跑到村口。"}],"vow":"我想跟你分的東西很多，好的壞的都有，先從手裡這顆瓜開始，你挑比較甜的那邊。","end":"水車下方後來長出一大片瓜田，那個曾經贏過你們的孩子，長大後年年來替你們挑瓜。"},"quest":{"title":"瓜中信","from":1,"to":25,"who":2,"text":"這顆瓜請送到龍脊關，叫收瓜的人照著瓜紋切。要是切壞了，我可不想再寫一次信。","finish":"他在瓜皮上刻了一整封家書啊！看最後一行，他娘說吃完記得把籽寄回去。"}},{"name":"龍脊關","desc":"石階貼著山脊一路往上，關門外垂著幾條粗鐵索，風雪一來，守軍就靠它們摸回營房。","people":[{"name":"韓定山","job":"退役斥候","line":"看山別光看峰頂，山腰那排鳥剛剛一齊飛了。"},{"name":"古三秋","job":"軍靴匠","line":"這雙鞋要交給從來不肯走正路的人。"},{"name":"戚小武","job":"守關兵","line":"我哥種的瓜最甜，連瓜皮都捨不得丟。"},{"name":"蔣寧","job":"山道嚮導","line":"白霧落地之前，先把身邊的人數清楚。"},{"name":"寇方","job":"旗手","line":"我這旗子往右偏半尺，底下就得多跑三里。"},{"name":"齊牧","job":"糧官","line":"若真有這麼多人領軍糧，營房早該住滿了。"},{"name":"單遠","job":"瞭望兵","line":"山谷的火把數了兩遍，少的是河邊那一排。"},{"name":"王巧雲","job":"縫甲師","line":"甲片縫得太密，連彎腰撿筷子都難。"},{"name":"尹卓","job":"鑄箭人","line":"這批箭尾都沒記號，誰想拿它們去做什麼？"},{"name":"武天明","job":"伙房兵","line":"風大時舉碗要快，慢一點飯就涼了。"}],"bond":{"age":40,"gender":"男","like":"ore","date":"定山帶你循著鐵索走進一小片霧裡，手指在你掌心敲了三下，提醒你回頭看一輪山月。","request":"一位老弟兄人已經走了，家裡卻還在等他的回信，我代寫了兩年，今天剛收到他女兒的喜帖。","choices":[{"label":"陪他去喝喜酒","after":"你們帶著那疊信到了喜堂，新娘輕聲說早認出韓叔的字，特地給他留了父親那張椅子。"},{"label":"把往事錄成家書","after":"你替他記下那人年輕時的笑話，婚後寄來的謝禮裡夾著一句「原來爹也這麼會鬧」。"}],"vow":"若有一天山霧太重，讓我在你手心敲三下，那是我在這裡，也是我很想你的意思。","end":"多年後定山眼睛花了，你便在他掌心輕輕敲三下，他每次都笑說早聽見你的腳步了。"},"quest":{"title":"兩隻右靴","from":1,"to":26,"who":2,"text":"把這雙靴子送到沉鐘谷，他堅持要兩隻右腳。我做了大半輩子鞋，頭一次想親眼看看那位客人。","finish":"我跟師兄各少了左腿，合買一雙便宜些，這回總算不用為了哪一個拿去改而吵架。"}},{"name":"沉鐘谷","desc":"半截洪鐘沉在谷底的深潭中，水漲時聽不到鳥聲，只能聽見一圈圈從石壁傳回來的低鳴。","people":[{"name":"余聞汐","job":"聽泉師","line":"水聲裡有一拍總是遲來，我等它等了十年。"},{"name":"阮丹","job":"造笛人","line":"這支笛子沒有孔，想吹響它得等下雨。"},{"name":"游初","job":"守谷人","line":"拐杖敲石階的節奏，我跟師兄從沒弄混過。"},{"name":"錢明照","job":"採石人","line":"石壁裡有一處是空的，連回音都慢半拍。"},{"name":"孔書文","job":"訪碑客","line":"鐘文只看得見上半句，下半句得等枯水。"},{"name":"史八","job":"拉纜工","line":"去年有人賞銀撈鐘，第一天就斷了三條纜。"},{"name":"杜桃","job":"煮茶女","line":"客人都看著潭水發呆，茶涼了也不理我。"},{"name":"全遙","job":"隱居刀客","line":"刀貼著石頭嗡嗡響，手腕反而得放鬆。"},{"name":"桑青","job":"採蕨人","line":"鳥停唱的時候，連山蕨的葉子都會抖。"},{"name":"藍木心","job":"造橋人","line":"橋墩要避開那道水聲，這是老匠人的規矩。"}],"bond":{"age":28,"gender":"女","like":"herb","date":"聞汐把一端細線貼在你耳邊，自己隔著潭水輕輕撥弦，那聲音近得像有人在心口敲門。","request":"師門要我交出記錄谷中水聲的簿子，我怕他們只想從中學會傷人的一招，卻忘了山下的村子。","choices":[{"label":"分送水警的紀錄","after":"你們把每次異響和水位抄給沿岸各村，幾位年輕弟子主動留下來跟她學監看水勢。"},{"label":"請師門來谷中聽","after":"你們帶眾人靜坐到天亮，第一艘漁船從晨霧裡出現，老師父默默把簿子推回她手中。"}],"vow":"有些聲音只有兩個人靠得很近才能聽到，讓我多靠近一點，記住今天你的心跳。","end":"聞汐老來聽力漸弱，仍能把手指搭在你的腕上，一下就聽出你偷偷吃了酒心糖。"},"quest":{"title":"一支等雨的笛","from":1,"to":27,"who":2,"text":"笛子送到棄舟村，記得讓他把它插在屋簷下。若是晴天聽不到，叫他千萬別鑽孔。","finish":"我家屋簷漏水十年，還是頭一回有人想替它配個調子，往後下雨就有戲聽了。"}},{"name":"棄舟村","desc":"離河三里之外竟有滿村的船，村民把船艙改成房間，又在船頭種起了蔥和一排紅辣椒。","people":[{"name":"石逢春","job":"船屋木匠","line":"這房子不能再出海，可門一開，風還知道要往哪裡吹。"},{"name":"許添福","job":"陣頭師傅","line":"敲鑼的先等等，咱們今天還少了一位主角。"},{"name":"馬阿順","job":"布袋戲師","line":"舞台搭在船頭，台下的雞鴨可比人還準時。"},{"name":"袁珍","job":"舊渡倖存者","line":"我那條船擱在這裡十年了，夢裡還在漂。"},{"name":"卓家榮","job":"里長","line":"村裡人少，過年每一戶都得輪流辦桌。"},{"name":"甘阿碧","job":"種菜人","line":"辣椒種在舊船頭，風吹來就特別有精神。"},{"name":"林飛","job":"竹馬童","line":"我的竹馬會游泳，因為牠從前是船槳。"},{"name":"歐小美","job":"補瓦師","line":"船屋一漏，我就分不清哪邊才算船底。"},{"name":"季陽","job":"撿木人","line":"這截漂木刻著兩家姓，怎麼也不好只還一家。"},{"name":"郭燦","job":"記名人","line":"名冊上多出來的那些人，我全都喊得出小名。"}],"bond":{"age":33,"gender":"男","like":"coin","date":"逢春把兩張椅子釘在船頭，請你當一回船長，村裡的孩子提著藍布跑過，替你們扮了一場浪。","request":"舊船要拆了鋪路，大家都說值得，可艙壁上還留著我娘年年替我刻的身高，最高只到她肩頭。","choices":[{"label":"把艙板做成門框","after":"你們扛著艙板走過新路，逢春裝好門框，彎下腰試了試，才發現自己早就比母親高了。"},{"label":"把刻痕嵌進路邊","after":"你們把舊木鑲進長凳的椅背，小孩搶著過來比身高，逢春借出刻刀，又多留了幾道痕。"}],"vow":"我會替我們留一塊能夠長大的地方，等你想回來時，窗裡那盞燈永遠看得見。","end":"船頭的兩張椅子終於換了新的，你們一坐下來，長大的孩子便帶著自己的孩子又扯起那塊藍布。"},"quest":{"title":"太子趕場","from":1,"to":28,"who":2,"text":"廟口缺一尊三太子，請把這張借條送上迴瀾臺。說好借一尊就好，咱們的轎子可坐不下三位！","finish":"上回是誰說要三個太子？這回只借一尊，記得把那雙繡著風火輪的布鞋一併帶回去，沒穿鞋祂不跳。","egg":"三太子出巡","hint":"在陸地上的船村聽見鑼聲時，去看看誰在為神明找鞋。"}},{"name":"迴瀾臺","desc":"石臺懸在兩股急流交會處，風吹水霧打在臉上，腳下的石板跟著浪頭有節奏地震動。","people":[{"name":"聶照川","job":"觀瀾使","line":"一股水想往東，一股水想往西，站在中間的人得先站穩。"},{"name":"藺長明","job":"傳燈人","line":"我這盞燈過了三十雙手，火還是同一點火。"},{"name":"王金旺","job":"廟公","line":"神將出門得看天氣，鞋底濕了跳不高。"},{"name":"辛言","job":"記水吏","line":"水尺上的刻度被人刨去兩寸，報上去倒是太平。"},{"name":"蔡石頭","job":"打樁人","line":"腳底那一下比方才重，你也感覺到了嗎？"},{"name":"白長亭","job":"觀戰客","line":"來比武的先學會站著，浪頭可不等人行禮。"},{"name":"江映","job":"撐傘人","line":"這裡傘得往前打，往上打只管得到頭髮。"},{"name":"薛念","job":"書畫客","line":"我畫了十年浪，今天還是有一道沒見過的。"},{"name":"蕭江","job":"船難遺屬","line":"每年水聲最大的這天，我都來喊一回他的名字。"},{"name":"秦豐","job":"修欄匠","line":"木欄上這些凹痕，都是有人死死抓過的地方。"}],"bond":{"age":35,"gender":"女","like":"ore","date":"照川請你閉眼聽兩股水聲交會的瞬間，你聽見一道長長的靜默，再睜眼時她已笑著牽住你的手。","request":"我守臺十二年，徒弟終於能獨當一面，明天要把印交給她，我卻想不到自己後天該去哪裡。","choices":[{"label":"展開一張舊地圖","after":"你們用茶杯壓住四角，照川閉眼指了一處，恰好是她小時候最想去看海的地方。"},{"label":"請她教你聽浪","after":"她從最簡單的拍掌教起，隔天多了幾個孩子跟著打拍子，石臺成了沒有牆的學堂。"}],"vow":"卸下這身差事以後，我還有好多話想跟你說，第一句是，我想和你一起慢慢變老。","end":"你們在許多河岸留下腳印，每逢大浪過後那短短一瞬安靜，照川總會伸手找你的掌心。"},"quest":{"title":"一盞不許熄的燈","from":1,"to":29,"who":2,"text":"把這盞燈送到天衡閘，路上若讓風撲熄了，也別偷偷點回去。守閘的人知道該怎麼辦。","finish":"火還在不在都好，人到了就好，當年約的是每年派個活人來報平安，燈只是讓你照路的。"}},{"name":"天衡閘","desc":"七道閘門橫跨深谷，巨大的絞盤上一圈圈纏著鐵鏈，人在這裡說話，得貼到耳邊才能聽清。","people":[{"name":"謝衡","job":"掌閘匠","line":"別急著拉那根索，先想一想，下游的人吃過晚飯了沒有。"},{"name":"程秋水","job":"老閘工","line":"河走得再遠，也會把一點故鄉的泥帶著。"},{"name":"段雲生","job":"守閘人","line":"每年收到那盞燈，我才肯換牆上的曆紙。"},{"name":"方正元","job":"絞盤工","line":"第七圈以後全靠人心齊，力氣大也沒用。"},{"name":"顧冬","job":"鑄鏈師","line":"鏈子上最亮的地方，才是磨得最薄的那一環。"},{"name":"許故","job":"老河工","line":"當年在這裡領過餉的人，好些都沒活到隔天。"},{"name":"鄭長河","job":"報水騎","line":"從這裡跑到山腳，快馬也趕不上第一道浪。"},{"name":"馮遠山","job":"試鐘人","line":"警鐘敲過三遍，還得有人肯把消息帶下山。"},{"name":"連小春","job":"送飯人","line":"這排碗誰也不肯撤，說是等換班的回來。"},{"name":"殷澈","job":"水圖官","line":"圖上只畫了七條水道，沒畫每一條邊上住的人。"}],"bond":{"age":36,"gender":"男","like":"herb","date":"謝衡帶你鑽到絞盤下面，巨大的水聲忽然安靜下來，他說這是整座山唯一能聽見你輕聲說話的地方。","request":"我手上有把從師父那裡接來的鑰匙，從前只有我能開這扇門，現在我怕有一天自己來不及趕到。","choices":[{"label":"請沿岸各村派人學藝","after":"你們把複雜的絞盤拆成木製小樣，教到第三天，已經有村民指出哪一環最容易卡住。"},{"label":"另造一把備用鑰匙","after":"你替他扶著銅模，第二把鑰匙交到山下守夜人手裡，謝衡終於安安穩穩睡過了一整晚。"}],"vow":"這世上有許多扇門需要鑰匙，只有我們家那扇，我想讓你推開時永遠有人應聲。","end":"多年後有人問起謝衡最得意的手藝，他總帶人去看那扇輕輕一推就開，從不吵醒你的家門。"},"quest":{"title":"順流歸鄉","from":1,"to":0,"who":2,"text":"請替我帶這只小陶碗回蘆渡，十年前我在河上借它喝過一口水。問問守燈的人，還認不認得碗底的花？","finish":"這是我姊姊畫的蘆花，當年她把碗借給一個凍得發抖的人，原來他也好好活到了今天。"}}];
@@ -144,6 +235,7 @@ function residentHere(i,j){return residentEssential(i,j)||residentPhase(i,j)===c
 const allSkills=[...M.free,...M.sects.flatMap(s=>s.skills),...secretData.map(s=>s.skill)];
 secretData.forEach((s,i)=>items.push({id:800+i,name:s.item,c:2,j:1,i,t:1,w:0,d:0,h:0,m:0,x:'閱讀後增加 '+(70+10*i)+' 閱歷',p:0,v:70+10*i,z:0,k:0,recipe:null,hidden:true}));
 
+merchantGoods().forEach(o=>items.push({...o,i:0,t:1,w:0,d:0,k:0,recipe:null,hidden:true}));
 const rule=(s='')=>'<div class="rule"></div>'+s,box=(x,c='')=>`<div class="card ${c}">${x}</div>`,textp=x=>`<p>${x}</p>`,tag=x=>`<span class="tag">${x}</span>`,title=(x,y='')=>`<div class="bar"><h2>${x}</h2>${y}</div>`
 const rw=x=>`<div class="row">${x}</div>`,grid=(x,c='')=>`<div class="grid ${c}">${x}</div>`,sm=x=>`<small>${x}</small>`,list=x=>`<div class="stack">${x}</div>`,ruler=(t,x,m,c='')=>`<div class="meter">${t}<span class="track ${c}"><i style="width:${Math.min(100,Math.max(0,x/m*100))}%"></i></span><span class="barval">${x}/${m}</span></div>`
 function btn(x,fn,c='',disabled=false){let k=handlers.push(fn)-1;return `<button type="button" class="${c}" data-k="${k}" ${disabled?'disabled':''}>${x}</button>`}
@@ -151,11 +243,132 @@ const link=(x,v,c='',a=0)=>btn(x,()=>go(v,a),c),tile=(x,s,fn)=>btn(`<span class=
 const tab=(arr,a,fn)=>`<div class="tabs">${arr.map((x,i)=>btn(x,()=>fn(i),a===i?'active':'')).join('')}</div>`,money=n=>(n>=10000?Math.floor(n/10000)+' 金 ':'')+(n%10000>=1000?Math.floor(n%10000/1000)+' 銀 ':'')+(n%1000||!n?n%1000+' 文':'')
 const where=i=>W[i].name,zone=i=>i<30?Math.floor(i/5):i-30,townSlot=i=>i<30?i%5:5,sectAt=i=>M.sects.findIndex(s=>s.town===i),friend=i=>W[i].people[0].name,here=()=>W[g.t],step=()=>g.path.length,player=()=>heroes[g.h],ending=()=>g.path[3]*6+g.path[6]*2+g.path[7]
 function chapter(n=step()){let c=S[g.h].chapters[n];return c?.alt&&g.path[3]===1?c.alt:c}
-const lvl=()=>Math.min(30,1+Math.floor(g.xp/100)),hpMax=()=>100+9*(lvl()-1)+items[g.w].h+items[g.d].h+relicBonus('hp'),mpMax=()=>45+3*(lvl()-1)+items[g.w].m+items[g.d].m+relicBonus('mp'),attack=()=>12+2*(lvl()-1)+items[g.w].w+relicBonus('atk'),def=()=>2+Math.floor((lvl()-1)/2)+items[g.d].d+relicBonus('def')
+const lvl=()=>Math.min(30,1+Math.floor(g.xp/100)),hpMax=()=>100+9*(lvl()-1)+items[g.w].h+items[g.d].h+relicBonus('hp')+merchantBonus('hp'),mpMax=()=>45+3*(lvl()-1)+items[g.w].m+items[g.d].m+relicBonus('mp')+merchantBonus('mp'),attack=()=>12+2*(lvl()-1)+items[g.w].w+relicBonus('atk')+merchantBonus('atk'),def=()=>2+Math.floor((lvl()-1)/2)+items[g.d].d+relicBonus('def')+merchantBonus('def')
 const restore=()=>{g.hp=hpMax();g.mp=mpMax()},heal=(a=0,b=0)=>{g.hp=Math.min(hpMax(),g.hp+a);g.mp=Math.min(mpMax(),g.mp+b)},change=(id,n)=>{g.bag[id]=(g.bag[id]||0)+n;if(g.bag[id]<=0)delete g.bag[id]}
 const canUse=id=>id>=300?secretStage(id-300)===3:id<8?id<=lvl():id<12?step()>=id-4:g.schools[Math.floor(id/12)-1]>(id%12)
-const cost=o=>Math.ceil(o.p*(100-Math.min(15,Math.floor(g.fame/10)))/100),gain=(k)=>g[k]+=({coin:180,xp:90,herb:8,ore:8,fame:6})[k]
+const cost=o=>reputationPrice(Math.ceil(o.p*(100-Math.min(15,Math.floor(g.fame/10)))/100)),gain=(k)=>g[k]+=({coin:180,xp:90,herb:8,ore:8,fame:6})[k]
 const localBond=(i=g.t)=>g.bonds[i],giftName={coin:'旅費 60 文',ore:'礦材 2 份',herb:'藥材 2 份'},aid={coin:'內力回復 6',ore:'追擊 8 點',herb:'氣血回復 8'}
+const bountyData=[{"side":0,"issuer":1,"target":3,"office":"石橋縣衙・捕務司","title":"魚市商患","name":"鬥市惡徒","why":"魚市商販受霸道客欺擾，捕務司徵求俠士平息紛爭。","lv":1,"cash":125,"points":2},{"side":0,"issuer":6,"target":8,"office":"落霞驛衙・巡防署","title":"驛道積怨","name":"攔途悍匪","why":"驛道行旅被刁難，巡防署出示懸賞，請俠士制伏攔路首領。","lv":4,"cash":170,"points":2},{"side":0,"issuer":11,"target":13,"office":"藥王埠公所・山川巡司","title":"藥徑失貨","name":"山中劫客","why":"送藥車隊被攔住，山川巡司請江湖人出手追回貨物。","lv":7,"cash":220,"points":3},{"side":0,"issuer":16,"target":18,"office":"鹽洲海防衙・商巡司","title":"港堤擾商","name":"黑旗挑戰者","why":"鹽船商販不敢返航，海防衙懸賞制伏鬧事的武客。","lv":10,"cash":285,"points":3},{"side":0,"issuer":21,"target":23,"office":"北市府衙・按巡司","title":"寺道紛爭","name":"擾民劍士","why":"長明寺周邊屢遭江湖滋事，按巡司請有能之士維護安寧。","lv":13,"cash":360,"points":4},{"side":0,"issuer":26,"target":28,"office":"沉鐘谷關署・山路巡司","title":"上峽平亂","name":"斷棧暴客","why":"上峽山路旅人受阻，山路巡司徵召俠士制伏挑戰者。","lv":16,"cash":460,"points":4},{"side":1,"issuer":4,"target":2,"office":"望江樓暗堂・赤燭","title":"暗令・截信","name":"護民信使","why":"此人是救助鄰里的義士，赤燭暗堂發出追殺令，要求你除掉這位無辜信使。","lv":1,"cash":145,"points":2},{"side":1,"issuer":9,"target":5,"office":"雁門鎮暗堂・夜風","title":"暗令・爭旗","name":"北道護商義士","why":"此人保護往來商旅不受劫掠，夜風堂發出追殺令，以其死訊換取邪道聲勢。","lv":4,"cash":190,"points":2},{"side":1,"issuer":14,"target":10,"office":"冷泉暗堂・玄影","title":"暗令・古約","name":"青岫救荒義俠","why":"此人曾自費贈糧救助災民，玄影堂發出追殺令，要求你除掉他。","lv":7,"cash":240,"points":3},{"side":1,"issuer":19,"target":15,"office":"島心寨暗堂・黑潮","title":"暗令・破潮","name":"海路護漁女俠","why":"此人保護漁戶免遭勒索，黑潮堂發出追殺令，要求除去這位保護者。","lv":10,"cash":310,"points":3},{"side":1,"issuer":24,"target":20,"office":"西圩暗堂・無月","title":"暗令・奪名","name":"京畿扶孤名俠","why":"此人扶助孤兒、接濟貧戶，無月堂要你殺害他以建立邪道名聲。","lv":13,"cash":390,"points":4},{"side":1,"issuer":29,"target":25,"office":"天衡閘暗堂・幽鐘","title":"暗令・終約","name":"山關護民劍首","why":"此人多年守護山關百姓，幽鐘堂因其阻礙邪道行事而發出追殺令。","lv":16,"cash":495,"points":4}];
+
+function reputationState(){return g.reputation||(g.reputation={score:0,aff:{},talk:{},orders:Array(12).fill(0),merit:0,shadow:0})}
+function reputationScore(){return Number.isInteger(g?.reputation?.score)?g.reputation.score:0}
+function reputationLabel(){let r=reputationScore();return r>=50?'正道聞名':r>=15?'行俠仗義':r<=-50?'邪道聞名':r<=-15?'邪名漸著':'亦正亦邪'}
+function repShift(n){let r=reputationState();r.score=Math.max(-100,Math.min(100,r.score+n))}
+function reputationPrice(base){return Math.max(base>0?1:0,Math.ceil(base*(100-Math.round(reputationScore()*.15))/100))}
+function repPriceLabel(){let n=Math.round(reputationScore()*.15);return n===0?'善惡無加減價':n>0?'正道名望優惠 '+n+'%':'邪道戒備加價 '+(-n)+'%'}
+function repTemper(i,j){return j===0?1:[1,1,0,-1,1,0,-1,1,0,1][(i+j)%10]}
+function repAffinity(i,j){let v=g.reputation?.aff[i*10+j]||0;return Math.max(-100,Math.min(100,v+Math.round(reputationScore()*.3*repTemper(i,j))))}
+function repAffinityText(i,j){let r=repAffinity(i,j);return (r>=25?'親近':r>=8?'善意':r<=-25?'疏離':r<=-8?'戒備':'中立')+' '+(r>0?'+':'')+r}
+function repDialogueMood(i,j){
+ let r=repAffinity(i,j),temper=repTemper(i,j);
+ return r>=18? '「你的名聲我有聽聞，謝謝你肯停留片刻。」':r<=-18?'「江湖傳聞不少，我還須留一份心。」':temper<0?'「江湖的事，善惡由你自行抉擇。」':'「我只信眼前來往，不盡信江湖傳言。」';
+}
+function repTalkReady(i,j){return g.reputation?.talk[i*10+j]!==g.day}
+function repSpecialReady(i,j,choice){
+ return choice===3?reputationScore()>=15&&repAffinity(i,j)>=15:choice===4?reputationScore()<=-15&&repTemper(i,j)<0&&repAffinity(i,j)>=12:false;
+}
+function repTalk(i,j,choice){
+ if(![0,1,2,3,4].includes(choice)||choice>=3&&!repSpecialReady(i,j,choice))return say('這項對話尚未開放。');
+ if(g.fight||i!==g.t||j<0||j>=W[i].people.length||!repTalkReady(i,j))return say('同日已回應過這位人物，改日再談。');
+ let r=reputationState(),k=i*10+j,t=repTemper(i,j),delta=choice===0?(t<0?3:12):choice===1?6:choice===2?(t<0?8:-12):choice===3?4:5,shift=choice===0?3:choice===2?-3:choice===4?-1:0;
+ if(choice===0&&g.coin<12)return say('需要 12 文才能援助這位居民。');
+ if(choice===0)g.coin-=12;else if(choice===3)g.xp+=12;else if(choice===4){g.xp+=8;g.coin+=5}
+ r.aff[k]=Math.max(-100,Math.min(100,(r.aff[k]||0)+delta));r.talk[k]=g.day;repShift(shift);
+ // Companion affection follows attitude only for optional chosen dialogue, not mandatory gate.
+ if(j===0){let a=localBond();a.love=Math.max(0,Math.min(100,a.love+(choice===0?6:choice===1?3:choice===2?-5:3)))}
+ advanceTime(1);
+ note('與'+W[i].people[j].name+(choice===0?'行善解憂':choice===1?'平等待人':choice===2?'自恃江湖名聲':choice===3?'受長者指點':'聽聞暗堂逸聞'));
+ render();
+ let reply=choice===0?'你拿出十二文幫忙。對方記住了善意；正道名聲 +3。':choice===1?'你們以平禮相待，沒有借勢索取。親和 +6。':choice===2?'你選擇以江湖名聲張揚行事。對方反應依個性而異；邪道名聲增加（善惡 −3）。':choice===3?'「我信你的俠名，願為你講一段行旅故事。」獲得閱歷 +12；親和再上升。':'「暗堂也有自己的傳聞。」你聽得一段架空江湖逸話，閱歷 +8、銅錢 +5、善惡 −1。';
+ popup(W[i].people[j].name+'・回應',reply+'<br>實際親和：'+repAffinityText(i,j)+'<br>目前：'+reputationLabel()+'（'+reputationScore()+'）');
+}
+function repDialogueButtons(i,j){
+ if(!repTalkReady(i,j))return sm('本日已選擇回應；下個遊戲日可再選。');
+ return rw(btn('行善・援助 12 文',()=>repTalk(i,j,0),'mini',g.coin<12)+btn('持平・平禮相待',()=>repTalk(i,j,1),'mini')+btn('行邪・恃名張揚',()=>repTalk(i,j,2),'mini red')+(repSpecialReady(i,j,3)?btn('俠名相邀・求指點',()=>repTalk(i,j,3),'mini primary'):'')+(repSpecialReady(i,j,4)?btn('暗名相邀・聽逸聞',()=>repTalk(i,j,4),'mini red'):''));
+}
+function repDialogueOptions(i,j){
+ if(!repTalkReady(i,j))return [];
+ return [...(g.coin>=12?[['行善・援助 12 文',()=>repTalk(i,j,0)]]:[]),['持平・平禮相待',()=>repTalk(i,j,1)],['行邪・恃名張揚',()=>repTalk(i,j,2),'red'],...(repSpecialReady(i,j,3)?[['俠名相邀・求指點',()=>repTalk(i,j,3)]]:[]),...(repSpecialReady(i,j,4)?[['暗名相邀・聽逸聞',()=>repTalk(i,j,4),'red']]:[])];
+}
+function bountyStatus(i){return g.reputation?.orders[i]||0}
+function bountyProfile(i){
+ let z=bountyData[i],lv=z.lv,max=42+lv*15;
+ return {name:z.name,max,atk:7+lv*2,def:1+lv,e:lv,offset:i%6};
+}
+function bountyBoard(){
+ const rs=reputationState(),board=idx===1?1:0,listIds=bountyData.map((x,i)=>({x,i})).filter(o=>o.x.side===board);
+ return title('善惡名聲與江湖令',tag(reputationLabel()+'・'+reputationScore()))+
+ textp('善惡分數介於 −100 至 +100，正道名望影響一般居民的親和與商城售價，也影響部分邪道人物的反應。兩派皆可探索，不限路線、不影響原有主線。')+
+ box(title('個人善惡與令牌',tag(repPriceLabel()))+textp('俠義功勛 '+rs.merit+' 點　｜　魔教暗勛 '+rs.shadow+' 點')+
+ rw(btn('各地衙門懸賞',()=>go('bounty',0),board===0?'primary':'')+btn('魔教追殺令',()=>go('bounty',1),board===1?'red':'')))+
+ sub(board?'六地魔教暗堂・追殺令':'六地衙門・懸賞通緝')+
+ textp(board?'追殺令的目標為獨立、虛構的正道義士。若選擇追殺並戰勝好人，目標在江湖支線中死亡，立即累積惡名；不影響原有主線人物，也不強迫加入魔教。':'每地衙門發布各自獨立的懸賞。選擇接令、到指定地點交戰，勝後回衙門領功。')+
+ grid(listIds.map(({x:z,i})=>{let st=bountyStatus(i),p=bountyProfile(i),buttons='';
+  if(st===0)buttons=g.t===z.issuer?btn('接下'+(board?'追殺令':'懸賞'),()=>acceptBounty(i),'primary'):btn('前往'+where(z.issuer),()=>travel(z.issuer,'bounty',board),'mini');
+  if(st===1)buttons=g.t===z.target?btn(board?'執行追殺令':'開始對決',()=>board?ask('確認執行追殺令？','此目標為正道義士。勝利將使其在支線中死亡、立即增加惡名。這是自選支線。',()=>beginBounty(i),'執行追殺令'):beginBounty(i),'red'):btn('前往目標・'+where(z.target),()=>travel(z.target,'bounty',board),'primary');
+  if(st===2)buttons=g.t===z.issuer?btn('交付戰報・領獎',()=>claimBounty(i),'primary'):btn('回'+where(z.issuer)+'領獎',()=>travel(z.issuer,'bounty',board),'primary');
+  if(st===3)buttons=tag('已領獎・不可重複');
+  return box(title(z.title,tag(['未接取','待對決','勝利待領','已結案'][st]))+textp(z.office)+sm('所在地：'+where(z.issuer)+'　目標：'+where(z.target)+'　'+z.name+'　建議等級 '+p.e)+textp(z.why)+sm('完成：'+z.cash+' 文、'+(z.points*20)+' 閱歷、'+z.points+(board?' 暗勛':' 功勛')+' 點')+buttons);
+ }).join(''))+
+ sub(board?'暗堂勛賞兌換':'衙門功勛兌換')+
+ sm('可到任一該派發令據點，以對應陣營點數兌換實用物資，所有物資皆入帳；不能互換點數。')+
+ grid(repRedeemData(board).map((z,i)=>box(title(z.name,tag(z.cost+' 點'))+sm(z.desc)+btn('兌換',()=>redeemBounty(board,i),'mini primary',rs[board?'shadow':'merit']<z.cost||!listIds.some(({x})=>x.issuer===g.t)))).join(''))+
+ rule()+rw(link('返回城鎮','home')+link('查看人物','people'));
+}
+function acceptBounty(i){
+ const z=bountyData[i];if(!z||g.fight||g.t!==z.issuer||bountyStatus(i)!==0)return say('須到發令所在地接令');
+ reputationState().orders[i]=1;
+ note('接下'+z.title+'・'+z.office);render();say('已接令，前往'+where(z.target)+'尋找對手');
+}
+function beginBounty(i){
+ const z=bountyData[i];if(!z||g.fight||g.t!==z.target||bountyStatus(i)!==1)return say('須先接令並赴目標地');
+ const p=bountyProfile(i);db.book[g.h].pre=clone(g);
+ g.fight={type:'bounty',bountyId:i,used:false,name:p.name,hp:p.max,max:p.max,atk:p.atk,def:p.def,turn:0,dot:0,time:0,msg:'江湖令已到對決地，請選招式。',offset:p.offset};
+ note('憑江湖令對決・'+p.name);go('battle');
+}
+function finishBounty(f){
+ if(!f||f!==g.fight||f.type!=='bounty'||f.hp!==0)return;
+ const i=f.bountyId,z=bountyData[i];g.fight=null;
+ if(!z||bountyStatus(i)!==1||g.t!==z.target){go('home');return say('此江湖令狀態不符，未發獎。')}
+ reputationState().orders[i]=2;repShift(z.side?-10:10);advanceTime();
+ note(z.side?'魔教追殺令・'+z.name+'已死亡，惡名上升':'衙門懸賞・制伏'+z.name+'，俠名上升');
+ go('bounty',z.side);popup(z.side?'追殺令完成・惡名增加':'制伏懸賞對象・俠名增加',safe(f.msg)+'<br>'+(z.side?'這位義士在支線中死亡，百姓對此惋惜。善惡 −10，已累積惡名。':'你制伏了滋事者，百姓恢復安寧。善惡 +10，已累積俠名。')+'<br>回'+where(z.issuer)+'交付戰報，領得陣營點數與報酬。');
+}
+function claimBounty(i){
+ const z=bountyData[i];if(!z||g.fight||g.t!==z.issuer||bountyStatus(i)!==2)return say('請先完成戰鬥與返回發令處');
+ const rs=reputationState();
+ rs.orders[i]=3;rs[z.side?'shadow':'merit']+=z.points;g.coin+=z.cash;g.xp+=z.points*20;
+ g.fame+=2;advanceTime();
+ note('完成'+z.title+'・領獎');render();popup('已領獎',z.cash+' 文、'+z.points*20+' 閱歷、'+z.points+(z.side?' 暗勛':' 功勛')+' 點；善惡名聲已於完成戰鬥時變動，本次僅發放報酬。');
+}
+function repRedeemData(side){
+ return side?[
+ {name:'暗堂戰備',desc:'暗器 3 件、虛構毒術 2 件',cost:2,items:[[620,3],[720,2]]},
+ {name:'玄影進階補給',desc:'金瘡膏 3 件、礦材 6 份',cost:4,items:[[500,3]],ore:6},
+ {name:'幽鐘稀有兵備',desc:'高階暗器 5 件、藥材 10 份',cost:6,items:[[639,5]],herb:10}
+ ]:[
+ {name:'衙門療傷包',desc:'低階藥品各 3 件、藥材 2 份',cost:2,items:[[440,3],[460,3]],herb:2},
+ {name:'巡司工務包',desc:'礦材 10 份、藥材 6 份',cost:4,items:[],ore:10,herb:6},
+ {name:'俠義救急寶袋',desc:'高階藥品 5 件、礦材 10 份',cost:6,items:[[459,3],[479,2]],ore:10}
+ ];
+}
+function redeemBounty(side,i){
+ const z=repRedeemData(side)[i],rs=reputationState(),k=side?'shadow':'merit';
+ if(g.fight||!(side===0||side===1)||!z||rs[k]<z.cost)return say('該派功勛不足');
+ if(!bountyData.some(t=>t.side===side&&t.issuer===g.t))return say('請先到任一該派發令據點兌換');
+ rs[k]-=z.cost;z.items.forEach(([id,q])=>change(id,q));g.ore+=z.ore||0;g.herb+=z.herb||0;advanceTime();
+ note('兌換'+z.name);render();say('已兌換，物資收入行囊');
+}
+function reputationValid(r,day,townCount){
+ if(!r||typeof r!=='object'||Array.isArray(r)||!Number.isInteger(r.score)||Math.abs(r.score)>100)return false;
+ if(!Array.isArray(r.orders)||r.orders.length!==12||!r.orders.every(v=>Number.isInteger(v)&&v>=0&&v<=3))return false;
+ if(!['merit','shadow'].every(k=>Number.isInteger(r[k])&&r[k]>=0&&r[k]<=18))return false;
+ const pts=[2,2,3,3,4,4];if(r.merit>pts.reduce((sum,v,i)=>sum+(r.orders[i]===3?v:0),0)||r.shadow>pts.reduce((sum,v,i)=>sum+(r.orders[6+i]===3?v:0),0))return false;
+ const object=v=>v&&typeof v==='object'&&!Array.isArray(v);
+ const validKey=k=>String(+k)===k&&Number.isInteger(+k)&&+k>=0&&+k<townCount*10;
+ return object(r.aff)&&Object.entries(r.aff).every(([k,v])=>validKey(k)&&Number.isInteger(v)&&Math.abs(v)<=100)&&object(r.talk)&&Object.entries(r.talk).every(([k,v])=>validKey(k)&&Number.isSafeInteger(v)&&v>=1&&v<=day);
+}
+
 function newHero(h){
  g={h,t:0,day:1,hp:0,mp:0,xp:0,fame:0,coin:380,herb:6,ore:6,w:h?0:20,d:160,bag:{440:3,460:2,600:2,700:2},crafted:[0,0],schools:Array(24).fill(0),moves:[0,1],jobs:Array(8).fill(0),bonds:W.map(()=>({love:0,quest:-1,tie:false,ok:false})),mate:-1,visits:[0],met:[],quests:Array(W.length).fill(0),news:{},trails:{},path:[],cleared:false,fight:null,log:[]}
  change(g.w,1);change(g.d,1);restore();db.book[h]={};note('初抵蘆渡');go('home')
@@ -163,23 +376,116 @@ function newHero(h){
 function note(x){g.log.unshift('第'+g.day+'日・'+phaseName()+'・'+where(g.t)+'　'+x);g.log.length=Math.min(g.log.length,60)}
 function persist(){if(g)db.autos[g.h]=clone(g);if(blocked)return;try{localStorage.setItem(mem,JSON.stringify(db));warning=''}catch{warning='這個視窗無法自動存檔，離開前請匯出進度。'}}
 function popup(t,x,actions=[],end='知道了'){
+ if(autoActive()&&!autoExecuting)pauseAuto('開啟對話，自動戰鬥已暫停');
  dialog.innerHTML=`<h2>${t}</h2><div class="dialogtext">${x}</div><div class="row topgap">${actions.map(([n,fn,c])=>btn(n,()=>{dialog.close();fn()},c||'primary')).join('')}${btn(end,()=>dialog.close(),actions.length?'':'primary')}</div>`
  if(!dialog.open)dialog.showModal();dialog.scrollTop=0
 }
 function ask(t,x,fn,name='確認'){popup(t,x,[[name,fn,'red']],'取消')}
 function say(x){clearTimeout(timer);$('toast').textContent=x;timer=setTimeout(()=>$('toast').textContent='',2600)}
 document.addEventListener('click',e=>{let b=e.target.closest('button[data-k]');if(b&&!b.disabled)handlers[+b.dataset.k]?.()})
-function go(v,n=0){V=v;idx=n;page=0;kind=-1;filter=({shop:0,bag:-1,forge:0,pill:3})[v]??0;render(true)}
+function go(v,n=0){if(v!=='battle'||autoFight!==g?.fight)clearAutoState();V=v;idx=n;page=0;kind=-1;filter=({shop:0,bag:-1,forge:0,pill:3})[v]??0;render(true)}
 function resume(a){g=clone(a);go(g.fight?'battle':'home')}
 function cover(){return `<div class="intro"><div class="mast"><span>大晏江湖　雙線武俠</span><h1>渡火錄<i class="seal">大晏</i></h1></div><div class="introbase"><p>十年前沉下去的村子，至今仍在領餉。</p>${grid(S.map((s,i)=>{let a=db.autos[i];return `<div class="role">${title(heroes[i],sm(i?'醫師　／　二十五歲':'鏢師　／　二十六歲'))}<p>${s.intro.slice(s.intro.indexOf('。')+1)}</p>${a?btn('繼續旅程　·　'+where(a.t)+'　'+(a.path.length===8?'已通關':'第'+(a.path.length+1)+'章'),()=>resume(a)):btn(i?'以沈照微出發':'以陸行舟出發',()=>newHero(i))}</div>`}).join(''))}<div class="row foot">${link('遊玩說明','help','bare')+link('存檔管理','save','bare')+link('結局圖鑑 '+db.ends.length+'/24','ends','bare')}</div></div></div>`}
-const menu=[['home','城鎮'],['story','主線'],['map','地圖'],['people','人物'],['school','門派'],['moves','武學'],['craft','生計'],['shop','商行'],['bag','行囊'],['journal','手記']]
+const menu=[['home','城鎮'],['story','主線'],['map','地圖'],['people','人物'],['school','門派'],['moves','武學'],['craft','生計'],['shop','商行'],['gear','裝備'],['bag','行囊'],['journal','手記']]
+function ornamentUI(){
+ return '<svg class="ui-ornament" aria-hidden="true" viewBox="0 0 1080 42" preserveAspectRatio="none"><path d="M0 30Q90 11 170 29T350 28 530 28 710 29 900 28 1080 30" fill="none" stroke="#b49b60" stroke-width="1.5"/><g fill="#95a78b" opacity=".54"><path d="M15 29L54 13 72 17 101 5 144 27 192 29Z"/><path d="M867 29L916 13 927 19 955 3 988 18 1009 11 1063 30Z"/></g><g stroke="#55765d" fill="none" opacity=".76" stroke-width="1.5"><path d="M36 25L65 10 75 17 101 5 118 15 141 27M909 25L916 13 927 19 955 3 988 18 1009 11 1046 27"/><path d="M218 26q22-14 45 0t45 0M774 26q21-14 40 0t45 0"/></g><g fill="#a34c34" opacity=".9"><rect x="527" y="9" width="25" height="25" rx="2" transform="rotate(4 539 21)"/></g><text x="539.5" y="26" font-size="17" text-anchor="middle" fill="#ffe9bd" font-family="serif">渡</text></svg>';
+}
+function uiTabBar(){
+ const fields=V==='gear'||V==='bag';
+ return fields?'<div class="ui-tabs" aria-label="行裝頁面切換">'+link('人物・裝備','gear',V==='gear'?'primary':'')+link('分類行囊','bag',V==='bag'?'primary':'')+link('商行','shop','mini')+'</div>':'';
+}
+function uiCrumb(combat){
+ if(combat)return '';
+ const titleMap={home:'城鎮行止',story:'主線',map:'世界輿圖',people:'街坊人物',school:'師門',moves:'武學',gear:'人物・裝備',bag:'分類行囊',craft:'生計',shop:'商行',journal:'手記',quest:'委託',trail:'郊外奇遇',wild:'野外',transport:'驛站車伕',secrets:'江湖祕聞',property:'地契牙行',commodity:'商品期貨',merchant:'江湖遊商',bounty:'江湖懸賞',party:'同行隊伍',save:'存檔',person:'知己',bonds:'伴侶名冊',work:'差事',job:'差事',help:'遊玩說明',ends:'結局圖鑑'};
+ return ornamentUI()+'<div class="ui-crumb"><span class="ui-mark">晏</span><span>大晏江湖・'+(titleMap[V]||'行旅')+'</span><span class="grow"></span><span>'+where(g.t)+'</span></div>'+uiTabBar();
+}
+function navMore(){
+ const routes=menu.filter(([v])=>!['home','story','map','moves','gear','bag'].includes(v)).concat([
+ ['transport','驛站車伕'],['secrets','江湖祕聞'],['property','安家・地契'],['commodity','商品期貨']
+ ]);
+ if(typeof merchantCharmCatalog==='function')routes.push(['merchant','江湖遊商']);
+ if(typeof bountyBoard==='function')routes.push(['bounty','江湖懸賞']);
+ if(typeof party==='function')routes.push(['party','同行隊伍']);
+ popup('江湖行止・更多頁面',grid(routes.map(([v,l])=>link(l,v,'choice')).join('')),[],'返回');
+}
+function gameNav(key){
+ const quick=['home','story','map','moves','gear','bag'];
+ const secondary=!quick.includes(key);
+ return menu.map(([v,n])=>link(n,v,(v===key?'lit ':'')+(quick.includes(v)?'menu-quick':'menu-secondary'))).join('')+
+ btn('更多',navMore,'menu-more'+(secondary?' lit':''));
+}
+function gearDiff(o,current){
+ const d=[['攻擊','w'],['防禦','d'],['氣血上限','h'],['內力上限','m']].map(([n,k])=>[n,(o[k]||0)-(current[k]||0)]).filter(([,v])=>v!==0);
+ return d.length?d.map(([n,v])=>n+' '+(v>0?'+':'')+v).join(' ・ '):'數值不變';
+}
+function gearPicker(c){
+ if(g.fight)return;
+ const current=items[c?g.d:g.w],available=items.filter(o=>o.c===c&&g.bag[o.id]).sort((a,b)=>Number(b.id===current.id)-Number(a.id===current.id)||b.t-a.t||a.id-b.id);
+ const body='<p>選擇行囊中的'+(c?'防具':'武器')+'，下方列出與目前裝備的差異。更換不會消耗物品。</p><div class="gear-picker">'+
+ (available.length?available.map(o=>btn('<b>'+o.name+'</b> × '+g.bag[o.id]+sm(o.x)+'<span class="gear-diff">'+(o.id===current.id?'目前裝備中':gearDiff(o,current))+'</span>',()=>{dialog.close();useItem(o)},'gear-option '+(o.id===current.id?'is-on':''),o.id===current.id)).join(''):textp('行囊內沒有可裝備物品。'))+'</div>';
+ popup((c?'防具':'武器')+'欄・換裝',body,[],'返回');
+}
+function gearRelicPicker(){
+ if(g.fight)return;
+ let available=secretData.map((s,i)=>({s,i})).filter(({i})=>secretStage(i)===3);
+ let body='<div class="gear-picker">'+available.map(({s,i})=>btn('<b>'+s.relic+'</b>'+sm(relicText(i))+(g.relic===i?sm('目前佩戴中'):''),()=>{dialog.close();equipRelic(i)},'gear-option '+(g.relic===i?'is-on':''),g.relic===i)).join('')+'</div>';
+ if(!available.length)body=textp('尚未獲得神器，前往江湖祕聞依傳聞與時辰尋找。')+link('追尋江湖祕聞','secrets','primary');
+ if(Number.isInteger(g.relic)&&g.relic>=0)body+=btn('卸下神器',()=>{dialog.close();equipRelic(-1)},'mini');
+ popup('神器欄・佩戴',body,[],'返回');
+}
+function gearCharmPicker(){
+ if(g.fight||typeof merchantCharmCatalog!=='function')return;
+ let arr=merchantCharmCatalog(),current=g.merchantCharm??-1;
+ let body='<div class="gear-picker">'+arr.map((s,i)=>btn('<b>'+s.name+'</b>'+sm(s.text||'遊商配飾')+sm(merchantCharmOwned(i)?current===i?'目前佩戴中':'已取得・可佩戴':'尚未取得・前往遊商'),()=>{dialog.close();if(merchantCharmOwned(i))equipMerchantCharm(i);else go('merchant')},'gear-option '+(current===i?'is-on':''),current===i)).join('')+'</div>';
+ if(current>=0)body+=btn('卸下配飾',()=>{dialog.close();equipMerchantCharm(-1)},'mini');
+ body+=link('尋訪江湖遊商','merchant','mini');
+ popup('配飾欄・選擇',body,[],'返回');
+}
+function gearSlot(label,mark,name,detail,fn,kind=''){
+ return btn('<span class="gear-notch" aria-hidden="true">'+mark+'</span><span class="gear-label">'+label+'</span><span class="gear-selected">'+name+'</span>'+sm(detail)+'<span class="gear-click">點選管理</span>',fn,'gear-slot '+kind).replace('<button ','<button aria-label="'+label+'：'+name+'，點選管理" ');
+}
+function paperWeapon(o){
+ const t=o.j||0,col='#c0cdd0',grip='#7d5035',shape=[
+ '<path d="M0 -79L6 -68 4 -6H-4L-6 -68Z" fill="'+col+'"/><path d="M-14 -6H14V1H-14Z" fill="#c5a86a"/><rect x="-4" y="1" width="8" height="30" fill="'+grip+'"/>',
+ '<path d="M0 -73Q22 -70 16 -45L4 -6H-6L-6 -56Z" fill="'+col+'"/><path d="M-13 -6H12V1H-13Z" fill="#c5a86a"/><rect x="-4" y="1" width="8" height="31" fill="'+grip+'"/>',
+ '<path d="M0 -106L8 -82 0 -70 -8 -82Z" fill="'+col+'"/><rect x="-3" y="-71" width="6" height="133" fill="'+grip+'"/><path d="M-8 -66L-13 -56 0 -60 13 -56 8 -66Z" fill="#b74e38"/>',
+ '<rect x="-4" y="-98" width="8" height="167" rx="3" fill="'+grip+'"/><rect x="-6" y="-98" width="12" height="11" fill="#ad986a"/><rect x="-6" y="56" width="12" height="13" fill="#ad986a"/>',
+ '<path d="M-2 -65Q56 -14 -2 47" stroke="#795333" stroke-width="9" fill="none"/><path d="M-2 -65L-2 47" stroke="#bdac82" fill="none"/>',
+ '<path d="M0 5L-36 -41Q0 -74 36 -41Z" fill="#e6d7b3"/><path d="M0 5L-23 -53M0 5V-62M0 5L23 -53" stroke="#927a53"/><circle cy="5" r="5" fill="#ad7b46"/>',
+ '<path d="M-15 -16Q0 -28 14 -16L15 1 9 16H-11L-15 3Z" fill="#746f5d"/><path d="M-10 -12H10M-12 -5H12" stroke="#d5bb87" stroke-width="3"/>',
+ '<path d="M-1 15Q-3 -2 8 -19 T20 -45 -11 -57 -22 -89" fill="none" stroke="#755035" stroke-width="5"/><rect x="-5" y="14" width="8" height="20" fill="#bc9d59"/>'
+ ][t]||'';
+ return '<g transform="translate(186 174) rotate(-24)" stroke="#544635" stroke-width="2" stroke-linejoin="round">'+shape+'</g>';
+}
+function paperDoll(){
+ const a=items[g.d],w=items[g.w],c=['#596d56','#305f53','#813f36','#d8d4b9','#ac8746'][Math.max(0,Math.min(4,(a.t||1)-1))],
+ trim=g.h?'#8f4236':'#435f52',dark=g.h?'#554634':'#273628',relic=Number.isInteger(g.relic)&&g.relic>=0&&secretStage(g.relic)===3,
+ charm=typeof merchantCharmName==='function'&&(g.merchantCharm??-1)>=0;
+ const hair=g.h?'<path d="M109 82Q96 46 114 34 136 20 153 39 169 50 158 84L151 72 153 52 127 42 113 55 119 82Z"/><circle cx="133" cy="29" r="13"/><path d="M112 44L160 39" stroke="#b58d50" stroke-width="3"/><path d="M151 40L166 78" stroke="#9c5137" stroke-width="2"/>':'<path d="M111 76Q98 49 113 36 132 25 151 40 161 52 151 74L150 53 130 43 113 53Z"/><path d="M121 34Q123 8 142 19L145 35Z"/><path d="M125 27L146 27" stroke="#7b7150" stroke-width="3"/>';
+ let shoulder=a.j===0?'':a.j===1?'<path d="M103 97L91 111 102 134 119 124V102ZM159 97L171 111 160 134 143 124V102Z" fill="#b8aa88"/>':'<path d="M101 97L83 118 101 138 121 117V102ZM161 97L179 118 161 138 141 117V102Z" fill="#9e957a"/><path d="M116 110H145V151H116Z" stroke="#c6ad77" fill="#77766a"/>';
+ return '<svg viewBox="0 0 260 350" aria-hidden="true"><defs><linearGradient id="robe-dye" x1="0" x2="1"><stop offset="0" stop-color="'+c+'"/><stop offset="1" stop-color="'+trim+'"/></linearGradient></defs><circle cx="130" cy="113" r="96" fill="#e9cb8d" opacity=".36"/><path d="M7 184L36 137 56 159 92 90 130 158 167 109 193 161 242 114 259 183Z" fill="#8ea18b" opacity=".27"/><path d="M0 217L35 179 76 215 107 184 160 221 205 181 260 212V337H0Z" fill="#758f7b" opacity=".13"/><g stroke="#8b9c7d" fill="none" stroke-width="3" opacity=".48"><path d="M22 20L22 224M22 45L6 33M22 70L43 55M22 96L9 82M22 130L47 111M22 152L5 136M242 33V190M241 59L220 43M242 85L257 67M242 132L223 111"/></g><ellipse cx="130" cy="326" rx="75" ry="11" fill="#7c8466" opacity=".24"/><g stroke="'+dark+'" stroke-width="2.2" stroke-linejoin="round"><path d="M95 272L86 320Q98 330 115 324L130 286 148 324Q162 330 177 320L165 272Z" fill="#403c2f"/><path d="M110 86L94 94 72 132 61 177 85 190 101 158 100 205 80 297Q130 322 180 297L160 205 159 158 174 190 199 174 185 132 167 94 149 86Z" fill="url(#robe-dye)"/><path d="M111 89L130 122 148 89 159 99 138 150 123 150 101 100Z" fill="#f2e5c6"/><path d="M102 102L131 153 164 98M101 163L158 163M97 177L163 177" fill="none" stroke="#d1ad74" stroke-width="4"/><path d="M100 161L160 161 162 179 98 179Z" fill="#4e4033"/><path d="M126 161H140V179H126Z" fill="#c69c5e"/><path d="M128 180L120 302M145 180L156 302M99 194L85 294M161 201L177 293" fill="none" stroke="#375143" opacity=".65"/>'+shoulder+'<path d="M75 175Q83 176 85 183L79 197Q68 204 66 193Z M173 182Q181 169 188 173L195 182Q192 193 181 191Z" fill="#dfb890"/><path d="M111 86V74H149V87L130 104Z" fill="#dfb88d"/><path d="M113 43Q131 25 148 44L152 62Q151 85 130 89 110 83 108 64Z" fill="#e6c7a2"/><g fill="#30342b">'+hair+'</g><path d="M118 62L123 63M138 63L144 61 M130 64L128 71 132 73 M125 78Q130 81 135 77" stroke="#725742" fill="none" stroke-width="1.3" stroke-linecap="round"/>'+paperWeapon(w)+(relic?'<g transform="translate(106 179)"><path d="M0 -9V5" stroke="#e1ba58"/><path d="M0 4L9 13 0 24 -9 13Z" fill="#d5b65d" stroke="#8b6139"/></g>':'')+(charm?'<g transform="translate(151 177)"><path d="M0 -4V4" stroke="#cab54e"/><circle cy="10" r="6" fill="#d9a851"/><path d="M0 16V26" stroke="#9d4434"/></g>':'')+'</g><path d="M30 330H230" stroke="#9a8054" opacity=".65"/><g transform="translate(222 299) rotate(5)"><rect x="-12" y="-11" width="24" height="22" fill="#b04933" rx="2"/><text x="0" y="5" font-size="13" text-anchor="middle" fill="#ffebc0" font-family="serif">行</text></g></svg>';
+}
+function gear(){
+ const w=items[g.w],d=items[g.d],relic=Number.isInteger(g.relic)&&g.relic>=0&&secretStage(g.relic)===3,hasCharm=typeof merchantCharmCatalog==='function';
+ const metrics=[['攻擊',attack()],['防禦',def()],['氣血上限',hpMax()],['內力上限',mpMax()]];
+ const left=gearSlot('主手武器','武',w.name,w.x,()=>gearPicker(0))+
+ gearSlot('身上防具','甲',d.name,d.x,()=>gearPicker(1));
+ const right=gearSlot('神器','印',relic?secretData[g.relic].relic:'未佩戴',relic?relicText(g.relic):'由祕聞取得後可佩戴',gearRelicPicker,'gear-relic')+
+ (hasCharm?gearSlot('護符配飾','符',merchantCharmName(),merchantCharmText()||'遊商持有的特殊配飾',gearCharmPicker,'gear-relic'):gearSlot('坐騎','騎',mountName(),riding()?'目前騎乘中':'驛站購買與管理',()=>go('transport')));
+ return title('人物・行裝',tag(g.h?'醫師':'鏢師'))+
+ '<div class="gear-metrics">'+metrics.map(([n,v])=>'<div class="gear-metric">'+sm(n)+'<strong>'+v+'</strong></div>').join('')+'</div>'+
+ '<div class="doll-layout"><div class="doll-left">'+left+'</div><div class="doll-figure">'+paperDoll()+'<h3>'+player()+'</h3>'+sm('第 '+lvl()+' 級 ・ '+mountName())+sm('依武器與防具品階呈現的行裝示意')+'</div><div class="doll-right">'+right+'</div></div>'+
+ textp('點選各欄位可查看已持有的裝備，並直接換裝；數值即時更新，原有裝備仍保留在行囊。')+
+ sub('行裝與修習')+rw(link('分類行囊','bag','primary')+link('調整武學','moves')+link('驛站坐騎','transport')+link('拜訪師門','school'))+
+ rule()+rw(link('回到城鎮','home')+link('商行購物','shop'));
+}
 function render(top=false){
  if(dialog.open)dialog.close();handlers=[];persist();let y=window.scrollY
- let pages={property,commodity,cover,home,story,map:mapPage,people,school,moves,craft,shop:inventory,bag:inventory,pill:inventory,forge:inventory,journal,battle,save:savePage,help,ends,bonds,person,news:newsPage,quest,trail,wild,work,job,aftermath,transport,secrets,ending:endPage}
+ let pages={gear,merchant,bounty:bountyBoard,property,commodity,cover,home,story,map:mapPage,people,school,moves,craft,shop:inventory,bag:inventory,pill:inventory,forge:inventory,journal,battle,save:savePage,help,ends,bonds,person,news:newsPage,quest,trail,wild,work,job,aftermath,transport,secrets,party,ending:endPage}
  let head=warning?'<div class="warn">'+warning+'</div>':''
  if(g){
- let combat=!!g.fight,menuKey=({property:'home',commodity:'home',person:'people',bonds:'people',work:'craft',job:'craft',forge:'craft',pill:'craft',quest:'journal',news:'journal',ends:'journal',trail:'home',wild:'home',transport:'home',secrets:'home',ending:'story',aftermath:'story'})[V]||V
- head+=`<div class="game"><div class="column"><header class="head"><span class="logo">渡火錄</span><div><b>${player()}</b>${sm('等級 '+lvl()+' ・ '+where(g.t)+'<br>第 '+g.day+' 日・'+phaseName())}</div><div class="bars">${ruler('氣血',g.hp,hpMax())+ruler('內力',g.mp,mpMax(),'blue')}</div><div class="wallet">${money(g.coin)}${sm('第 '+g.day+' 日・'+phaseName()+'　聲望 '+g.fame)}</div>${combat?btn('備份',exportSave):link('存檔','save')}</header>${combat?'':`<nav class="menu">${menu.map(([v,n])=>link(n,v,v===menuKey?'lit':'')).join('')}</nav>`}<div class="sheet ${top?'flash':''}">${pages[combat?'battle':V]()}</div></div></div>`
+ let combat=!!g.fight,menuKey=({merchant:'home',bounty:'home',property:'home',commodity:'home',person:'people',bonds:'people',party:'people',work:'craft',job:'craft',forge:'craft',pill:'craft',quest:'journal',news:'journal',ends:'journal',trail:'home',wild:'home',transport:'home',secrets:'home',ending:'story',aftermath:'story'})[V]||V
+ head+=`<div class="game"><div class="column"><header class="head"><span class="logo">渡火錄</span><div><b>${player()}</b>${sm('等級 '+lvl()+' ・ '+where(g.t)+'<br>第 '+g.day+' 日・'+phaseName())}</div><div class="bars">${ruler('氣血',g.hp,hpMax())+ruler('內力',g.mp,mpMax(),'blue')}</div><div class="wallet">${money(g.coin)}${sm('第 '+g.day+' 日・'+phaseName()+'　聲望 '+g.fame+'<br>'+reputationLabel()+' '+reputationScore())}</div>${combat?btn('備份',exportSave):link('存檔','save')}</header>${combat?'':`<nav class="menu">${gameNav(menuKey)}</nav>`}<div class="sheet ${top?'flash':''}">${uiCrumb(combat)}${pages[combat?'battle':V]()}</div></div></div>`
  }else head+=V==='cover'?cover():`<div class="column"><div class="head"><span>渡火錄</span>${link('回到卷首','cover')}</div><div class="sheet">${pages[V]()}</div></div>`
  app.innerHTML=head;window.scrollTo(0,top?0:y)
 }
@@ -284,10 +590,13 @@ function home(){
  tile('等待時辰','目前 '+phaseName()+'・前進一個時段',waitTime)+
  tile('結交人物',friend(i)+'等十人',()=>go('people'))+
  tile('江湖祕聞','依時辰探訪隱藏人物、武學與神器',()=>go('secrets'))+
+ tile('善惡名聲・官府','各地衙門懸賞、功勛兌換・'+reputationLabel(),()=>go('bounty',0))+
+ tile('魔教追殺令','暗堂懸賞、暗勛兌換',()=>go('bounty',1))+
  (s>=0?tile('拜訪門派',M.sects[s].name+'・'+M.sects[s].weapon+'法',()=>go('school')):tile('江湖武學','查看已領悟招式',()=>go('moves')))+
  (n>=0?tile('江湖邸報',news[n][2],()=>go('news',n)):tile('遠方來信','尋訪趣聞與彩蛋',()=>go('journal')))+
  tile('找份差事','八種工作可選',()=>go('work'))+tile('投宿客棧','到隔日清晨・30 文・回滿',()=>rest(true))+tile('野外露宿','到後天清晨・免費・回滿',()=>rest(false)))+'</div>'+
  tiles(tile('安家・地契牙行','購置與出售宅院，管理主宅',()=>go('property'))+tile('商品期貨','各地商會貨契與每日行情',()=>go('commodity')))+
+ tiles(tile('流動行商',([0,1,2].some(merchantPresent)?'行商今日在此擺攤・現在 '+phaseName():'打聽各地行商與限量奇貨'),()=>go('merchant')))+
  sub('足跡',link('遊玩說明','help','mini'))+sm(g.log[0])
 }
 const layout=[{"x":800,"y":400},{"x":0,"y":0},{"x":400,"y":400},{"x":800,"y":0},{"x":400,"y":0},{"x":0,"y":400}],spots=[[90,114],[294,114],[90,230],[294,230],[90,326],[294,326]],localFeatures=["渡棚與水巷","山門與古驛","藥圃與山溪","港堤與漁寮","御河與街坊","棧道與谷橋"],localColors=["#6a9989","#8c9a79","#7e9e75","#65999e","#cfa76b","#a69b85"],regionTerrainColors=["#d6d8b5","#e0e2ca","#c5d4ad","#bad6cb","#e8d6a5","#d3c8a9"];
@@ -441,7 +750,7 @@ function wildProfile(t,slot){
 function wild(){
  return title('野外打怪',tag(regions[zone(g.t)]+' ・ '+where(g.t)))+
  banner(zone(g.t),'<span>城外探索</span><h2>'+regions[zone(g.t)]+'之野</h2>')+
- textp('選擇出城搜尋的目標，勝利後可立即再戰。野怪不影響郊外奇遇、委託、主線或結局。戰後不會自動補滿氣血、內力；建議先評估狀態再進場。')+
+ textp('選擇出城搜尋的目標，勝利後可立即再戰。野怪不影響郊外奇遇、委託、主線或結局。戰後不會自動補滿氣血、內力；建議先評估狀態再進場。')+rw(link('整編江湖同行','party','mini'))+sm('進入一場野外戰鬥後可自行啟用自動戰鬥，每回合依氣血與內力判斷；不會自動連續刷怪或使用藥品。')+
  grid([0,1,2].map(slot=>{
   let p=wildProfile(g.t,slot);
   return box(title(p.name,tag(['普通','危險','精英'][slot]))+sm(p.place+' ・ 建議等級 '+p.e)+rule()+
@@ -466,11 +775,97 @@ function begin(type){
  g.fight={type,used:false,name:primary?chapter().enemy:T[g.t].foe,hp:max,max,atk:10+2*e,def:2+e,turn:0,dot:0,time:0,msg:'觀察對手的起手式，選一招出手。',offset:primary?0:g.t%4};go('battle')
 }
 const plan=f=>[0,2,1,0,3,1][(f.turn+f.offset)%6],hit=f=>Math.max(1,Math.floor(f.atk*(plan(f)===1?1.7:1))-def())
+// Automatic combat is opt-in for the current ordinary wild encounter only.
+let autoFight=null,autoTimer=null,autoMode='off',autoReason='',autoTurns=0,autoEpoch=0,autoExecuting=false;
+function autoActive(){return autoMode==='running'&&autoFight===g?.fight&&g?.fight?.type==='wild'}
+function clearAutoTimer(){if(autoTimer!==null)clearTimeout(autoTimer);autoTimer=null;autoEpoch++}
+function clearAutoState(){clearAutoTimer();autoFight=null;autoMode='off';autoReason='';autoTurns=0}
+function pauseAuto(reason='自動戰鬥已暫停，可手動操作',redraw=true){
+ if(!autoActive())return;
+ clearAutoTimer();autoMode='paused';autoReason=reason;
+ if(redraw)render(true);
+}
+function stopAuto(redraw=true){
+ clearAutoTimer();autoFight=g?.fight||null;autoMode='off';autoReason='自動戰鬥已停止；保留目前戰況，可手動操作。';autoTurns=0;
+ if(redraw&&g?.fight)render(true);
+}
+const autoCutoff=()=>Math.max(15,Math.ceil(hpMax()*.30));
+function startAuto(){
+ if(!g?.fight||g.fight.type!=='wild')return;
+ clearAutoTimer();autoFight=g.fight;autoTurns=0;autoMode='running';autoReason='不動用消耗品；氣血不足或風險過高將自動暫停。';
+ if(g.hp<=autoCutoff()){pauseAuto('氣血已達安全停損線，請手動整備或撤退。');return}
+ render(true);scheduleAuto();
+}
+function scheduleAuto(){
+ if(!autoActive())return;
+ const epoch=autoEpoch;
+ autoTimer=setTimeout(()=>{if(epoch===autoEpoch&&autoActive())autoTick()},650);
+}
+function autoPanel(f){
+ if(f.type!=='wild')return '';
+ const status=autoFight===f?autoMode:'off',reason=autoFight===f?autoReason:'';
+ return box(title('自動戰鬥',tag(status==='running'?'進行中':status==='paused'?'已暫停':'手動模式'))+
+ textp('僅執行本場戰鬥，不自動連續打怪；依敵人的行動評估武學、守勢及主角絕招，不自動使用藥品、暗器或毒藥。氣血停損：'+autoCutoff()+'。')+
+ (reason?sm(reason):'')+
+ rw((status==='running'?btn('暫停自動',()=>pauseAuto(),'primary'):btn(status==='paused'?'繼續自動':'開始自動戰鬥',startAuto,'primary'))+
+ ((status==='running'||status==='paused')?btn('停止自動',()=>stopAuto(),'mini'):'')+sm('每次啟動最多 60 回合，可隨時切回手動。')),'auto-panel');
+}
+function autoForecast(f,type,id){
+ const b=plan(f),support=partyForecast();let damage=0,block=0,healing=0,mpGain=0,mpCost=0,hasPoison=f.time>0,poison=f.dot;
+ if(type==='guard'){block=75;mpGain=18;}
+ else if(type==='special'){
+  if(f.used)return null;
+  if(g.h){healing=55;mpGain=20;block=60;}
+  else {block=100;damage=attack()+(b===2?0:hit(f));}
+ }else {
+  const s=allSkills[id];if(!s||s.mp>g.mp)return null;mpCost=s.mp;
+  let k=s.kind,v=s.v;
+  damage=Math.max(1,Math.floor(attack()*s.pow/100*(match(id)?1.2:1))-(k==='破'?0:f.def));
+  if(k==='破'||k==='攻')damage+=v;
+  if(k==='守')block=v;
+  if(k==='療')healing+=v;
+  if(k==='蓄')mpGain+=v;
+  if(k==='毒'){hasPoison=true;poison=v;}
+  if(k==='連')damage+=Math.floor(attack()*v/100);
+  if(b===3)damage=Math.max(1,Math.floor(damage/2));
+  if(k==='吸')healing+=Math.floor(damage*v/100);
+ }
+ if(hasPoison)damage+=poison;
+ damage+=support.damage;block=Math.min(100,block+support.block);healing+=support.hp;mpGain+=support.mp;
+ const kill=damage>=f.hp;
+ const loss=kill||b===2?0:Math.floor(hit(f)*(100-block)/100),
+ hpAfter=Math.min(hpMax(),g.hp+healing)-loss;
+ let score=Math.min(f.hp,damage)*2.3+Math.min(hpMax()-g.hp,healing)*1.3+Math.min(Math.max(0,mpMax()-g.mp+mpCost),mpGain)*.55-mpCost*.3-loss*1.8;
+ if(kill)score+=10000;
+ if(type==='special'&&g.h&&g.hp>hpMax()*.8&&g.mp>mpMax()*.7)score-=40;
+ if(type==='guard'&&g.mp===mpMax()&&!damage&&b===2)score-=50;
+ return {type,id,hpAfter,kill,score};
+}
+function autoChoice(f){
+ if(g.hp<=autoCutoff())return null;
+ const options=[autoForecast(f,'guard'),...g.moves.map(id=>autoForecast(f,'skill',id)),autoForecast(f,'special')].filter(Boolean)
+ .filter(a=>a.hpAfter>autoCutoff()||a.kill&&a.hpAfter>0).sort((a,b)=>b.score-a.score);
+ return options[0]||null;
+}
+function autoTick(){
+ if(!autoActive())return;
+ autoTimer=null;
+ if(g.hp<=autoCutoff())return pauseAuto('氣血已達安全停損線，請手動整備或撤退。');
+ if(autoTurns>=60)return pauseAuto('已達本次 60 回合上限，請確認戰況再繼續。');
+ const f=g.fight,action=autoChoice(f);
+ if(!action)return pauseAuto('目前無法保證氣血安全，自動戰鬥已暫停。');
+ autoTurns++;autoExecuting=true;
+ try{turn(action.type,action.id)}finally{autoExecuting=false}
+ if(!autoActive())return;
+ if(g.hp<=autoCutoff())return pauseAuto('氣血已達安全停損線，請手動整備或撤退。');
+ scheduleAuto();
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&autoActive())pauseAuto('離開遊戲畫面，自動戰鬥已暫停。')});
 function battle(){
  let f=g.fight,b=plan(f)
  return title((f.type==='wild'?'野外 ・ ':'')+'第 '+(f.turn+1)+' 回合',btn('撤退',()=>ask('先退出戰鬥？','保留目前消耗與氣血，可回城整備再戰。',()=>{g.fight=null;advanceTime();if(f.type==='wild')note('撤離'+f.name);go(f.type==='wild'?'wild':'home')}),'mini'))+
  `<div class="night topgap"><div class="bar"><h2>${safe(f.name)}</h2><span>${f.time?'中毒 '+f.dot+' × '+f.time:'防 '+f.def}</span></div>${ruler('氣血',f.hp,f.max)}<div class="topgap">${['平擊・預計傷害 '+hit(f),'重擊・預計傷害 '+hit(f),'運勁・本回合不攻','架勢・招式傷害減半'][b]}</div></div>`+
- `<div class="quote">${safe(f.msg)}</div>`+rw(tag('攻 '+attack()+'　防 '+def())+tag(items[g.w].name)+(g.mate>=0?tag('同行 '+friend(g.mate)):''))+
+ `<div class="quote">${safe(f.msg)}</div>`+rw(tag('攻 '+attack()+'　防 '+def())+tag(items[g.w].name)+(g.mate>=0?tag('同行 '+friend(g.mate)):''))+partyBattlePanel()+autoPanel(f)+
  grid(g.moves.map(i=>{let s=allSkills[i];return btn('<b>'+s.name+'</b>'+sm('耗內 '+s.mp+'　威力 '+s.pow+'%'+(match(i)?'・合兵':'')+'　'+effects(s)),()=>turn('skill',i),'choice',s.mp>g.mp)}).join('')+btn('守勢'+sm('減傷 75%・回內 18'),()=>turn('guard'),'choice')+btn('戰鬥物品'+sm('藥品・暗器・毒藥'),battleBag,'choice'),'hand')+
  btn((g.h?'銀針定脈':'捨身護鏢')+sm(f.used?'此戰已用':g.h?'每戰一次・回 55 氣血、20 內力，減傷 60%':'每戰一次・穿防反擊，擋下本回攻擊'),()=>turn('special'),'stretch topgap',f.used)
 }
@@ -480,6 +875,8 @@ function battleBag(){
 }
 const match=i=>i>=12&&i<300&&M.sects[Math.floor(i/12)-1].weapon===wtypes[items[g.w].j]
 function turn(type,id){
+ if(!g?.fight)return;
+ if(autoActive()&&!autoExecuting)stopAuto(false);
  let f=g.fight,b=plan(f),damage=0,block=0,avoid=false,nm='',extra=''
  if(type==='special'){
   if(f.used)return;f.used=true
@@ -505,11 +902,12 @@ function turn(type,id){
   if(o.c===5){f.dot=o.v;f.time=o.z;damage=o.k}
  }else{nm='守勢';block=75;heal(0,18)}
  if(f.time>0){damage+=f.dot;f.time--}
- if(g.mate>=0){let k=W[g.mate].bond.like;if(k==='ore')damage+=8;else heal(k==='herb'?8:0,k==='coin'?6:0)}
+ const help=partySupport();damage+=help.damage;block=Math.min(100,block+help.block);
  f.hp=Math.max(0,f.hp-damage)
  let loss=avoid||!f.hp||b===2?0:Math.floor(hit(f)*(100-block)/100);g.hp=Math.max(0,g.hp-loss)
- f.msg=nm+'・'+extra+' 造成 '+damage+' 點傷害，'+(avoid?'對手失手。':'受到 '+loss+' 點傷害。');f.turn++
+ f.msg=nm+'・'+extra+' 造成 '+damage+' 點傷害，'+(avoid?'對手失手。':'受到 '+loss+' 點傷害。')+(help.msg?' 同行支援：'+help.msg+'。':'');f.turn++
  if(!f.hp){
+  if(f.type==='bounty')return finishBounty(f);
   if(f.type==='wild'){
    let p=wildProfile(g.t,f.slot);
    g.fight=null;
@@ -533,7 +931,7 @@ function turn(type,id){
 
 function people(){
  let i=g.t,w=here()
- return title(where(i)+'人物',link('伴侶名冊','bonds','primary'))+textp('目前 '+secretPeriods[clockPhase()]+'。每位居民初次交談可得 5 閱歷與 5 文；居民會依時段出沒，委託相關人物及知己全天可約見。')+rw(btn('等待下個時段',()=>{advanceTime(1);render()},'mini')+link('江湖祕聞','secrets','mini'))+grid(w.people.map((p,j)=>{let present=residentHere(i,j),during=residentEssential(i,j)?'全天可約見':secretPeriods[residentPhase(i,j)];return btn('<b>'+p.name+'</b>　'+p.job+sm((!j?'可結緣・好感 '+localBond().love:j===w.quest.from?'鎮上委託':'街坊')+'　'+(g.met.includes(i*10+j)?'已認識':'未交談')+'・'+during+'・'+(present?'在場':'尚未出現')),()=>meet(j),'choice',!present)}).join(''))
+ return title(where(i)+'人物',link('伴侶名冊','bonds','primary'))+textp('目前 '+secretPeriods[clockPhase()]+'。每位居民初次交談可得 5 閱歷與 5 文；居民會依時段出沒，委託相關人物及知己全天可約見。')+rw(btn('等待下個時段',()=>{advanceTime(1);render()},'mini')+link('江湖祕聞','secrets','mini')+link('江湖同行','party','primary'))+grid(w.people.map((p,j)=>{let present=residentHere(i,j),during=residentEssential(i,j)?'全天可約見':secretPeriods[residentPhase(i,j)];return btn('<b>'+p.name+'</b>　'+p.job+sm((!j?'可結緣・好感 '+localBond().love:j===w.quest.from?'鎮上委託':'街坊')+'　'+(g.met.includes(i*10+j)?'已認識':'未交談')+'・'+during+'・'+(present?'在場':'尚未出現')+'・親和 '+repAffinityText(i,j)),()=>meet(j),'choice',!present)}).join(''))
 }
 function meet(j){
  if(!residentHere(g.t,j))return say('這位居民尚未出現，請等待對應時段');
@@ -542,13 +940,98 @@ function meet(j){
  advanceTime(1);
  if(!j)return go('person')
  render();let a=[]
+ if(partyEligible(k)&&!partyIds().includes(k)&&g.mate*10!==k)a.push(['邀請江湖同行',()=>recruitParty(k)]);
  if(j===here().quest.from)a.push(['鎮上委託',()=>go('quest',i)])
  W.forEach((w,m)=>{if(g.quests[m]===1&&w.quest.to===i&&w.quest.who===j)a.push(['交付'+w.quest.title,()=>go('quest',m)])})
- popup(p.name+'・'+p.job,p.line+(fresh?'<br><br>初識，閱歷 +5、銅錢 +5。':''),a)
+ popup(p.name+'・'+p.job,p.line+(fresh?'<br><br>初識，閱歷 +5、銅錢 +5。':'')+'<br><br>'+repDialogueMood(i,j)+'<br>親和：'+repAffinityText(i,j)+(repTalkReady(i,j)?'':'・本日已回應。'),a.concat(repDialogueOptions(i,j)))
 }
 function affect(v){let a=localBond();a.love=Math.min(100,a.love+v)}
+const partyIds=()=>Array.isArray(g?.party)?g.party:[];
+function partyNPC(id){return W[Math.floor(id/10)]?.people[id%10]}
+function partyEligible(id){
+ const p=partyNPC(id);
+ return !!p&&Number.isInteger(id)&&id>=0&&g.met.includes(id)&&!/童|幼|孩|小兒/.test(p.job);
+}
+function partyRole(id){
+ const job=partyNPC(id).job;
+ if(/醫|藥|郎中|診|採草/.test(job))return 'heal';
+ if(/鏢|武|巡|衛|刀|劍|獵|弓|拳|打手|捕快|護/.test(job))return 'attack';
+ if(/守|兵|盾|保|哨|更夫/.test(job))return 'guard';
+ return 'qi';
+}
+function partyPower(id){
+ const role=partyRole(id);
+ return {role,damage:role==='attack'?4+Math.floor((lvl()-1)/6):0,hp:role==='heal'?6:0,mp:role==='qi'?4:0,block:role==='guard'?8:0};
+}
+function partyDesc(id){
+ const p=partyPower(id);
+ return p.role==='attack'?'助攻・額外 '+p.damage+' 傷害':p.role==='heal'?'療傷・回復 '+p.hp+' 氣血':p.role==='guard'?'護陣・減傷 +'+p.block+'%':'調息・回復 '+p.mp+' 內力';
+}
+function activeParty(){
+ return partyIds().filter(id=>partyEligible(id)&&!(g.mate>=0&&id===g.mate*10));
+}
+function recruitParty(id){
+ if(g.fight||!partyEligible(id))return say('先結識適合同行的成年居民');
+ if(g.mate>=0&&id===g.mate*10)return say('這位已是目前同行伴侶，不重複計算支援');
+ if(partyIds().includes(id))return say('已在隊伍');
+ if(Math.floor(id/10)!==g.t)return say('請先前往這位知己所在城鎮邀請');
+ if(partyIds().length>=2)return say('江湖同行最多兩人，請先請隊員離隊');
+ const p=partyNPC(id);
+ ask('邀請'+p.name+'同行？','這是一般行旅夥伴，不改變彼此伴侶關係。每場戰鬥都會提供：'+partyDesc(id)+'。',()=>{
+  if(partyIds().includes(id)||partyIds().length>=2||Math.floor(id/10)!==g.t)return;
+  g.party=[...partyIds(),id];advanceTime();note(p.name+'加入江湖同行');go('party');say(p.name+'已入隊');
+ },'邀請入隊');
+}
+function dismissParty(id){
+ if(!partyIds().includes(id)||g.fight)return;
+ const name=partyNPC(id).name;
+ ask('請'+name+'暫別隊伍？','不影響交情或伴侶關係，之後仍可回到對方所在城鎮重新邀請。',()=>{
+  g.party=partyIds().filter(x=>x!==id);note(name+'暫別隊伍');render();say('已離隊');
+ },'請其離隊');
+}
+function party(){
+ const roster=[...new Set(g.met)].filter(partyEligible).sort((a,b)=>Number(Math.floor(b/10)===g.t)-Number(Math.floor(a/10)===g.t));
+ const present=partyIds();const active=activeParty();
+ return title('江湖同行・隊伍編成',tag(active.length+' / 2 位一般夥伴'))+
+  textp('可邀請兩位已結識的成年居民共同旅行，依職業在每回合提供助攻、療傷、護陣或調息。既有伴侶同行支援獨立保留；同一人不重複生效。')+
+  sub('已編成隊伍')+(present.length?grid(present.map(id=>box(title(partyNPC(id).name,tag(active.includes(id)?'同行中':'已作伴侶支援'))+sm(partyNPC(id).job+'・'+where(Math.floor(id/10)))+textp(partyDesc(id))+btn('請其離隊',()=>dismissParty(id),'mini'))).join('')):box(textp('你尚未邀請江湖同行，先到街坊與居民交談。')))+
+  (g.mate>=0?box(title('伴侶同行・'+friend(g.mate))+sm('獨立支援：'+aid[W[g.mate].bond.like])):'')+
+  sub('已結識的居民',tag(roster.length+' 人'))+(roster.length?grid(roster.filter(id=>!present.includes(id)&&id!==g.mate*10).map(id=>{
+   const p=partyNPC(id),t=Math.floor(id/10);
+   return box(title(p.name)+sm(p.job+'・'+where(t))+textp(partyDesc(id))+(t===g.t?btn('邀請入隊',()=>recruitParty(id),'primary',present.length>=2):btn('前往'+where(t),()=>travelPreview(t,'party'),'mini')));
+  }).join('')):textp('未結識任何適合同行的成年居民。'))+rule()+rw(link('拜訪街坊','people','mini')+link('回城鎮','home','mini')+link('野外打怪','wild','primary'));
+}
+function partyForecast(){
+ const total={damage:0,hp:0,mp:0,block:0};
+ for(const id of activeParty()){const p=partyPower(id);total.damage+=p.damage;total.hp+=p.hp;total.mp+=p.mp;total.block+=p.block}
+ if(g.mate>=0){const k=W[g.mate].bond.like;if(k==='ore')total.damage+=8;else if(k==='herb')total.hp+=8;else if(k==='coin')total.mp+=6;}
+ return total;
+}
+function partySupport(){
+ let damage=0,block=0,msg=[];
+ // Romance system retains its existing support exactly, with the contribution shown.
+ if(g.mate>=0){
+  const k=W[g.mate].bond.like,bhp=g.hp,bmp=g.mp;
+  if(k==='ore'){damage+=8;msg.push(friend(g.mate)+'助攻 +8')}
+  else {heal(k==='herb'?8:0,k==='coin'?6:0);msg.push(friend(g.mate)+(k==='herb'?'療傷 +'+(g.hp-bhp):'調息 +'+(g.mp-bmp)))}
+ }
+ for(const id of activeParty()){
+  const p=partyPower(id),name=partyNPC(id).name,bhp=g.hp,bmp=g.mp;
+  damage+=p.damage;block+=p.block;heal(p.hp,p.mp);
+  if(p.role==='attack')msg.push(name+'助攻 +'+p.damage);
+  if(p.role==='heal')msg.push(name+'療傷 +'+(g.hp-bhp));
+  if(p.role==='qi')msg.push(name+'調息 +'+(g.mp-bmp));
+  if(p.role==='guard')msg.push(name+'護陣 +'+p.block+'%');
+ }
+ return {damage,block,msg:msg.join('、')};
+}
+function partyBattlePanel(){
+ const ids=activeParty();
+ if(!ids.length&&g.mate<0)return '';
+ return box(title('同行隊伍',tag(ids.length+' 位江湖同行'))+rw(ids.map(id=>tag(partyNPC(id).name+'・'+partyDesc(id))).join('')+(g.mate>=0?tag('伴侶 '+friend(g.mate)+'・'+aid[W[g.mate].bond.like]):'')),'party-combat');
+}
 function bonds(){
- return title('伴侶名冊',tag('已結緣 '+g.bonds.filter(b=>b.tie).length+' 人'))+textp('同一時間可帶一人上陣，新增伴侶前須和每位既有伴侶談妥。')+grid(W.map((w,i)=>({w,i,b:g.bonds[i]})).sort((a,b)=>Number(b.b.tie)-Number(a.b.tie)||b.b.love-a.b.love).map(({w,i,b})=>btn('<b>'+friend(i)+'</b>　'+w.name+sm((g.mate===i?'同行・':b.tie?'伴侶・':'')+w.people[0].job+'・好感 '+b.love+(b.tie?(b.ok?'・已同意':'・可商量'):'')),()=>{travel(i,'people');meet(0)},'choice')).join(''))
+ return title('伴侶名冊',tag('已結緣 '+g.bonds.filter(b=>b.tie).length+' 人'))+textp('同一時間可帶一位伴侶上陣，另可邀請最多兩位已結識的江湖同行。新增伴侶前須和每位既有伴侶談妥。')+grid(W.map((w,i)=>({w,i,b:g.bonds[i]})).sort((a,b)=>Number(b.b.tie)-Number(a.b.tie)||b.b.love-a.b.love).map(({w,i,b})=>btn('<b>'+friend(i)+'</b>　'+w.name+sm((g.mate===i?'同行・':b.tie?'伴侶・':'')+w.people[0].job+'・好感 '+b.love+(b.tie?(b.ok?'・已同意':'・可商量'):'')),()=>{travel(i,'people');meet(0)},'choice')).join(''))
 }
 function person(){
  let i=g.t,w=here(),p=w.people[0],a=localBond(),b=w.bond,k=b.like,others=g.bonds.map((o,j)=>o.tie&&!o.ok?friend(j):'').filter(Boolean)
@@ -561,7 +1044,7 @@ function person(){
  }else if(a.love>=75&&a.quest>=0){
   personal+=others.length?box(textp('先去與'+others.join('、')+'出遊，取得每位伴侶的同意。')+link('前往名冊','bonds')):btn('提出結緣',()=>ask('向'+p.name+'提出結緣？','你們都知道彼此的現有關係，也同意彼此能保有其他伴侶。\n'+b.vow,()=>{a.tie=true;g.bonds.forEach(o=>o.ok=false);g.mate=i;note('與'+p.name+'結緣');render();say(p.name+'已加入同行')},'彼此同意，結為伴侶'),'red')
  }else personal+=sm('好感達 75 且解開心事後可結緣。')
- return title(p.name,link('伴侶名冊','bonds','mini'))+textp(p.job+'　'+b.gender+'　'+b.age+' 歲　'+(a.tie?'伴侶':'知己'))+ruler('好感',a.love,100)+`<div class="quote">${p.line}</div>`+textp('喜歡'+giftName[k]+'，同行時每回合'+aid[k]+'。')+rw(actions)+personal
+ return title(p.name,link('伴侶名冊','bonds','mini'))+box(textp(repDialogueMood(i,0))+sm('親和：'+repAffinityText(i,0))+repDialogueButtons(i,0))+textp(p.job+'　'+b.gender+'　'+b.age+' 歲　'+(a.tie?'伴侶':'知己'))+ruler('好感',a.love,100)+`<div class="quote">${p.line}</div>`+textp('喜歡'+giftName[k]+'，同行時每回合'+aid[k]+'。')+rw(actions)+personal
 }
 function teach(s,j){
  let i=sectAt(g.t),o=s.choices[j],id=(i+1)*12;g.schools[i]=1
@@ -643,7 +1126,7 @@ function itemRow(o){
 function inventory(){
  let bag=V==='bag',shop=V==='shop',f=V==='forge'?1:0,opts=bag?[-1,0,1,2,3,4,5]:shop?[0,1,2,3,4,5]:f?[0,1,4]:[3,5],n=({shop:'商行',bag:'行囊',forge:'鍊器',pill:'煉丹'})[V]
  let a=items.filter(o=>(bag||!o.hidden)&&(!bag||g.bag[o.id])&&(filter===-1||filter===o.c)&&(kind===-1||kind===o.j)),total=Math.max(1,Math.ceil(a.length/10));page=Math.max(0,Math.min(total-1,page))
- let info=shop?'聲望折扣 '+Math.min(15,Math.floor(g.fame/10))+'%，定價四成回收，請到行囊裝備或出售。':bag?'攻 '+attack()+'　防 '+def()+'　'+items[g.w].name+'　'+items[g.d].name:'第 '+rank(f)+' 階・製成 '+g.crafted[f]+' 件　'+(rank(f)===5?'已達最高階':'再做 '+(3-g.crafted[f]%3)+' 件升階')+'，每件耗一日。'
+ let info=shop?'聲望折扣 '+Math.min(15,Math.floor(g.fame/10))+'%；'+repPriceLabel()+'；定價四成回收，請到行囊裝備或出售。':bag?'攻 '+attack()+'　防 '+def()+'　'+items[g.w].name+'　'+items[g.d].name:'第 '+rank(f)+' 階・製成 '+g.crafted[f]+' 件　'+(rank(f)===5?'已達最高階':'再做 '+(3-g.crafted[f]%3)+' 件升階')+'，每件耗一日。'
  return title(n,rw((!bag?link('行囊','bag','mini'):link('商行','shop','mini'))+link('工作','work','mini')+(bag?link('神器與祕聞','secrets','mini'):'')))+wealth()+sm(info)+
  tab(opts.map(c=>cats[c]||'全部'),opts.indexOf(filter),j=>{filter=opts[j];page=0;kind=-1;render(true)})+
  (filter>=0&&!bag?tab(['全系',...bases[filter]],kind+1,j=>{kind=j-1;page=0;render(true)}):'')+
@@ -671,15 +1154,18 @@ function valid(o){
  if(!['hp','mp','day','xp','herb','ore','fame','coin'].every(k=>int(a[k]))||!a.hp||!a.day)return false
  if(!arr(a.schools,24)||!a.schools.every(x=>int(x,12))||!arr(a.jobs,8)||!a.jobs.every(x=>int(x))||!arr(a.crafted,2)||!a.crafted.every(x=>int(x)))return false
  if(!(arr(a.bonds,30)||arr(a.bonds,W.length))||!a.bonds.every(b=>int(b.love,100)&&[-1,0,1].includes(b.quest)&&typeof b.ok==='boolean'&&typeof b.tie==='boolean')||!arr(a.quests,a.bonds.length)||!a.quests.every(v=>int(v,2)))return false
- if(!plain(a.bag)||!Object.entries(a.bag).every(([k,v])=>String(+k)===k&&int(+k,805)&&int(v)&&(+k<800||a.secretStages?.[+k-800]===3)))return false
+ if(!plain(a.bag)||!Object.entries(a.bag).every(([k,v])=>String(+k)===k&&int(+k,813)&&int(v)&&(+k<800||+k>=806||a.secretStages?.[+k-800]===3)))return false
  if(!Array.isArray(a.path)||a.path.length>8||!a.path.every((v,i)=>int(v,i===6?2:1))||!Array.isArray(a.moves)||a.moves[0]!==0||a.moves.length>4||!a.moves.every(x=>int(x,305)&&(x<300||a.secretStages?.[x-300]===3)))return false
  if(a.secretStages!==undefined&&(!arr(a.secretStages,6)||!a.secretStages.every(v=>int(v,3))))return false
  if(a.relic!==undefined&&(!Number.isInteger(a.relic)||a.relic< -1||a.relic>5||(a.relic>=0&&a.secretStages?.[a.relic]!==3)))return false
+ if(!merchantValid(a))return false
  if(a.economy!==undefined&&!economyValid(a.economy,a.day,W.length))return false
+ if(a.reputation!==undefined&&!reputationValid(a.reputation,a.day,W.length))return false
  if(!Array.isArray(a.log)||!Array.isArray(a.met)||!Array.isArray(a.visits)||!plain(a.trails)||!plain(a.news))return false
  if(!Object.values(a.trails).concat(Object.values(a.news)).every(x=>int(x,1)))return false
+ if(a.party!==undefined&&(!Array.isArray(a.party)||a.party.length>2||new Set(a.party).size!==a.party.length||!a.party.every(id=>int(id,W.length*10-1)&&a.met.includes(id)&&W[Math.floor(id/10)]?.people[id%10]&&!/童|幼|孩|小兒/.test(W[Math.floor(id/10)].people[id%10].job))))return false
  if((a.phase!==undefined&&!int(a.phase,2))||(a.mount!==undefined&&!int(a.mount,3))||(a.ride!==undefined&&typeof a.ride!=='boolean'))return false
- if(a.fight&&(!['story','trail','spar','wild'].includes(a.fight.type)||!['hp','max','atk','def','turn','dot','time','offset'].every(k=>int(a.fight[k]))||(a.fight.type==='wild'&&!int(a.fight.slot,2))))return false
+ if(a.fight&&(!['story','trail','spar','wild','bounty'].includes(a.fight.type)||!['hp','max','atk','def','turn','dot','time','offset'].every(k=>int(a.fight[k]))||(a.fight.type==='wild'&&!int(a.fight.slot,2))||(a.fight.type==='bounty'&&(!int(a.fight.bountyId,11)||a.reputation?.orders[a.fight.bountyId]!==1))))return false
  return true
  }
  const citiesValid=o.v===1&&arr(o.autos,2)&&arr(o.manual,3)&&arr(o.book,2)&&Array.isArray(o.ends)&&o.ends.every(x=>int(x,23))&&o.autos.every(ok)&&o.manual.every(ok)&&o.book.every((b,h)=>plain(b)&&Object.entries(b).every(([k,v])=>v&&ok(v)&&v.h===h&&(k==='pre'||(String(+k)===k&&int(+k,7)&&v.path.length===+k))));
@@ -771,6 +1257,119 @@ function economyValid(e,day,townCount){
  if(e.base!==-1&&(!n(e.base,townCount-1)||!own(e.homes,e.base)))return false;
  if(e.base===-1&&Object.keys(e.homes).length)return false;
  if(!Object.entries(e.orders).every(([key,o])=>String(+key)===key&&n(+key,4)&&plain(o)&&[1,3,5].includes(o.qty)&&n(o.entry)&&o.entry>=1&&n(o.cost)&&o.cost===o.entry*o.qty+ecoFee(o.entry*o.qty)&&n(o.open,day)&&o.open>=1&&n(o.due)&&o.due===o.open+3))return false;
+ return true
+}
+
+
+function merchantGoods(){
+ return [
+  {id:806,name:'行商特製・山旅青粽',c:2,j:7,v:35,z:20,h:0,m:0,x:'食用恢復氣血 35、內力 20',p:54},
+  {id:807,name:'月露還元丸',c:3,j:0,v:0,z:0,h:55,m:25,x:'使用恢復氣血 55、內力 25，可在戰鬥中使用',p:88},
+  {id:808,name:'市井江湖錄',c:2,j:1,v:75,z:0,h:0,m:0,x:'閱讀增加 75 閱歷',p:110},
+  {id:809,name:'沉星窯藏鐵',c:2,j:3,v:7,z:10,h:0,m:0,x:'拆解獲得礦材 7、閱歷 10',p:76},
+  {id:810,name:'靈山香藥束',c:2,j:4,v:8,z:15,h:0,m:0,x:'整理獲得藥材 8、閱歷 15',p:78},
+  {id:811,name:'雲松殘棋譜',c:2,j:1,v:105,z:0,h:0,m:0,x:'參悟棋譜增加 105 閱歷',p:145},
+  {id:812,name:'驛路醒神茶',c:2,j:5,v:45,z:0,h:0,m:0,x:'飲用恢復內力 45',p:55},
+  {id:813,name:'碧泉回生露',c:3,j:0,v:0,z:0,h:82,m:0,x:'使用恢復氣血 82，可在戰鬥中使用',p:102}
+ ]
+}
+function merchantCharmCatalog(){
+ return [
+  {name:'踏嶺護身結',text:'氣血上限 +12、內力上限 +8',p:240,hp:12,mp:8,atk:0,def:0},
+  {name:'玄砂鎮武佩',text:'攻擊 +3、防禦 +2',p:340,hp:0,mp:0,atk:3,def:2}
+ ]
+}
+function merchantCharmOwned(i){return !!(Number.isInteger(i)&&i>=0&&i<2&&g?.merchantCharms?.[i])}
+function merchantCharmName(){
+ let i=g?.merchantCharm;return merchantCharmOwned(i)?merchantCharmCatalog()[i].name:'未佩戴'
+}
+function merchantCharmText(){
+ let i=g?.merchantCharm;return merchantCharmOwned(i)?merchantCharmCatalog()[i].text:'行商護符可獨立於神器佩戴'
+}
+function merchantBonus(stat){
+ let i=g?.merchantCharm;return merchantCharmOwned(i)?(merchantCharmCatalog()[i][stat]||0):0
+}
+function equipMerchantCharm(i){
+ if(!g||g.fight||(i!==-1&&!merchantCharmOwned(i)))return;
+ g.merchantCharm=i;heal();note(i===-1?'卸下行商護符':'佩戴行商護符・'+merchantCharmName());render();say(i===-1?'已卸下行商護符':'已佩戴 '+merchantCharmName())
+}
+function merchantVisit(j,day=g.day){
+ const names=['青篷客・柳掌櫃','百味郎・阿樹','藏珍人・萬婆婆'];
+ const r=(day-1+j*2)%6,cycle=Math.floor((day-1)/2),slot=(cycle+j*2)%6,t=slot<5?r*5+slot:30+r,phase=(day+j+cycle)%3;
+ const a=(day+j*3-1)%8,ids=[806+a,806+(a+3)%8,806+(a+5)%8],accessory=(day+j)%2;
+ return {j,name:names[j],town:t,phase,items:ids.map((id,i)=>({key:String(id),id,stock:i===0?2:1})),accessory:{key:'c'+accessory,index:accessory,stock:1}}
+}
+function merchantPresent(j){
+ if(!g||!Number.isInteger(j)||j<0||j>2)return false;let m=merchantVisit(j);return m.town===g.t&&m.phase===clockPhase()
+}
+function merchantPrice(p){return typeof reputationPrice==='function'?reputationPrice(p):p}
+function merchantStock(j,offer){
+ let e=g.merchantLedger;
+ return Math.max(0,offer.stock-(e?.day===g.day?(e.counts[j+':'+offer.key]||0):0))
+}
+function merchantBuy(j,key){
+ if(!merchantPresent(j)||g.fight)return say('行商已不在此處，請查看新的行蹤');
+ let m=merchantVisit(j),o=m.items.find(x=>x.key===key)||((m.accessory.key===key)?m.accessory:null);
+ if(!o)return say('這件貨物不在今日貨箱');
+ let c=key[0]==='c',item=c?merchantCharmCatalog()[o.index]:items[o.id],price=merchantPrice(item.p);
+ if(c&&merchantCharmOwned(o.index))return say('這件護符已收藏');
+ if(merchantStock(j,o)<1)return say('今日貨物已售罄');
+ if(g.coin<price)return say('銅錢不足');
+ if(!g.merchantLedger||g.merchantLedger.day!==g.day)g.merchantLedger={day:g.day,counts:{}};
+ const k=j+':'+key;g.merchantLedger.counts[k]=(g.merchantLedger.counts[k]||0)+1;
+ g.coin-=price;
+ if(c){if(!g.merchantCharms)g.merchantCharms=[false,false];g.merchantCharms[o.index]=true}
+ else change(o.id,1);
+ note('行商購得・'+item.name+'・'+price+' 文');render();say('已取得 '+item.name+(c?'，可在行商護符欄佩戴':'，已收入行囊'))
+}
+function merchantNextHere(){
+ for(let day=g.day;day<=g.day+12;day++){
+  for(let j=0;j<3;j++){
+   let m=merchantVisit(j,day);if(m.town===g.t&&(day>g.day||m.phase>=clockPhase()))return {day,visit:m}
+  }
+ }
+ return null
+}
+function merchantPhaseName(p){return ['清晨','正午','夜晚'][p]}
+function merchant(){
+ let today=[0,1,2].map(j=>merchantVisit(j)),local=today.find(x=>merchantPresent(x.j)),next=merchantNextHere();
+ let body=local?box(title(local.name,tag('目前在此擺攤'))+
+  textp('今日限定旅貨可放入行囊使用、護符可另行佩戴。行商每次造訪只帶少量庫存。')+
+  list(local.items.map(o=>{let item=items[o.id],stock=merchantStock(local.j,o),p=merchantPrice(item.p);
+   return box(title(item.name,tag(stock?'剩 '+stock:'售罄'))+sm(item.x)+textp('售價 '+p+' 文')+
+    btn(stock?'購買 '+p+' 文':'已售罄',()=>ask('向行商購買 '+item.name+'？','支付 '+p+' 文，買下 1 件特殊旅貨。',()=>merchantBuy(local.j,o.key),'購買'),'mini primary',!stock||g.coin<p))
+  }).join(''))+
+  (()=>{let o=local.accessory,c=merchantCharmCatalog()[o.index],stock=merchantStock(local.j,o),p=merchantPrice(c.p),owned=merchantCharmOwned(o.index);
+   return box(title(c.name,tag(owned?'已收藏':stock?'護符・剩 1':'售罄'))+sm(c.text+'；獨立於神器與武防欄。')+textp('售價 '+p+' 文')+
+    (owned?btn(g.merchantCharm===o.index?'已佩戴':'佩戴護符',()=>equipMerchantCharm(o.index),'mini',g.merchantCharm===o.index):btn(stock?'購買護符 '+p+' 文':'已售罄',()=>ask('購買 '+c.name+'？','支付 '+p+' 文，永久收藏該護符。',()=>merchantBuy(local.j,o.key),'購買'),'primary mini',!stock||g.coin<p)))
+  })()):box(title('目前沒有行商',tag(where(g.t)))+
+  textp(next?'下次傳聞：第 '+next.day+' 日・'+merchantPhaseName(next.visit.phase)+'，'+next.visit.name+' 會經過此城。':'附近尚未打聽到下次造訪。')+sm('行商在當天指定時段才出現，旅程本身會推進時辰。若趕不上，可參考以下新消息或在此等候。')+btn('等待一個時段',()=>{advanceTime(1);note('等候行商');render()},'mini'));
+ let forecast=[g.day,g.day+1,g.day+2].map(d=>box(sub('第 '+d+' 日',tag(d===g.day?'今日':'傳聞'))+list([0,1,2].map(j=>{
+  let m=merchantVisit(j,d);return box(title(m.name,tag(d===g.day&&m.phase<clockPhase()?'已離開':merchantPhaseName(m.phase)))+textp(where(m.town)+'・'+regions[zone(m.town)])+
+  (d===g.day&&m.town===g.t&&m.phase===clockPhase()?tag('正在此地'):btn('前往'+where(m.town),()=>travelPreview(m.town,'merchant'),'mini',m.town===g.t)))
+ }).join('')))).join('');
+ return title('流動行商・江湖奇貨',tag('第 '+g.day+' 日・'+phaseName()))+wealth()+body+
+ sub('我的行商護符',tag(merchantCharmName()))+sm(merchantCharmText())+
+ list(merchantCharmCatalog().map((c,i)=>box(title(c.name,tag(merchantCharmOwned(i)?g.merchantCharm===i?'佩戴中':'已收藏':'未取得'))+sm(c.text)+
+  (merchantCharmOwned(i)&&g.merchantCharm!==i?btn('佩戴護符',()=>equipMerchantCharm(i),'mini primary'):'')
+ )).join(''))+
+ (merchantCharmOwned(g.merchantCharm)?btn('卸下護符',()=>equipMerchantCharm(-1),'mini'):'')+
+ sub('行商消息簿')+textp('每天會有三位行商，分別往來各地。地點、出現時辰、貨品與庫存每日變化；同一日反覆切換地圖或存檔不會補貨。')+
+ list(forecast)+rule()+rw(link('查看行囊','bag','mini')+link('世界輿圖','map','mini')+link('回城鎮','home','primary'))
+}
+function merchantValid(a){
+ const isInt=(v,m)=>Number.isSafeInteger(v)&&v>=0&&v<=m;
+ const e=a.merchantLedger;
+ if(e!==undefined){
+  if(!e||typeof e!=='object'||Array.isArray(e)||!isInt(e.day,a.day)||e.day<1||!e.counts||typeof e.counts!=='object'||Array.isArray(e.counts))return false;
+  if(!Object.entries(e.counts).every(([k,n])=>{
+   if(!/^[0-2]:(80[6-9]|81[0-3]|c[01])$/.test(k))return false;
+   let [j,key]=k.split(':'),v=merchantVisit(+j,e.day),offer=v.items.find(o=>o.key===key)||(v.accessory.key===key?v.accessory:null);
+   return !!offer&&isInt(n,offer.stock)&&n>0
+  }))return false
+ }
+ if(a.merchantCharms!==undefined&&(!Array.isArray(a.merchantCharms)||a.merchantCharms.length!==2||!a.merchantCharms.every(b=>typeof b==='boolean')))return false;
+ if(a.merchantCharm!==undefined&&(!Number.isInteger(a.merchantCharm)||a.merchantCharm< -1||a.merchantCharm>1||(a.merchantCharm>=0&&!a.merchantCharms?.[a.merchantCharm])))return false;
  return true
 }
 
