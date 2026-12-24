@@ -362,6 +362,56 @@ dialog:has(.familyScene){padding:16px}
  @keyframes page8{from{opacity:.35;transform:perspective(1100px) rotateY(12deg)}to{opacity:1;transform:none}}
  @keyframes ink8{0%,18%{filter:grayscale(1) sepia(.8) blur(5px);opacity:.1;clip-path:circle(0 at 53% 43%)}70%{clip-path:circle(84% at 53% 43%)}100%{filter:none;opacity:1;clip-path:circle(110% at 53% 43%)}}
 }
+#gram{padding:0;width:min(850px,96vw);max-width:100vw;height:min(890px,95dvh);max-height:100dvh;background:#fbf1da;color:#173e37;overflow:hidden}
+#gram[open]{display:flex;flex-direction:column}
+#gram button{min-height:44px;padding:8px 12px;font-size:15px;letter-spacing:.04em}
+#gram button:focus-visible,#gram input:focus-visible{outline:3px solid #e38642;outline-offset:-3px}
+.gTop,.gPlay{background:#123c35;color:#ffe7b1;display:flex;align-items:center;padding:8px 18px;gap:10px;flex:none}
+.gTop{border-bottom:3px double #be965c;justify-content:space-between}
+.gTop b{font:700 19px serif;letter-spacing:3px}
+#gram .gTop button,#gram .gPlay button{color:inherit;background:none;border-color:#caa77088}
+#gBody{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;background:linear-gradient(110deg,#eedeaf55,transparent 55%,#cfaf6840)}
+.gIndex{padding:18px 5%}
+.gIntro{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
+.gIntro span,.gTile small,.gBook small{color:#874527;font:14px system-ui}
+.gIndex h2,#gram .gBook h2{font-size:26px;line-height:1.4;margin:0;color:#163e37}
+#gram .gTile{display:flex;width:100%;gap:18px;align-items:center;padding:0;text-align:left;overflow:hidden;margin:0 0 10px;background:#fff9e999;box-shadow:0 2px 4px #4322;border-color:#c9b180}
+.gTile img{width:26%;height:94px;object-fit:cover}
+.gTile b{font-size:21px;display:block}
+.gTile span{flex:1;min-width:0}
+.gTile i{font:23px serif;color:#965031;padding-right:15px}
+#gram .gTile.gChosen{border-color:#175346;background:#e1e7cf}
+.gBook{display:grid;grid-template-columns:40% 60%;min-height:100%}
+.gPic{position:relative;background:#293e32}
+.gPic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gPic div{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#0b2724ef);padding:72px 22px 20px;color:#fff3d3;font:700 26px serif;text-shadow:1px 1px 4px #0009}
+.gPic small{display:block;color:#ffe7ae;letter-spacing:.15em;margin-bottom:5px}
+.gText{padding:24px 7%;min-width:0}
+.gText p,.gText blockquote{font:17px/1.85 "Songti TC","Noto Serif TC",serif;margin:13px 0}
+.gText blockquote{padding-left:14px;border-left:3px solid #b36239;color:#863720;font-weight:bold}
+.gText details{margin:12px 0;font:15px/1.7 system-ui}
+.gText summary{cursor:pointer;font-weight:bold;padding:9px 0}
+.gPager{display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px solid #bda574;padding-top:14px;margin:16px 0}
+#gram .gSolid{background:#154a42;color:#ffedc7}
+.gPlay{padding:10px 16px max(10px,env(safe-area-inset-bottom));flex-wrap:wrap;gap:6px}
+#gNow{flex:1;min-width:92px;font-size:14px;color:#fff3d3}
+#gram #gSwitch{background:#ffe1a2;color:#113c36;min-width:62px}
+#gram #gSeek{width:100%;height:24px;margin:0;padding:0;accent-color:#e5ab57}
+.gPlay time{font:13px monospace}
+#gLine{width:100%;text-align:center;font:17px serif;color:#ffe4ac}
+#gram #lines8{max-height:none;overflow:visible}
+#gram #lines8 .sing8{color:#923916;background:#efdcae}
+#gram .gPair{display:flex;gap:6px;margin:0 0 16px}
+.gPair button{flex:1}
+body:has(#gram[open]){overflow:hidden}
+@media(max-width:660px){
+#gram{width:100vw;height:100dvh;border:0;border-radius:0}
+.gTop{padding:max(5px,env(safe-area-inset-top)) 10px 5px}.gTop b{font-size:16px;letter-spacing:1px}
+.gBook{display:block}.gPic{height:clamp(118px,21dvh,190px)}.gPic div{padding:36px 16px 12px;font-size:23px}
+.gText{padding:16px 5%}.gIndex{padding:14px 3%}#gram .gTile{gap:10px}.gTile img{width:27%;height:80px}.gTile b{font-size:18px}.gTile small{font-size:12px}.gTile i{padding-right:7px}
+#gram button{padding:7px 9px;font-size:14px}.gPlay{padding-inline:10px}.gIndex h2,#gram .gBook h2{font-size:21px}
+}
+@media(max-height:480px){.gTop{padding-block:1px}.gPlay{padding-block:3px}.gPic{height:90px}}
 </style><main id="app"></main><dialog id="box"></dialog><input type=file accept=".json" id="file" hidden><script>
 const names='淡水 大稻埕 基隆 新竹 苗栗 鹿港 臺中 埔里 嘉義 安平 臺南 打狗'.split(' '),xy=[[16,10],[50,11],[84,10],[33,29],[67,29],[15,48],[49,48],[84,48],[60,68],[16,68],[35,88],[79,89]],ports=[0,2,5,9,11],edges='01 12 03 13 14 24 34 35 36 46 47 56 58 59 67 68 78 89 8a 8b 9a ab'.split(' ').map(x=>[...x].map(y=>parseInt(y,16))),goods=['煤炭','茶葉','砂糖'],shops=['煤礦坑','製茶廠','製糖廠','港口','造船廠'],cards=['礦契','茶契','糖契','路權','商船','銀票','通行帖'],levels=['入門','一般','老手','大師'],colors=['#137264','#b64432','#465ba3','#945291'],houses=['德記洋行','怡記洋行','和記洋行','東興洋行'],events=['風平浪靜','煤荒','茶價上揚','糖市熱絡','航運補貼','工程補貼','銀行緊縮','海外旺季'],pick=n=>Math.floor(Math.random()*n),sum=a=>a.reduce((x,y)=>x+y,0),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),shuffle=a=>{for(let i=a.length-1;i;i--){let j=pick(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 let s
@@ -563,7 +613,7 @@ let ds=[-1,1,2],tab=0,city=-1,discard=0,actions=[],undo=[],saving=true,fast=fals
 try{s=JSON.parse(localStorage.getItem(key))}catch{}
 function save(){if(s?.family)return saveFamily();try{localStorage.setItem(key,JSON.stringify(s))}catch{saving=false}}
 function pop(title,body,lock=false){box.classList.remove("folioDesk");box.innerHTML='<div class="flex spread"><h2>'+title+'</h2>'+(lock?'':btn('×','box.close()','close'))+'</div>'+body;box.oncancel=e=>{if(lock)e.preventDefault()};box.showModal();box.scrollTop=0}
-function home(){forced=-1;if(slotNo){s=normalGame;normalGame=null;slotNo=0;syncTarget=null;writeProblem="";saving=true}sizeWatch.disconnect();latestMove=null;dismissFlips();playing=false;clearTimeout(timer);box.close();app.innerHTML=`<section class="cover"><article><span class="seal">臺灣</span><h1>島嶼商路</h1><div class="en">FORMOSA &nbsp; MERCHANTS</div><p>煤炭・茶葉・砂糖</p>${rack(true)}<nav><button class="musicLabel8" onclick="jukebox8()">♫ 開場曲與配樂</button>${btn('時代大劇本<small>家族百年　1860 — 1960</small>','libraryHall()','century')}<div class="learnPair">${btn("新手教學","beginLesson()","learnStart")}${btn("進階教學","courseList()","learnStart")}</div>${s?btn(s.done?'查看終局':'繼續遊戲 · 第 '+s.r+' 輪','resume()','primary'):''}${btn('開始新局','setup()',s?'':'primary')}<div class="flex">${btn('遊戲規則','rules()')+btn('讀取存檔',"$('file').click()")}</div><button onclick="historyBook()">史實原型 · 跨年代改編</button></nav></article></section>`;sound8();refresh8()}
+function home(){forced=-1;if(slotNo){s=normalGame;normalGame=null;slotNo=0;syncTarget=null;writeProblem="";saving=true}sizeWatch.disconnect();latestMove=null;dismissFlips();playing=false;clearTimeout(timer);box.close();app.innerHTML=`<section class="cover"><article><span class="seal">臺灣</span><h1>島嶼商路</h1><div class="en">FORMOSA &nbsp; MERCHANTS</div><p>煤炭・茶葉・砂糖</p>${rack(true)}<nav><button class="musicLabel8" onclick="jukebox8()">♫ 島嶼留聲機</button>${btn('時代大劇本<small>家族百年　1860 — 1960</small>','libraryHall()','century')}<div class="learnPair">${btn("新手教學","beginLesson()","learnStart")}${btn("進階教學","courseList()","learnStart")}</div>${s?btn(s.done?'查看終局':'繼續遊戲 · 第 '+s.r+' 輪','resume()','primary'):''}${btn('開始新局','setup()',s?'':'primary')}<div class="flex">${btn('遊戲規則','rules()')+btn('讀取存檔',"$('file').click()")}</div><button onclick="historyBook()">史實原型 · 跨年代改編</button></nav></article></section>`;sound8();refresh8()}
 function setup(n=ds.length-1,story=false){ds.length=n+1;for(let i=1;i<=n;i++)ds[i]??=1
 pop(story?'開創家譜 '+targetSlot:'開設商行',`<p>${story?'林家以德記洋行為遊戲席位，四代共 48 輪。新家譜套用時代商情與新版結局。':'你經營德記洋行，與電腦商行競爭 24 輪。'}開局後點「圖板」查看庫存、升級與分配資金。</p>${coachSwitch()}<small>開啟後先看資金、商路和得分試算，確認才出手。可在選單切換。</small><h3>對手人數</h3><div class="flex">${join([1,2,3].map(i=>btn(i+' 位','setup('+i+','+story+')','fill '+(i===n?'on':''))))}</div><h3>對手難度</h3>${join(ds.map((d,i)=>i?`<div class="flex line">${dot(i)}<b class="fill">${houses[i]}</b><select aria-label="${houses[i]}難度" onchange="ds[${i}]=+this.value">${join(levels.map((l,k)=>'<option value="'+k+'" '+(d===k?'selected':'')+'>'+l+'</option>'))}</select></div>`:''))}<small>入門較常嘗試不同路線，一般重視收益，老手會搶訂單與交通要道，大師還會試算下一步。所有人使用相同規則。</small><p>${story?'家譜與自由對局分開儲存。':s?'開新局會取代目前進度。'+btn('先匯出','backup()'):''}</p>${btn(story?'翻開第一封家書':'開局營業',story?'startFamily()':'fresh(ds);resume()','primary full')}`)}
 function historyBook(){
@@ -594,7 +644,7 @@ function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(n
 $('file').onchange=async e=>{let old=s;try{let f=e.target.files[0];if(!f)return;if(f.size>500000)throw Error();let x=JSON.parse(await f.text());if(x.family){alert("請從時代大劇本的家譜管理匯入。");return}if(!Array.isArray(x.log)||x.log.some(t=>typeof t!=='string'||/[<>]/.test(t))||!Array.isArray(x.players)||x.players.length<2||x.players.length>4||!x.order.includes(0)||!Number.isInteger(x.r)||x.r<1||x.r>24||x.players.some((p,i)=>p.i!==i||p.hand.length!==5))throw Error()
 function check(o){if(typeof o==='object'&&o!==null){for(let k of Object.keys(o)){if(!/^[a-zA-Z0-9]+$/.test(k))throw Error();check(o[k])}}else if(typeof o!=='boolean'&&!Number.isSafeInteger(o))throw Error()}
 let {log,...data}=x;check(data);if(x.order.length!==x.players.length||new Set(x.order).size!==x.order.length||x.order.some(i=>!x.players[i])||x.ap<0||x.ap>2||x.players.length>4||x.turn<0||x.turn>=x.players.length||x.version!==3||x.city.length>48||x.deck.length>39||x.orders.length!==4||x.players.some(p=>!Number.isInteger(p.cash)||p.cash<0||[p.buildFund??0,p.tradeFund??0].some(v=>!Number.isInteger(v)||v<0)||(p.buildFund??0)+(p.tradeFund??0)>3||balance(p)<0))throw Error();if(old&&!confirm('用這份存檔取代目前進度？'))return;s=x;moves(s.players[0]);resume()}catch{s=old;home();if(s)save();alert('這份檔案無法讀取，請選擇遊戲匯出的 JSON 存檔。')}finally{e.target.value=''}}
-function menu(){pop('商行選單',`<p>${saving?'已自動儲存在本機':'無法自動存檔，請手動匯出'}</p><div style="display:grid;gap:10px">${btn('♫ 音樂與歌詞','jukebox8()')+coachSwitch()+(s.family?btn('家族簿','familyBook()')+btn('備份與接續','familyTransfer()'):btn('匯出存檔','backup()')+btn('匯入存檔',"$('file').click()"))+btn('翻面動畫 · '+(showFlips?'開':'關'),'showFlips=!showFlips;menu()')+btn('對手速度 · '+(fast?'快速':'一般'),'fast=!fast;menu()')+btn('回到入口','home()')+btn('返回遊戲','box.close()','primary')}</div>`)}
+function menu(){pop('商行選單',`<p>${saving?'已自動儲存在本機':'無法自動存檔，請手動匯出'}</p><div style="display:grid;gap:10px">${btn('♫ 島嶼留聲機','jukebox8()')+coachSwitch()+(s.family?btn('家族簿','familyBook()')+btn('備份與接續','familyTransfer()'):btn('匯出存檔','backup()')+btn('匯入存檔',"$('file').click()"))+btn('翻面動畫 · '+(showFlips?'開':'關'),'showFlips=!showFlips;menu()')+btn('對手速度 · '+(fast?'快速':'一般'),'fast=!fast;menu()')+btn('回到入口','home()')+btn('返回遊戲','box.close()','primary')}</div>`)}
 function pocket(p){
 let b=p.buildFund||0,t=p.tradeFund||0
 return `<button class="pocket" onclick="desk(0)" aria-label="開啟德記洋行個人產業圖板">
@@ -1534,19 +1584,21 @@ function sound8(){
  let n=desired8()
  if(!player8){
   player8=new Audio()
-  player8.ontimeupdate=markLyric8
+  player8.ontimeupdate=gSync;player8.onloadedmetadata=gSync
   player8.onended=()=>{if(enabled8){custom8=-1;track8=-1;sound8()}}
  }
+ player8.loop=n>0||custom8===0
  if(track8===n&&!player8.paused)return
  if(track8!==n){track8=n;player8.src='music/'+(n?'era'+n:'tea')+'.mp3'}
- player8.loop=n>0
+ player8.loop=n>0||custom8===0
  let id=++audioSeq
  player8.play().catch(()=>{if(id!==audioSeq)return;enabled8=false;error8='音樂暫停，請點曲名重試。';refresh8()})
  refresh8()
 }
 function refresh8(){
+ gSync()
  if(typeof document.querySelectorAll!=='function')return
- document.querySelectorAll('.musicLabel8').forEach(x=>x.textContent=enabled8?'♫ '+pieces8[track8]:'♫ 開場曲與配樂')
+ document.querySelectorAll('.musicLabel8').forEach(x=>x.textContent=enabled8?'♫ 留聲機 · '+pieces8[track8]:'♫ 島嶼留聲機')
  let el=$('active8');if(el)el.textContent=error8||(enabled8?'播放中 · '+pieces8[track8]:'音樂已關閉')
 }
 function listen8(n){
@@ -1556,20 +1608,91 @@ function listen8(n){
  refresh8();markLyric8()
 }
 function markLyric8(){
+ if(track8===0&&!player8)return
  if(!$('lines8'))return
  let time=enabled8&&track8===0?player8.currentTime:-1
  let index=lines8.findIndex(([start],i)=>time>=start&&time<start+6.66)
  for(let e of $('lines8').children)e.classList.toggle('sing8',Number(e.dataset.line)===index)
 }
+const albums=[
+ ['台語主題曲 · 器樂版','一只箱子的兩面','T01',[
+ ['一八六〇年，阿泉收拾父親的遺物。茶箱比他想的輕，他還以為，裡面那包茶讓誰拿去了。','箱子一翻過來，父親的字就露了出來。每一筆欠款都寫得清楚，連渡口一碗沒有留下姓名的番薯粥也占了一行。','阿泉又掂了一次。這一回，他用上兩隻手。'],
+ ['留給誰寫','秀枝學寫字時，家裡最寬的一塊空地方，就是茶箱背面。她拿手指蘸水，在上頭寫自己的名字。','阿爸每回經過都說，寫大一點。等她寫到最後一筆，第一筆已經乾了。她好生氣，說怎麼寫也留不住。','阿爸把手掌貼上去。「還涼涼的。妳摸。」'],
+ ['打開箱子的聲音','到了月英手裡，箱蓋一掀，鉸鏈總要先響一聲。學徒拿油來，問她要不要修。','月英想起小時候，半夜聽見那一聲，就知道出門收貨的大人回來了。她連眼睛也不用睜，就能安心睡回去。','她把油遞回去。「先修門吧。這個我聽得慣。」']]],
+ ['初代 · 阿泉','河口的三個結','E01',[
+ ['米缸響了','天還沒亮，阿銀拿木杓在米缸裡刮了兩下。阿泉在門外回了一聲「我知影」。','河口風大，阿銀以為他沒聽清楚，又刮了一下。那天阿泉一路走到碼頭，耳裡都是第三聲。','他得在潮水轉向以前，替今天找一頓飯。'],
+ ['海伯的帳','海伯把一條繩子搭上膝頭，指給他看。這個結是貨，底下兩個結是放在哪一塊船板。','阿泉把繩子上的意思抄在紙上，念給他聽。老人伸手攔住他，挪了一個結。「再念一次。」','原來第一個教阿泉對帳的人，一個字也不認得。'],
+ ['一人一頭','收工的時候，海伯捧來兩碗番薯粥。番薯切得太大，裡頭還有一點硬。','阿泉吃了一碗，另一碗用布包住。回到門口，阿銀已經等在那裡，手裡拿著兩雙筷子。','「一碗就好，」她說，「還熱，咱兩個分。」']]],
+ ['二代 · 秀枝','缺了半張的欠單','E04',[
+ ['印章換了手','阿爸把印章擱在我面前，自己坐到後頭擦算盤。從前他坐的那把椅子太高，我坐上去，鞋尖才勾得到地。','門外傳來旺伯的聲音。他照舊問了一句，頭家在嗎？','阿爸沒出聲。我把腳往下一伸，說，在。'],
+ ['水漬','旺伯帶來的欠單只剩半張。我攤開簿子，偏偏他的名字旁暈著一團水。門外的小女孩一直把米袋口往外折，折得快看不見袋底。','我問他，上回是誰把米扛回去的？他想了很久，說，是妳啊。','我想起來了。那天落大雨，走到半路，他把自己的蓑衣蓋在米袋上。'],
+ ['抽屜裡的木塊','晚上我把椅子倒過來，打算鋸短一截。阿爸蹲下來，看我比了半天，從抽屜拿出一塊木頭，墊在我腳底。','「你早就知道我坐不到地？」他說，這塊是妳阿公留給我的。','木頭兩邊都有凹痕。我把鞋跟放進去，剛剛好。']]],
+ ['三代 · 添福','火車停不到的地方','E07',[
+ ['長椅上的水路圖','添福在車站攤開母親畫的水路圖。候車的人笑他走錯了地方。海生沒笑，他用一根指頭沿著墨線，走到紙邊。','「你這條鐵路，離詹家還有多遠？」添福拿尺比了比。海生搖頭，說你得背一簍茶去走。','那支尺，量不出上坡和下坡。'],
+ ['名字放在哪裡','好多年後，添福帶月英去看展臺。兩罐茶排得端端正正。女兒在正面找了一遍，又鑽到桌子底下。','她在找詹師傅的名字。添福說，以前做生意，名字都寫在箱子的封條上。','月英問：「那人家把封條撕掉以後呢？」'],
+ ['第四封','戰時家裡擠滿了借宿的人。有人問，牆角那個枕頭有沒有人睡？添福的太太把枕頭翻過來，朝牆放好。','夜裡，添福又寫了一封信給文彬。前三封退回來的信就在手邊，連摺痕都一樣。','他寫，家裡添了好多人。你回來，還是睡原來的地方。']]],
+ ['四代 · 月英','兩把生鏽的鑰匙','E10',[
+ ['第一扇門','文彬，阿爸交給我的兩把鑰匙都生鏽了。我拿煤油擦，擦到手上全是黑的，才開了第一扇門。','庫房裡很空。我叫了一聲你的名字。屋頂上有隻鳥嚇了一跳，灰落得我一頭一臉。','你要是在，一定先笑，才肯拿毛巾來。'],
+ ['差一點點','另一把鑰匙開的是工具櫃。你做壞的那支卡尺，還放在最上面。','新來的學徒量什麼都差一點點。我叫他把尺合起來，迎著光看。兩片鐵中間漏進來一線天光。','他問我誰教的。我說，你師伯。這兩個字我好久沒說了。'],
+ ['門開著','今天我把學徒的名字重新抄了一遍。從阿蘭到阿讓，寫到你，筆尖在紙上擱得太久，暈了一點墨。','門外有個孩子探頭，問還收不收人。我把簿子翻到下一頁，問他名字怎麼寫。','文彬，明天我還會來開門。']]]
+]
+albums[0][3][0].unshift('空茶箱')
+const harbor=[
+[['1945 年 8 月','那天，窗外的人是妳','阿娟，妳記不記得我家那扇窗？窗閂壞了，一有風就響。那天父親叫我用兩隻手按住，他要聽收音機。','我一直看著妳。妳在外頭做嘴形，問我下午還去不去游泳。我正要點頭，父親說，日本敗了。','後來才想起來，那天下午，妳有沒有去等我？'],['1945 年 8 月','我帶了兩條毛巾','我在妳家窗下站了好久。妳父親那句話，我聽懂了。跑回灶腳，我問阿母，明天上學，可不可以像現在跟妳說話這樣，跟老師說話？','阿母把火撥亮，叫我看著鍋。水滾了好幾回，她都沒回答。','下午我還是去了。帶了兩條毛巾。']],
+[['離臺前夕','有樣東西，怎麼也裝不下','母親把床單攤在地上，叫我看看還有什麼要帶。我跑上樓，跑下樓，又跑回樓上。','那扇門，左邊一排是我，右邊一排是妳。最底下兩條短得像指甲刮的。我拿濕布擦了一下，才發現有一條是鉛筆畫的。','我趕緊把它描回去。手一抖，妳又高了一點。'],['離臺前夕','我挑了最長的那條','妳問我有沒有繩子。我跑去翻阿母的針線籃，把麻繩一條一條拉直了比。','阿母說，量妳們兩個，哪用得著那麼長？我把繩頭踩在腳下，手舉得高高的，還多出一大截。','挑長一點的，明年還要量。']],
+[['1946 年 · 基隆港','我有回頭','阿娟，妳把整條麻繩塞進我手裡。汽笛一響，弟弟的手就從我另一隻手裡滑了出去。妳跟我一起喊，一個用妳家的話，一個用我家的。','人群裡伸出一隻小手。他說，姊，我在這裡。等我牽好他，輪到妳不見了。','妳最後喊我那聲，我有聽見。我有回頭。'],['1946 年 · 基隆港','我還有一句沒喊完','妳一回頭，我就看見弟弟牽著妳了。我心裡一鬆，原本要講的話，全忘了。','船走了，旁邊的人也走了。有個人過來收跳板，問我在等哪一艘。那時我才想起，剛才要問妳什麼。','妳到了那邊，我寫信要寫哪裡？']],
+[['海的另一邊','故鄉那一欄','到了父親說的故鄉，有人問我從哪裡來。我答臺灣。她把紙轉過去，請父親來填。','父親寫了一個地名，唸給我聽。我跟著唸了一遍，像小時候背課文。回家路上，他走到巷口，也停下來問路。','原來父親說的家，他也要找。'],['新學期','那聲「到」','老師叫了兩回，沒人應。第三回，他用粉筆在黑板上寫了兩個字。我一筆一畫認過去，是我每天都寫在簿子上的名字。','我站起來。老師已經往下念了。放學路上，我照他那樣叫自己，叫了好多遍。','妳看，隔著那麼多人，我一喊妳就回頭了。']],
+[['許多年後','抽屜裡的兩個結','女兒問我，這條麻繩怎麼解不開。我說，別解。她把兩個結靠在一起，才差一粒米。','她問，高的那個是誰？我說，是阿娟。她笑我，妳不是說踮腳不算嗎？','那一天，我讓她踮了腳。'],['許多年後','我也看見了','我去學校接女兒。她喊一聲阿母，半條街的人都回頭。她問我，那麼多人，妳怎麼知道是我？','我說，妳才喊了第一個「阿」，我就知道了。那晚忽然好想聽妳再叫一次阿娟。還有一件事，我一直沒跟妳說。','那天妳只顧看我的腳。妳也踮了腳，我看見了。']]]
+let gPage=0,gAlbum=-1,gSide=0,gFollow=false
 function jukebox8(){
- pop('島嶼留聲機',`<p id="active8" aria-live="polite"></p>
- <div class="hand8">${btn('隨劇情播放','listen8(-1)','primary')+btn('關閉音樂','listen8(-2)')}</div>
- <p>隨劇情播放會在首頁播開場曲，進入棋盤後依時代換曲。點曲名可指定播放。</p>
- ${btn('♪ 茶箱的彼一爿 · 器樂版','listen8(0)','full primary')}
- <details open><summary>台語歌詞 · 人聲待錄</summary><div id="lines8">${lines8.map(([t,l],i)=>'<div data-line="'+i+'">'+l+'</div>').join('')}</div></details>
- <h3>四代配樂</h3><div class="hand8">${pieces8.slice(1).map((t,i)=>btn('♫ '+t,'listen8('+(i+1)+')')).join('')}</div>
- ${btn('返回','box.close()','full')}`)
- refresh8();markLyric8()
+ if(box.open)box.close()
+ if(!$('gram')){
+  document.body.insertAdjacentHTML('beforeend',`<dialog id="gram" aria-label="島嶼留聲機"><div class="gTop"><button onclick="gList()">‹ 曲目</button><b>島嶼留聲機</b><button onclick="$('gram').close()">關閉</button></div><div id="gBody" tabindex="0"></div><div class="gPlay"><button id="gSwitch" onclick="gToggle()">播放</button><div id="gNow" aria-live="polite"></div><time id="gClock"></time><input type="range" min="0" step=".1" value="0" id="gSeek" aria-label="播放進度" oninput="if(player8&&Number.isFinite(player8.duration)){player8.currentTime=Number(this.value);gSync()}"><div id="gLine"></div></div></dialog>`)
+  $('gram').onclose=()=>{gFollow=false;$('gBody').replaceChildren()}
+ }
+ if(!$('gram').open)$('gram').showModal()
+ gList()
+}
+function gList(){
+ gAlbum=-1;gFollow=false
+ $('gBody').innerHTML=`<div class="gIndex"><div class="gIntro"><h2>聽歌讀信</h2>${btn('隨劇情播放','listen8(-1)')}${btn('關閉音樂','listen8(-2)')}</div>
+ ${albums.map(([meta,title,img],i)=>`<button class="gTile" onclick="gRead(${i},0,true)"><img alt="" src="scenes/${img}-wide.webp"><span><small>${meta}</small><b>${pieces8[i]}</b><small>${title}</small></span><i>›</i></button>`).join('')}
+ <button class="gTile" onclick="gSide=0;gRead(5,0)"><img src="scenes/T03-wide.webp" alt=""><span><small>雙曲故事冊 · 沿用目前播放</small><b>明年還要量</b><small>船上與岸上的十封信</small></span><i>›</i></button>
+ <small>選曲即播放，關閉後繼續聽。選「隨劇情播放」會依遊戲時代換曲。</small></div>`
+ $('gBody').scrollTop=0;gSync()
+}
+function gRead(i,p,start=false){
+ gAlbum=i;gPage=p;gFollow=false
+ let duo=i===5, [meta,title,img,arr]=duo?['雙曲故事冊','明年還要量','T03',harbor]:albums[i], n=arr.length
+ let [head,a,b,c]=duo?arr[p][gSide].slice(1):arr[p],tag=duo?arr[p][gSide][0]:meta
+ let art=duo?['E04','E05','T03','E08','E12'][p]:i?'E'+String(3*i-2+p).padStart(2,'0'):['T01','T02','E12'][p]
+ $('gBody').innerHTML=`<div class="gBook"><div class="gPic"><img alt="" src="scenes/${art}-wide.webp"><div><small>${tag}</small>${duo?title:pieces8[i]}</div></div><div class="gText">
+ ${duo?`<div class="gPair">${['船上 · 回去是哪裡','岸上 · 留下是哪裡'].map((l,j)=>btn(l,'gSide='+j+';gRead(5,gPage)',j===gSide?'gSolid':'')).join('')}</div>`:''}
+ <small>${duo?['八月','門框','基隆港','點名','多年以後'][p]:title}　／　${p+1} · ${n}</small>
+ <h2>${head}</h2><p>${a}</p><p>${b}</p><blockquote>${c}</blockquote>
+ <div class="gPager">${btn(p?'‹ 上一頁':'‹ 曲目',p?'gRead('+i+','+(p-1)+')':'gList()')}${duo?btn('另一封信','gSide=1-gSide;gRead(5,gPage)'):''}${btn(p+1<n?'下一頁 ›':duo?'回到八月':'下一首 ›',p+1<n?'gRead('+i+','+(p+1)+')':duo?'gRead(5,0)':'gRead('+((i+1)%5)+',0,true)','gSolid')}</div>
+ ${!i?`<details><summary>台語歌詞 · 器樂版對照</summary><div id="lines8">${lines8.map(([t,l],j)=>'<div data-line="'+j+'">'+l+'</div>').join('')}</div></details>`:''}
+ <details><summary>故事背景與創作手記</summary>${duo?'以戰後在臺日人遣返及校園語言轉變為背景。灣生女孩在臺灣出生，家裡說日語。阿娟在家說台語。信裡的兩個女孩是虛構人物，港口離別發生在 1946 年。她們都記得對方回頭的樣子。':i?'取材自《家族百年》的三封家書，另寫出抉擇前後的日常。人物與情節為虛構。<p>'+storyText(tales[3*i-3+p].background)+'</p>':'歌裡的「彼一爿」指茶箱的另一面。故事從阿泉接過茶箱寫到月英開門，讓同一件物品陪著一家人走過百年。人物與情節為虛構。'}</details>
+ </div></div>`
+ $('gBody').scrollTop=0
+ if(start){gFollow=true;listen8(i)}
+ gSync()
+}
+function gToggle(){
+ if(enabled8){let old=custom8;listen8(-2);custom8=old}
+ else listen8(gAlbum>=0&&gAlbum<5?gAlbum:track8>=0?track8:-1)
+}
+function gSync(){
+ if(!$('gram')?.open)return
+ const t=player8?.currentTime||0,d=player8?.duration||0,fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')
+ $('gSwitch').textContent=enabled8?'暫停':'播放'
+ let name=error8||(track8<0?'尚未選曲':pieces8[track8])
+ if($('gNow').textContent!==name)$('gNow').textContent=name
+ document.querySelectorAll('.gTile').forEach((el,i)=>el.classList.toggle('gChosen',enabled8&&track8===i))
+ $('gSeek').disabled=!Number.isFinite(d)||!d;$('gSeek').max=d||1;$('gSeek').value=t
+ $('gClock').textContent=fmt(t)+' / '+fmt(d)
+ $('gLine').textContent=track8===0&&enabled8?lines8.find(([x])=>t>=x&&t<x+6.66)?.[1]||'':''
+ markLyric8()
 }
 
 home()
