@@ -412,6 +412,14 @@ body:has(#gram[open]){overflow:hidden}
 #gram button{padding:7px 9px;font-size:14px}.gPlay{padding-inline:10px}.gIndex h2,#gram .gBook h2{font-size:21px}
 }
 @media(max-height:480px){.gTop{padding-block:1px}.gPlay{padding-block:3px}.gPic{height:90px}}
+.twCover{text-align:center;padding:22px 4%;font:16px/1.85 serif}.twCover small,.twCover summary{color:#84432b}.twCover h2{font:700 clamp(28px,5vw,45px) serif;letter-spacing:.14em;margin:12px auto;color:#143f39}.twCover details{cursor:pointer}
+.twPair{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:15px auto}.twPair img,.twPage img,.twEnd img{width:100%;display:block}
+#gram .twPair button{padding:0 0 12px;overflow:hidden;background:#153e38;color:#fff4cd;border:0}#gram .twPair button+button{background:#7a422e}.twPair b{display:block;font:700 1.3em serif;margin:12px 0 5px}.twPair span{font-size:14px}
+#gram button.twArt{border:0;padding:0;background:none;box-shadow:none;align-self:center}.twPage{align-items:center}.twPage .gText{padding-block:14px}
+.twEnd{display:flex;align-items:center;text-align:center}.twEnd img{width:40%}.twEnd strong{width:20%;writing-mode:vertical-rl;font:700 23px/1.7 serif;letter-spacing:.18em;max-height:385px;text-align:start;padding-right:5%}
+.twZoom{padding:0;max-width:100vw;max-height:100dvh;width:auto;background:#193d36}.twZoom img{display:block;max-width:100%;max-height:94dvh;object-fit:contain}.twZoom button{position:absolute;right:6px;top:6px}
+.twPage,.twCover,.twEnd{animation:twInk .36s ease-out}@keyframes twInk{from{opacity:.25}}@media(prefers-reduced-motion:reduce){.twPage,.twCover,.twEnd{animation:none}}
+@media(max-width:660px){.twEnd{display:grid;grid-template-columns:1fr 1fr}.twEnd img{width:100%}.twEnd strong{grid-area:2/1/3/3;writing-mode:horizontal-tb;text-align:center;padding:24px 12%;width:auto;font-size:20px}.twCover{padding:14px 3%}#gram .gTop button{padding-inline:6px}.twPair span{font-size:13px}#gram .twArt{width:100%}.gPlay time{font-size:11px}.twPage .gText p{margin:9px 0}}
 </style><main id="app"></main><dialog id="box"></dialog><input type=file accept=".json" id="file" hidden><script>
 const names='淡水 大稻埕 基隆 新竹 苗栗 鹿港 臺中 埔里 嘉義 安平 臺南 打狗'.split(' '),xy=[[16,10],[50,11],[84,10],[33,29],[67,29],[15,48],[49,48],[84,48],[60,68],[16,68],[35,88],[79,89]],ports=[0,2,5,9,11],edges='01 12 03 13 14 24 34 35 36 46 47 56 58 59 67 68 78 89 8a 8b 9a ab'.split(' ').map(x=>[...x].map(y=>parseInt(y,16))),goods=['煤炭','茶葉','砂糖'],shops=['煤礦坑','製茶廠','製糖廠','港口','造船廠'],cards=['礦契','茶契','糖契','路權','商船','銀票','通行帖'],levels=['入門','一般','老手','大師'],colors=['#137264','#b64432','#465ba3','#945291'],houses=['德記洋行','怡記洋行','和記洋行','東興洋行'],events=['風平浪靜','煤荒','茶價上揚','糖市熱絡','航運補貼','工程補貼','銀行緊縮','海外旺季'],pick=n=>Math.floor(Math.random()*n),sum=a=>a.reduce((x,y)=>x+y,0),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),shuffle=a=>{for(let i=a.length-1;i;i--){let j=pick(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 let s
@@ -1576,7 +1584,7 @@ function quick8(t=tab){
  <div class="flex spread"><b>可用 ${balance(who())} 元</b>${btn((forced<0?'自動配牌':'指定'+cards[who().hand[forced]])+' · 換牌','hand8(true)')}</div></div>
  ${order.map(i=>actionButton(actions[i],i)).join('')||'<p>目前沒有這類行動，請改選其他類別。</p>'}${btn('返回地圖','box.close();scrollTo(0,0)','full')}`)
 }
-const pieces8=['茶箱的彼一爿','河口初聲','帳簿易手','鐵道與風雨','重開門扉']
+const pieces8=['茶箱的彼一爿','河口初聲','帳簿易手','鐵道與風雨','重開門扉','回去是哪裡','留下是哪裡']
 let player8,enabled8=false,track8=-1,custom8=-1,error8='',audioSeq=0
 const desired8=()=>custom8>=0?custom8:!playing||!s||s.done?0:s.family?gen()+1:Math.min(4,1+Math.floor((s.r-1)/6))
 function sound8(){
@@ -1589,7 +1597,7 @@ function sound8(){
  }
  player8.loop=n>0||custom8===0
  if(track8===n&&!player8.paused)return
- if(track8!==n){track8=n;player8.src='music/'+(n?'era'+n:'tea')+'.mp3'}
+ if(track8!==n){track8=n;player8.src='music/'+(n===5?'return-a1':n===6?'stay-b1':n?'era'+n:'tea')+'.mp3'}
  player8.loop=n>0||custom8===0
  let id=++audioSeq
  player8.play().catch(()=>{if(id!==audioSeq)return;enabled8=false;error8='音樂暫停，請點曲名重試。';refresh8()})
@@ -1657,7 +1665,7 @@ function gList(){
  gAlbum=-1;gFollow=false
  $('gBody').innerHTML=`<div class="gIndex"><div class="gIntro"><h2>聽歌讀信</h2>${btn('隨劇情播放','listen8(-1)')}${btn('關閉音樂','listen8(-2)')}</div>
  ${albums.map(([meta,title,img],i)=>`<button class="gTile" onclick="gRead(${i},0,true)"><img alt="" src="scenes/${img}-wide.webp"><span><small>${meta}</small><b>${pieces8[i]}</b><small>${title}</small></span><i>›</i></button>`).join('')}
- <button class="gTile" onclick="gSide=0;gRead(5,0)"><img src="scenes/T03-wide.webp" alt=""><span><small>雙曲故事冊 · 沿用目前播放</small><b>明年還要量</b><small>船上與岸上的十封信</small></span><i>›</i></button>
+ <button class="gTile" onclick="twinCover()"><img src="duo/3A.webp" alt=""><span><small>雙視角音樂繪本 · 兩首歌</small><b>明年還要量</b><small>回去是哪裡 · 留下是哪裡</small></span><i>›</i></button>
  <small>選曲即播放，關閉後繼續聽。選「隨劇情播放」會依遊戲時代換曲。</small></div>`
  $('gBody').scrollTop=0;gSync()
 }
@@ -1678,17 +1686,64 @@ function gRead(i,p,start=false){
  if(start){gFollow=true;listen8(i)}
  gSync()
 }
+const twinNames=['灣生女孩','阿娟'],twinKey='fmLetters2'
+let twinSide=0,twinPage=0,twinHold=false,twinSeen=0,twinLast
+try{const x=JSON.parse(localStorage.getItem(twinKey));if(x&&[0,1].includes(x.side)&&Number.isInteger(x.page)&&x.page>=0&&x.page<5){twinLast=x;twinSeen=x.seen&1023}}catch{}
+function twinRender(view){
+ gAlbum=5;gFollow=false
+ const e=$('gBody')
+ e.innerHTML=view;e.scrollTop=0;gSync()
+}
+function twinCover(){
+ twinHold=false
+ twinRender(`<div class="twCover"><small>一九四五年夏　／　兩個女孩的十封信</small><h2>明年還要量</h2>想先聽誰說？
+ <div class="twPair">${twinNames.map((x,i)=>`<button onclick="twinSeen=0;twinRead(${i},0,true)"><picture><source media="(max-width:660px)" srcset="duo/${i?'1B':'3A'}-t.webp"><img alt="" src="duo/${i?'1B':'3A'}.webp"></picture><b>${pieces8[5+i]}</b><span>從${x}開始讀 ›</span></button>`).join('')}</div>
+ ${twinLast?btn('續讀 · '+twinNames[twinLast.side]+' 第 '+(twinLast.page+1)+' 封','twinRead('+twinLast.side+','+twinLast.page+',true)'):''}
+ ${twinSeen===1023?btn('重看尾頁','twinEnd()'):''}
+ <p>選一邊開始聽。翻頁時歌曲會繼續，換視角就會換歌。<br>讀完十封信，翻到她們長大後的那一頁。</p>
+ <details><summary>故事背景</summary>故事以戰後在臺日人遣返與校園語言轉變為背景。兩個女孩在臺灣長大，1946 年在基隆港分開。人物與書信為虛構。</details></div>`)
+}
+function twinRead(side,p,start=false){
+ const id=(p+1)+(side?'B':'A'),[tag,title,a,b,c]=harbor[p][side]
+ twinSide=side;twinPage=p;gSide=side;gPage=p
+ twinSeen|=1<<(side*5+p);twinLast={side,page:p,seen:twinSeen}
+ try{localStorage.setItem(twinKey,JSON.stringify(twinLast))}catch{}
+ const unseen=Array.from({length:10},(_,k)=>(k+(1-side)*5)%10).find(k=>!(twinSeen&(1<<k)))
+ const jump=(i,j)=>'twinRead('+i+','+j+')'
+ let last=p===4&&unseen===undefined
+ twinRender(`<div class="gBook twPage"><button class="twArt" onclick="twinZoom(this)" aria-label="放大插畫"><picture><source media="(min-width:661px)" srcset="duo/${id}-t.webp"><img src="duo/${id}.webp" alt="${title}"></picture></button><div class="gText">
+ <div class="gPair">${twinNames.map((x,i)=>btn((side===i?'● ':'')+x,jump(i,p),side===i?'gSolid':'')).join('')}</div>
+ <small>${tag}　／　${p+1} · 5</small><h2>${title}</h2><p>${a}</p><p>${b}</p><blockquote>${c}</blockquote>
+ <div class="gPager">${btn(p?'‹ 上一封':'‹ 書封',p?jump(side,p-1):'twinCover()')}${btn(p<4?'下一封 ›':last?'翻到尾頁 ›':'續讀'+twinNames[~~(unseen/5)]+' ›',p<4?jump(side,p+1):last?'twinEnd()':jump(~~(unseen/5),unseen%5),'gSolid')}</div>
+ ${p?btn('回書封','twinCover()'):''}${twinSeen===1023&&!last?btn('看尾頁','twinEnd()'):''}
+ </div></div>`)
+ if(start)twinHold=false
+ const target=5+side
+ if(twinHold){custom8=target;error8='';gSync()}
+ else if(track8!==target||!enabled8||player8?.paused)listen8(target)
+}
+function twinZoom(el){
+ const d=document.createElement('dialog');d.className='twZoom'
+ const im=el.querySelector('img');d.innerHTML='<img alt="'+im.alt+'" src="'+(im.currentSrc||im.src)+'"><button>關閉</button>'
+ document.body.appendChild(d);d.onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal()
+}
+function twinEnd(){
+ twinRender(`<div class="twEnd"><img src="duo/5A-t.webp" alt="母女看著兩個繩結"><strong>那一年，我們都以為，明年還要量。</strong><img src="duo/5B-t.webp" alt="阿娟在校門口認出女兒"></div><div class="twCover">${btn('‹ 回信頁','twinRead(twinSide,twinPage)')} ${btn('回到書封','twinCover()','gSolid')}</div>`)
+}
+
 function gToggle(){
+ if(gAlbum===5){twinHold=enabled8;if(!enabled8&&custom8>=5){listen8(custom8);return}}
+
  if(enabled8){let old=custom8;listen8(-2);custom8=old}
- else listen8(gAlbum>=0&&gAlbum<5?gAlbum:track8>=0?track8:-1)
+ else listen8(custom8>=5?custom8:gAlbum>=0&&gAlbum<5?gAlbum:track8>=0?track8:-1)
 }
 function gSync(){
  if(!$('gram')?.open)return
- const t=player8?.currentTime||0,d=player8?.duration||0,fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')
+ const pending=!enabled8&&custom8>=5&&custom8!==track8,t=pending?0:player8?.currentTime||0,d=pending?0:player8?.duration||0,fmt=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')
  $('gSwitch').textContent=enabled8?'暫停':'播放'
- let name=error8||(track8<0?'尚未選曲':pieces8[track8])
+ let name=error8||(!enabled8&&custom8>=5?pieces8[custom8]:'')||(track8<0?'尚未選曲':pieces8[track8])
  if($('gNow').textContent!==name)$('gNow').textContent=name
- document.querySelectorAll('.gTile').forEach((el,i)=>el.classList.toggle('gChosen',enabled8&&track8===i))
+ document.querySelectorAll('.gTile').forEach((el,i)=>el.classList.toggle('gChosen',enabled8&&(track8===i||i===5&&track8===6)))
  $('gSeek').disabled=!Number.isFinite(d)||!d;$('gSeek').max=d||1;$('gSeek').value=t
  $('gClock').textContent=fmt(t)+' / '+fmt(d)
  $('gLine').textContent=track8===0&&enabled8?lines8.find(([x])=>t>=x&&t<x+6.66)?.[1]||'':''
