@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>島嶼商路｜臺灣產業策略桌遊</title><meta name="apple-mobile-web-app-title" content="島嶼商路"><link rel="apple-touch-icon" sizes="180x180" href="app-icon-v1.png"><link rel="icon" type="image/png" sizes="180x180" href="app-icon-v1.png">
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>島嶼商路｜臺灣產業策略桌遊</title><meta name="description" content="島嶼商路｜臺灣產業策略桌遊：從一八六〇年開港到家族百年，經營茶、糖、煤與鐵道的商路故事，內含「家族百年」四代劇情與「島嶼留聲機」原創歌曲。"><meta property="og:type" content="website"><meta property="og:site_name" content="島嶼商路"><meta property="og:title" content="島嶼商路｜臺灣產業策略桌遊"><meta property="og:description" content="從一八六〇年開港到家族百年，經營茶、糖、煤與鐵道的商路故事，內含「家族百年」四代劇情與「島嶼留聲機」原創歌曲。"><meta property="og:url" content="https://freefly1224.github.io/formosa-merchants/"><meta property="og:image" content="https://freefly1224.github.io/formosa-merchants/map.webp?v=7bac0b9e80"><meta name="twitter:card" content="summary_large_image"><meta name="apple-mobile-web-app-title" content="島嶼商路"><link rel="apple-touch-icon" sizes="180x180" href="app-icon-v1.png"><link rel="icon" type="image/png" sizes="180x180" href="app-icon-v1.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#153934;color:#203c35;font:16px/1.55 system-ui,sans-serif;--paper:#fff6df;--gold:#d7b16c;--green:#134e43;--art:url(map.webp?v=7bac0b9e80)}h1,h2,h3,.serif,button,select{font-family:"Songti TC","Noto Serif TC","PMingLiU",serif;font-weight:800}button,select{color:inherit;background:var(--paper);border:1px solid #ad9466;border-radius:5px;cursor:pointer;padding:10px;font-size:16px;touch-action:manipulation}button:hover{filter:brightness(.94)}button:active{transform:translateY(1px)}button:disabled{opacity:.55;cursor:default}.primary,.on{background:var(--green);color:#fff6df}.primary{box-shadow:inset 0 0 0 3px var(--green),inset 0 0 0 4px var(--gold);padding:14px 24px;letter-spacing:3px;font-size:18px}.flex{display:flex;align-items:center;gap:8px}.spread{justify-content:space-between}.wrap{flex-wrap:wrap}.fill{flex:1}.full{width:100%}
 .cover:after{content:"";inset:14px;position:absolute;border:4px double #ab813e;pointer-events:none}.cover article{width:min(430px,100%);text-align:center}.seal{background:#ae3726;color:#fff1cf;display:inline-block;font: bold 18px serif;padding:6px;outline:1px solid #ad3726;outline-offset:2px;border-radius:2px;transform:rotate(-4deg);letter-spacing:3px}.cover h1{font-size:clamp(48px,7vw,96px);letter-spacing:.06em;margin:18px 0 0;line-height:1.25;text-shadow:1px 2px #ffedbc;white-space:nowrap}.en{letter-spacing:.24em;font:bold 14px Georgia;color:#804526}.cover nav{display:grid;gap:12px;max-width:310px;margin:35px auto 0}.cover nav button{flex:1}.cover nav>.primary{font-size:21px}.cover p{font-weight:bold;letter-spacing:2px}.paper,dialog{background:linear-gradient(120deg,#fff9e9,#f4e5be);border:1px solid var(--gold);border-radius:7px}.paper{padding:14px}dialog{width:min(510px,94vw);color:inherit;max-height:90svh;padding:22px;box-shadow:0 18px 65px #0006}dialog::backdrop{background:#081d1bd1}h2,h3,p{margin:8px 0}h3{color:#8e3f26}.line{border-top:1px solid #b19a6c80;padding:11px 0}.close{padding:4px 12px;font-size:21px}.dot{display:inline-grid;place-items:center;color:white;width:32px;height:32px;border-radius:50%;font:bold 18px serif;box-shadow:inset 0 0 0 2px #ffffff55}
@@ -1584,7 +1584,7 @@ function quick8(t=tab){
  <div class="flex spread"><b>可用 ${balance(who())} 元</b>${btn((forced<0?'自動配牌':'指定'+cards[who().hand[forced]])+' · 換牌','hand8(true)')}</div></div>
  ${order.map(i=>actionButton(actions[i],i)).join('')||'<p>目前沒有這類行動，請改選其他類別。</p>'}${btn('返回地圖','box.close();scrollTo(0,0)','full')}`)
 }
-const pieces8=['茶箱的彼一爿','河口初聲','帳簿易手','鐵道與風雨','重開門扉','回去是哪裡','留下是哪裡']
+const pieces8=['茶箱的彼一爿','河口初聲','帳簿易手','鐵道與風雨','重開門扉','回去是哪裡','留下是哪裡','平安，勿念']
 let player8,enabled8=false,track8=-1,custom8=-1,error8='',audioSeq=0
 const desired8=()=>custom8>=0?custom8:!playing||!s||s.done?0:s.family?gen()+1:Math.min(4,1+Math.floor((s.r-1)/6))
 function sound8(){
@@ -1593,12 +1593,12 @@ function sound8(){
  if(!player8){
   player8=new Audio()
   player8.ontimeupdate=gSync;player8.onloadedmetadata=gSync
-  player8.onended=()=>{if(enabled8){custom8=-1;track8=-1;sound8()}}
+  player8.onended=()=>{if(track8===7){enabled8=false;try{player8.currentTime=0}catch{};refresh8();return}if(enabled8){custom8=-1;track8=-1;sound8()}}
  }
- player8.loop=n>0||custom8===0
+ player8.loop=(n>0&&n!==7)||custom8===0
  if(track8===n&&!player8.paused)return
- if(track8!==n){track8=n;player8.src='music/'+(n===5?'return-a1':n===6?'stay-b1':n?'era'+n:'tea')+'.mp3'}
- player8.loop=n>0||custom8===0
+ if(track8!==n){track8=n;player8.src='music/'+(n===5?'return-a1':n===6?'stay-b1':n===7?'pingan-a1':n?'era'+n:'tea')+'.mp3'}
+ player8.loop=(n>0&&n!==7)||custom8===0
  let id=++audioSeq
  player8.play().catch(()=>{if(id!==audioSeq)return;enabled8=false;error8='音樂暫停，請點曲名重試。';refresh8()})
  refresh8()
@@ -1666,6 +1666,7 @@ function gList(){
  $('gBody').innerHTML=`<div class="gIndex"><div class="gIntro"><h2>聽歌讀信</h2>${btn('隨劇情播放','listen8(-1)')}${btn('關閉音樂','listen8(-2)')}</div>
  ${albums.map(([meta,title,img],i)=>`<button class="gTile" onclick="gRead(${i},0,true)"><img loading="lazy" decoding="async" alt="" src="scenes/${img}-wide.webp"><span><small>${meta}</small><b>${pieces8[i]}</b><small>${title}</small></span><i>›</i></button>`).join('')}
  <button class="gTile" onclick="twinCover()"><img loading="lazy" decoding="async" src="duo/3A.webp" alt=""><span><small>雙視角音樂繪本 · 兩首歌</small><b>明年還要量</b><small>回去是哪裡 · 留下是哪裡</small></span><i>›</i></button>
+ <button class="gTile" onclick="pinganRead(0,true)"><img loading="lazy" decoding="async" src="pingan/P01-wide.webp" alt=""><span><small>一封家書 · 原唱</small><b>平安，勿念</b><small>一九四九 · 離散與返鄉</small></span><i>›</i></button>
  <small>選曲即播放，關閉後繼續聽。選「隨劇情播放」會依遊戲時代換曲。</small></div>`
  $('gBody').scrollTop=0;gSync()
 }
@@ -1727,6 +1728,34 @@ function twinZoom(el){
  const im=el.querySelector('img');d.innerHTML='<img alt="'+im.alt+'" src="'+(im.currentSrc||im.src)+'"><button>關閉</button>'
  document.body.appendChild(d);d.onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal()
 }
+const pinganPages=[
+ ['軍衣穿反了','00:00',0,[[0,'那年我把軍衣穿反了'],[17,'風把船吹得看不見岸'],[22,'我說媽，別把門閂上'],[25,'等我回來，還要吃晚飯']]],
+ ['寫了又塗','00:28',28,[[28,'一封家書，寫了又塗'],[32,'怕妳看見，我的慌張'],[40,'平安，勿念／平安，勿念'],[46,'我哪有一天，不想念'],[48,'寫滿了整整一頁的思念'],[53,'寄出去，只有平安勿念'],[57,'一年，一年／又是一年'],[60,'說好的明天，還有多遠'],[64,'風啊，替我回去看一眼'],[67,'媽媽是否，還在門前']]],
+ ['今晚回不回家吃飯','01:13',73.5,[[73.5,'一九四九，走得匆忙'],[76,'半生戎裝，半生盼望'],[78,'從少年等到兩鬢白霜'],[81,'等到他鄉，也成了故鄉'],[88,'弟弟來信，妹妹出嫁'],[90,'夢裡的爹娘，模糊了臉龐'],[96,'如今也有人，追著我喊'],[99,'爸，今晚回不回家吃飯'],[103,'孩子啊，天冷了添件衣裳'],[110,'家裡都好，別掛心上'],[118,'平安，勿念／平安，勿念'],[123,'我哪有一天，不想念'],[126,'寫滿了整整一頁的思念'],[129,'寄出去，只有平安勿念'],[133,'一年，一年／又是一年'],[137,'說好的明天，還有多遠']]],
+ ['弟弟接過行李','02:24',144,[[144,'終於能回家，我一夜沒睡'],[148,'給媽買了棉襖，給爹買了酒'],[152,'弟弟接過行李，低著頭'],[155,'我問媽呢，他牽起我的手']]],
+ ['走過了家門口','02:39',159,[[159,'走過了村口'],[162,'走過了家門口'],[165,'怎麼……'],[167,'還要往山上走？'],[171.3,'哥。'],[172.2,'到了。']]],
+ ['棉襖還在手上','02:53',173,[[173.8,'平安，勿念／平安，勿念'],[180,'我哪有一天，不想念'],[183,'我等了半生，只為見妳一面'],[187,'天怎麼捨得，讓我等到今天'],[192,'一年，一年／又是一年'],[194,'原來這就是，最後的再見'],[197,'從前隔著海，還能盼明天'],[201,'如今隔著土——'],[208,'卻隔了人間。'],[214.2,'飯要涼了……'],[216.5,'媽。'],[218.9,'我回來吃飯了。']]]
+]
+function pinganRead(p,start=false){
+ gAlbum=6;gPage=p;if(start)gFollow=true
+ let pg=pinganPages[p]
+ $('gBody').innerHTML=`<div class="gBook"><div class="gPic"><picture><source media="(max-width:660px)" srcset="pingan/P0${p+1}-tall.webp"><img id="pinganPic" loading="lazy" decoding="async" alt="" src="pingan/P0${p+1}-wide.webp"></picture><div><small>平安，勿念｜一封家書</small>平安，勿念</div></div><div class="gText">
+ <small>${pg[1]}　／　${p+1} · 6</small>
+ <h2>${pg[0]}</h2>
+ <div id="pinganLines">${pg[3].map(([t,l])=>'<p data-t="'+t+'">'+l+'</p>').join('')}</div>
+ <div class="gPager">${btn(p?'‹ 上一頁':'‹ 曲目',p?'gFollow=false;pinganRead('+(p-1)+')':'gList()')}${btn('跟著歌曲','pinganFollow()','gSolid')}${btn(p+1<6?'下一頁 ›':'回到第一頁 ›',p+1<6?'gFollow=false;pinganRead('+(p+1)+')':'gFollow=false;pinganRead(0)')}</div>
+ <details><summary>故事背景與創作手記</summary>一九四九年離散的故事。歌裡的人把軍衣穿反、寫了又塗，只寄得出「平安，勿念」四個字；多年後終於回家，才知道有些人已經等不到了。人物與情節為虛構。Tang 提出故事、選擇與定稿，朵朵以 AI 協作撰詞，Suno 生成演唱與編曲。</details>
+ </div></div>`
+ $('gBody').scrollTop=0
+ if(start)listen8(7)
+ gSync()
+}
+function pinganFollow(){
+ gFollow=true
+ let t=enabled8&&track8===7&&player8?player8.currentTime:0
+ let i=pinganPages.findIndex((pg,j)=>t>=pg[2]&&(j===5||t<pinganPages[j+1][2]))
+ pinganRead(i<0?0:i)
+}
 function twinEnd(){
  twinRender(`<div class="twEnd"><img loading="lazy" decoding="async" src="duo/5A-t.webp" alt="母女看著兩個繩結"><strong>那一年，我們都以為，明年還要量。</strong><img loading="lazy" decoding="async" src="duo/5B-t.webp" alt="阿娟在校門口認出女兒"></div><div class="twCover">${btn('‹ 回信頁','twinRead(twinSide,twinPage)')} ${btn('回到書封','twinCover()','gSolid')}</div>`)
 }
@@ -1743,10 +1772,20 @@ function gSync(){
  $('gSwitch').textContent=enabled8?'暫停':'播放'
  let name=error8||(!enabled8&&custom8>=5?pieces8[custom8]:'')||(track8<0?'尚未選曲':pieces8[track8])
  if($('gNow').textContent!==name)$('gNow').textContent=name
- document.querySelectorAll('.gTile').forEach((el,i)=>el.classList.toggle('gChosen',enabled8&&(track8===i||i===5&&track8===6)))
+ document.querySelectorAll('.gTile').forEach((el,i)=>el.classList.toggle('gChosen',enabled8&&(track8===i||i===5&&track8===6||i===6&&track8===7)))
  $('gSeek').disabled=!Number.isFinite(d)||!d;$('gSeek').max=d||1;$('gSeek').value=t
  $('gClock').textContent=fmt(t)+' / '+fmt(d)
  $('gLine').textContent=track8===0&&enabled8?lines8.find(([x])=>t>=x&&t<x+6.66)?.[1]||'':''
+ if(gAlbum===6&&$('pinganLines')){
+  let t=player8?.currentTime||0
+  if(gFollow&&enabled8&&track8===7){
+   let i=pinganPages.findIndex((pg,j)=>t>=pg[2]&&(j===5||t<pinganPages[j+1][2]))
+   if(i>=0&&i!==gPage){pinganRead(i);return}
+   document.querySelectorAll('#pinganLines p').forEach(el=>{let lt=Number(el.dataset.t);el.style.opacity=lt<=t&&!(gPage===4&&t>=172.6)?'1':'0'})
+   let pic=$('pinganPic')
+   if(pic&&gPage===5&&innerWidth>660){let want=t>=214.2?'pingan/P06-tall.webp':'pingan/P06-wide.webp';if(!pic.src.endsWith(want))pic.src=want}
+  }else document.querySelectorAll('#pinganLines p').forEach(el=>el.style.opacity='')
+ }
  markLyric8()
 }
 
