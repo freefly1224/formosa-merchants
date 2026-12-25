@@ -639,7 +639,7 @@ function rules(){pop('商行手冊',`<h3>個人產業圖板</h3><p>點選「圖�
 <h3>地圖與操作</h3><p>點圖板可翻看插畫與選擇興建地點。右上數字是自家持有數，該類全部翻面時換成黃昏圖。點地名可看四個放置格與相鄰商路，點空格可直接指定位置。點商行徽章所在路段可看路費。翻面動畫可在選單關閉。</p><p>${s?.family?'劇本四代各 12 輪，每兩代一個時代':'兩個時代各 12 輪'}，每輪每家 2 次行動，花費較少者下輪先動，同額依原順序。最後總分最高者勝，可並列。</p>
 <h3>第一筆生意</h3>在大稻埕興建製茶廠，築路接淡水。下一輪在淡水建港，再選出貨到德記洋行，同時翻兩塊。也能直接從沿海城市賣到海外。
 <h3>三種貨物，五種產業</h3>
-${['煤礦坑供應 2 煤。最後一塊用完得 3＋等級分。','製茶廠用 1 煤。每批茶葉數量等於廠級，售出整批得 4＋等級×2 分。','製糖廠用 1 煤。每批砂糖數量等於廠級，售出整批得 4＋等級×2 分。','港口用 1 煤。任何人透過它賣茶或糖，港主得 3 元及 3＋等級分。每次開港接一批。','造船廠用 2 煤。造船當下得 10＋等級×2 分，沒有船隻貨物。'].map((t,i)=>'<div class="line">'+badge({g:i,q:1,i:0})+' '+t+'</div>').join('')}
+${['煤礦坑供應 2 煤。最後一塊用完得 3＋等級分。','製茶廠用 1 煤。每批茶葉數量等於廠級，售出整批得 4＋等級×2 分。','製糖廠用 1 煤。每批砂糖數量等於廠級，售出整批得 4＋等級×2 分。','港口用 1 煤。任何人透過它賣茶或糖，港主得 3 元及 3＋等級分。每次開港接一批。','造船廠用 2 煤。造船當下得 10＋等級×2 分，沒有船隻貨物。'].map((t,i)=>'<div class="line">'+badge({g:i,q:1,lv:1,i:0})+' '+t+'</div>').join('')}
 <h3>翻面與再次營運</h3>地圖底色代表商行，✓ 代表翻面，已入帳的分數保留。翻面後可擴廠重啟，水運最高二級，鐵路最高三級；當期滿級可用「生產」再營運。每城限 4 座，每家限 2 座且不能同類。沿海可建港與船廠，內陸可建茶廠或糖廠，打狗也可建糖廠並直接出貨。各地皆可採煤。
 <h3>原料如何結算</h3>煤炭由全島共用，改良工法也消耗 1 煤。自家免費優先，其次每塊 2 元向別家買，優先清空少量庫存。沒貨才向市場買，按行動前單價結帳，每塊推升市價 1 元。新供應降 1 元，每輪通常再降 1 元，行情 2～7 元。庫存耗盡時，分數歸供應商。
 <h3>運輸與外銷</h3>從自家據點延伸，水路用 1 煤，鐵路和改建各用 2 煤。共用路網自動選低路費路線，借水路每段 ${revised()&&s&&s.r>=25?1:2} 元、鐵路 4 元。全鐵路加 3 分。茶、糖行情各自為每批基價，每升一級多收 3 元。走已開港加 3 元，走海外通常減 2 元。貨物和港市符合且達到訂單最低量，加 5 元及 ${revised()&&s&&s.r>=41?4:3} 分。茶、糖各自每批跌 2 元，每輪回升 1 元，範圍 6～14 元。
@@ -1581,7 +1581,7 @@ function hand8(from=false){fromQuick8=from;if(from)quickScroll8=box.scrollTop;
  ${btn(from?'回行動清單':'回棋盤',from?'backQuick8()':'box.close()','full')}`)
 }
 function backQuick8(){box.close();quick8();box.scrollTop=quickScroll8;let b=box.querySelector('button[onclick="hand8(true)"]');if(b)b.focus()}
-function set8(i){forced=i;discard=Math.max(0,i);box.close();if(fromQuick8)quick8();else render()}
+function set8(i){forced=i;discard=Math.max(0,i);box.close();if(fromQuick8){quick8();box.scrollTop=quickScroll8;let b=box.querySelector('button[onclick="hand8(true)"]');if(b)b.focus({preventScroll:true})}else render()}
 function quick8(t=tab){
  if(!s.ap||who().i||s.done)return
  change(t)
