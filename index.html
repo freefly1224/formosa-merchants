@@ -362,7 +362,7 @@ dialog:has(.familyScene){padding:16px}
  @keyframes page8{from{opacity:.35;transform:perspective(1100px) rotateY(12deg)}to{opacity:1;transform:none}}
  @keyframes ink8{0%,18%{filter:grayscale(1) sepia(.8) blur(5px);opacity:.1;clip-path:circle(0 at 53% 43%)}70%{clip-path:circle(84% at 53% 43%)}100%{filter:none;opacity:1;clip-path:circle(110% at 53% 43%)}}
 }
-#gram{padding:0;width:min(850px,96vw);max-width:100vw;height:min(890px,95dvh);max-height:100dvh;background:#fbf1da;color:#173e37;overflow:hidden}
+#gram{padding:0 max(0px,env(safe-area-inset-right)) 0 max(0px,env(safe-area-inset-left));width:min(850px,96vw);max-width:100vw;height:min(890px,95dvh);max-height:100dvh;background:#fbf1da;color:#173e37;overflow:hidden}
 #gram[open]{display:flex;flex-direction:column}
 #gram button{min-height:44px;padding:8px 12px;font-size:15px;letter-spacing:.04em}
 #gram button:focus-visible,#gram input:focus-visible{outline:3px solid #e38642;outline-offset:-3px}
