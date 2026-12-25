@@ -652,10 +652,11 @@ function resume(){
  box.close();playing=true;undo=[];reset();step();scrollTo(0,0)}
 function reset(){forced=-1;filterG=-1;city=-1;discard=0;tab=moves(s.players[0]).some(m=>m.pts)?4:0}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}));a.download='島嶼商路煤茶糖版-第'+s.r+'輪.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function freeTransfer(){pop('備份與接續',`<p>自由對局｜第 ${s.r}／${lastRound()} 輪｜${saving?'本機已儲存':'尚未存到本機，請先下載備份'}</p><div style="display:grid;gap:10px">${btn('下載 JSON','backup()')+btn('匯入自由對局',"$('file').click()")}</div><p>換裝置前先下載備份給自己。在另一台裝置開啟首頁，選「匯入自由對局」。兩台裝置的進度不會自動合併。</p>${btn('返回選單','menu()','full')}`)}
 $('file').onchange=async e=>{let old=s;try{let f=e.target.files[0];if(!f)return;if(f.size>500000)throw Error();let x=JSON.parse(await f.text());if(x.family){alert("請從時代大劇本的家譜管理匯入。");return}if(!Array.isArray(x.log)||x.log.some(t=>typeof t!=='string'||/[<>]/.test(t))||!Array.isArray(x.players)||x.players.length<2||x.players.length>4||!x.order.includes(0)||!Number.isInteger(x.r)||x.r<1||x.r>24||x.players.some((p,i)=>p.i!==i||p.hand.length!==5))throw Error()
 function check(o){if(typeof o==='object'&&o!==null){for(let k of Object.keys(o)){if(!/^[a-zA-Z0-9]+$/.test(k))throw Error();check(o[k])}}else if(typeof o!=='boolean'&&!Number.isSafeInteger(o))throw Error()}
 let {log,...data}=x;check(data);if(x.order.length!==x.players.length||new Set(x.order).size!==x.order.length||x.order.some(i=>!x.players[i])||x.ap<0||x.ap>2||x.players.length>4||x.turn<0||x.turn>=x.players.length||x.version!==3||x.city.length>48||x.deck.length>39||x.orders.length!==4||x.players.some(p=>!Number.isInteger(p.cash)||p.cash<0||[p.buildFund??0,p.tradeFund??0].some(v=>!Number.isInteger(v)||v<0)||(p.buildFund??0)+(p.tradeFund??0)>3||balance(p)<0))throw Error();if(old&&!confirm('用這份存檔取代目前進度？'))return;s=x;moves(s.players[0]);resume()}catch{s=old;home();if(s)save();alert('這份檔案無法讀取，請選擇遊戲匯出的 JSON 存檔。')}finally{e.target.value=''}}
-function menu(){pop('商行選單',`<p>${saving?'已自動儲存在本機':'無法自動存檔，請手動匯出'}</p><div style="display:grid;gap:10px">${btn('♫ 島嶼留聲機','jukebox8()')+coachSwitch()+(s.family?btn('家族簿','familyBook()')+btn('備份與接續','familyTransfer()'):btn('匯出備份','backup()')+btn('匯入自由對局',"$('file').click()"))+btn('翻面動畫 · '+(showFlips?'開':'關'),'showFlips=!showFlips;menu()')+btn('對手速度 · '+(fast?'快速':'一般'),'fast=!fast;menu()')+btn('回到入口','home()')+btn('返回遊戲','box.close()','primary')}</div>`)}
+function menu(){pop('商行選單',`<p>${saving?'已自動儲存在本機':'無法自動存檔，請手動匯出'}</p><div style="display:grid;gap:10px">${btn('♫ 島嶼留聲機','jukebox8()')+coachSwitch()+(s.family?btn('家族簿','familyBook()')+btn('備份與接續','familyTransfer()'):btn('備份與接續','freeTransfer()'))+btn('翻面動畫 · '+(showFlips?'開':'關'),'showFlips=!showFlips;menu()')+btn('對手速度 · '+(fast?'快速':'一般'),'fast=!fast;menu()')+btn('回到入口','home()')+btn('返回遊戲','box.close()','primary')}</div>`)}
 function pocket(p){
 let b=p.buildFund||0,t=p.tradeFund||0
 return `<button class="pocket" onclick="desk(0)" aria-label="開啟德記洋行個人產業圖板">
@@ -1422,6 +1423,7 @@ function familyBook(){
  let f=s.family,p=s.players[0]
  pop('家族簿 · '+eraLabel(gen()),`<b>${heirs[gen()]}掌家 · 第 ${s.r} / 48 輪</b>${familyStats(f)}
  <p>現金 ${p.cash} 元 · ${own(p).length} 座產業 · ${links(p).length} 段商路 · 貸款 ${p.debt} 筆</p>
+ ${[12,24,36].includes(s.r)?'<p>本輪結束交棒，另加 '+(Math.floor(f.t/2)+Math.floor(f.n/2))+' 元、'+Math.floor(f.r/2)+' 分。</p>':''}
  <p>每代 12 輪。第 1、5、9 輪讀家書。換代時，每 2 點人才及每 2 點人脈各帶來 1 元，每 2 點聲望加 1 分，點數保留。第 25 輪進入鐵路時代。</p>
  <div class="receipt"><b>人才與商號傳承</b>${guildDescription(f)}</div><details><summary>五種家族結局怎麼判定？</summary>終局至少兩筆債務為「未清的帳」。否則三項都達 ${revised()?8:4} 為「百年同行」。${revised()?"其餘先將人才乘以 1.5，再":"其餘"}依最高項分為匠人學堂、街坊的燈、港外有家，同分優先人才、聲望、人脈。商行排名另算。</details>
  ${btn('備份與接續','familyTransfer()','full')}${f.path.map((j,i)=>'<div class="line"><b>'+saga[i][0]+' · '+saga[i][1]+'</b><details><summary>重看插畫與對話</summary>'+scene(tales[i].id,saga[i][0],saga[i][1])+voices(i)+'</details><p>'+echo(i,f)+saga[i][5]+'</p>'+saga[i][6+j][0]+'｜'+choiceText(saga[i][6+j],i,j)+'<p class="letter">'+storyText(tales[i].options[j].outcome)+'</p>'+sourceLine(saga[i])+'</div>').reverse().join('')}
@@ -1569,14 +1571,16 @@ function bar8(p,busy){
  <button class="finish8" onclick="pass()" ${busy||s.ap?'disabled':''}>結束回合</button>
  </aside>`
 }
-function hand8(from=false){fromQuick8=from;
+let quickScroll8=0
+function hand8(from=false){fromQuick8=from;if(from)quickScroll8=box.scrollTop;
  if(!s.ap||who().i||s.done)return
  let p=who(),a=suggest8(p)
  pop('本次契書 · 剩 '+s.ap+' 次',`<p>${forced>=0?'已指定第 '+(forced+1)+' 張。':a?'依「'+a.m.title+'」建議用第 '+(a.j+1)+' 張。':'請先選擇行動類別。'}自動模式會依實際行動配牌，沒配到就棄備用牌。</p>
  <div class="hand8">${btn('自動配牌<small>優先使用對應契書</small>','set8(-1)',forced<0?'primary':'')}${p.hand.map((v,i)=>btn((i+1)+' · '+cards[v]+'<small>'+['採煤','製茶','製糖','築路','出貨加 3 元，港口與造船折 2 元','改良工法','萬用'][v]+(v===4?'':'折 2 元')+'</small>','set8('+i+')',forced===i?'primary':'')).join('')}</div>
  <p>手動指定只限下一次行動。沒配對仍會棄掉指定牌，並放棄其他牌的優惠。選牌本身不消耗行動。</p>
- ${btn(from?'回行動清單':'回棋盤',from?'box.close();quick8()':'box.close()','full')}`)
+ ${btn(from?'回行動清單':'回棋盤',from?'backQuick8()':'box.close()','full')}`)
 }
+function backQuick8(){box.close();quick8();box.scrollTop=quickScroll8;let b=box.querySelector('button[onclick="hand8(true)"]');if(b)b.focus()}
 function set8(i){forced=i;discard=Math.max(0,i);box.close();if(fromQuick8)quick8();else render()}
 function quick8(t=tab){
  if(!s.ap||who().i||s.done)return
