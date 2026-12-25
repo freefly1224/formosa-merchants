@@ -621,7 +621,7 @@ let ds=[-1,1,2],tab=0,city=-1,discard=0,actions=[],undo=[],saving=true,fast=fals
 try{s=JSON.parse(localStorage.getItem(key))}catch{}
 function save(){if(s?.family)return saveFamily();try{localStorage.setItem(key,JSON.stringify(s))}catch{saving=false}}
 function pop(title,body,lock=false){box.classList.remove("folioDesk");box.innerHTML='<div class="flex spread"><h2>'+title+'</h2>'+(lock?'':btn('×','box.close()','close'))+'</div>'+body;box.oncancel=e=>{if(lock)e.preventDefault()};box.showModal();box.scrollTop=0}
-function home(){forced=-1;if(slotNo){s=normalGame;normalGame=null;slotNo=0;syncTarget=null;writeProblem="";saving=true}sizeWatch.disconnect();latestMove=null;dismissFlips();playing=false;clearTimeout(timer);box.close();app.innerHTML=`<section class="cover"><article><span class="seal">臺灣</span><h1>島嶼商路</h1><div class="en">FORMOSA &nbsp; MERCHANTS</div><p>煤炭・茶葉・砂糖</p>${rack(true)}<nav><button class="musicLabel8" onclick="jukebox8()">♫ 島嶼留聲機</button>${btn('時代大劇本<small>家族百年　1860 — 1960</small>','libraryHall()','century')}<div class="learnPair">${btn("新手教學","beginLesson()","learnStart")}${btn("進階教學","courseList()","learnStart")}</div>${s?btn(s.done?'查看終局':'繼續遊戲 · 第 '+s.r+' 輪','resume()','primary'):''}${btn('開始新局','setup()',s?'':'primary')}<div class="flex">${btn('遊戲規則','rules()')+btn('匯入自由對局',"$('file').click()")}</div><button onclick="historyBook()">史實原型 · 跨年代改編</button>${btn('番外・阿禾<small>那一聲好</small>','aheIntro()')}</nav></article></section>`;sound8();refresh8()}
+function home(){forced=-1;if(slotNo){s=normalGame;normalGame=null;slotNo=0;syncTarget=null;writeProblem="";saving=true}sizeWatch.disconnect();latestMove=null;dismissFlips();playing=false;clearTimeout(timer);box.close();app.innerHTML=`<section class="cover"><article><span class="seal">臺灣</span><h1>島嶼商路</h1><div class="en">FORMOSA &nbsp; MERCHANTS</div><p>煤炭・茶葉・砂糖</p>${rack(true)}<nav><button class="musicLabel8" onclick="jukebox8()">♫ 島嶼留聲機</button>${btn('時代大劇本<small>家族百年　1860 — 1960</small>','libraryHall()','century')}<div class="learnPair">${btn("新手教學","beginLesson()","learnStart")}${btn("進階教學","courseList()","learnStart")}</div>${s?btn(s.done?'查看終局':'繼續遊戲 · 第 '+s.r+' 輪','resume()','primary'):''}${btn('開始新局','setup()',s?'':'primary')}<div class="flex">${btn('遊戲規則','rules()')+btn('匯入自由對局',"$('file').click()")}</div><button onclick="historyBook()">史實原型 · 跨年代改編</button>${btn('番外・阿禾<small>那一聲好</small>','aheIntro()')}${btn('人物卡<small>四代主角 ・ 阿禾</small>',"location.href='characters.html'")}</nav></article></section>`;sound8();refresh8()}
 function setup(n=ds.length-1,story=false){ds.length=n+1;for(let i=1;i<=n;i++)ds[i]??=1
 pop(story?'開創家譜 '+targetSlot:'開設商行',`<p>${story?'林家以德記洋行為遊戲席位，四代共 48 輪。新家譜套用時代商情與新版結局。':'你經營德記洋行，與電腦商行競爭 24 輪。'}開局後點「圖板」查看庫存、升級與分配資金。</p>${coachSwitch()}<small>開啟後先看資金、商路和得分試算，確認才出手。可在選單切換。</small><h3>對手人數</h3><div class="flex">${join([1,2,3].map(i=>btn(i+' 位','setup('+i+','+story+')','fill '+(i===n?'on':''))))}</div><h3>對手難度</h3>${join(ds.map((d,i)=>i?`<div class="flex line">${dot(i)}<b class="fill">${houses[i]}</b><select aria-label="${houses[i]}難度" onchange="ds[${i}]=+this.value">${join(levels.map((l,k)=>'<option value="'+k+'" '+(d===k?'selected':'')+'>'+l+'</option>'))}</select></div>`:''))}<small>入門較常嘗試不同路線，一般重視收益，老手會搶訂單與交通要道，大師還會試算下一步。所有人使用相同規則。</small><p>${story?'家譜與自由對局分開儲存。':s?'開新局會取代目前進度。'+btn('先匯出','backup()'):''}</p>${btn(story?'翻開第一封家書':'開局營業',story?'startFamily()':'fresh(ds);resume()','primary full')}`)}
 function historyBook(){
@@ -1607,7 +1607,7 @@ function quick8(t=tab){
  ${order.map(i=>actionButton(actions[i],i)).join('')||'<p>目前沒有這類行動，請改選其他類別。</p>'}${btn('返回地圖','box.close();scrollTo(0,0)','full')}`)
 }
 const pieces8=['茶箱的彼一爿','河口初聲','帳簿易手','鐵道與風雨','重開門扉','回去是哪裡','留下是哪裡','平安，勿念']
-let player8,enabled8=false,track8=-1,custom8=-1,error8='',audioSeq=0
+let player8,enabled8=false,track8=-1,custom8=-1,error8='',audioSeq=0,teaVer='sv'
 const desired8=()=>custom8>=0?custom8:!playing||!s||s.done?0:s.family?gen()+1:Math.min(4,1+Math.floor((s.r-1)/6))
 function sound8(){
  if(!enabled8||typeof Audio==='undefined')return
@@ -1619,7 +1619,7 @@ function sound8(){
  }
  player8.loop=(n>0&&n!==7)||custom8===0
  if(track8===n&&!player8.paused)return
- if(track8!==n){track8=n;player8.src='music/'+(n===5?'return-a1':n===6?'stay-b1':n===7?'pingan-a1':n?'era'+n:'tea')+'.mp3'}
+ if(track8!==n){track8=n;player8.src='music/'+(n===5?'return-a1':n===6?'stay-b1':n===7?'pingan-a1':n?'era'+n:teaVer==='tw'?'tea-tw':'tea')+'.mp3'}
  player8.loop=(n>0&&n!==7)||custom8===0
  let id=++audioSeq
  player8.play().catch(()=>{if(id!==audioSeq)return;enabled8=false;error8='音樂暫停，請點曲名重試。';refresh8()})
@@ -1637,10 +1637,16 @@ function listen8(n){
  else{audioSeq++;player8?.pause();custom8=-1}
  refresh8();markLyric8()
 }
+function teaSet(v){
+ teaVer=v;error8=''
+ if(player8&&track8===0){player8.src='music/'+(v==='tw'?'tea-tw':'tea')+'.mp3';player8.loop=true;let id=++audioSeq;player8.play().catch(()=>{if(id!==audioSeq)return;enabled8=false;error8='音樂暫停，請點曲名重試。';refresh8()})}
+ else{custom8=0;enabled8=true;sound8()}
+ refresh8();markLyric8();gRead(0,gPage)
+}
 function markLyric8(){
  if(track8===0&&!player8)return
  if(!$('lines8'))return
- let time=enabled8&&track8===0?player8.currentTime:-1
+ let time=enabled8&&track8===0&&teaVer==='sv'?player8.currentTime:-1
  let index=lines8.findIndex(([start],i)=>time>=start&&time<start+6.66)
  for(let e of $('lines8').children)e.classList.toggle('sing8',Number(e.dataset.line)===index)
 }
@@ -1699,6 +1705,7 @@ function gRead(i,p,start=false){
  let art=duo?['E04','E05','T03','E08','E12'][p]:i?'E'+String(3*i-2+p).padStart(2,'0'):['T01','T02','E12'][p]
  $('gBody').innerHTML=`<div class="gBook"><div class="gPic"><img loading="lazy" decoding="async" alt="" src="scenes/${art}-wide.webp"><div><small>${tag}</small>${duo?title:pieces8[i]}</div></div><div class="gText">
  ${duo?`<div class="gPair">${['船上 · 回去是哪裡','岸上 · 留下是哪裡'].map((l,j)=>btn(l,'gSide='+j+';gRead(5,gPage)',j===gSide?'gSolid':'')).join('')}</div>`:''}
+ ${!i?`<div class="gPair">${btn('原版（SV 版）',"teaSet('sv')",teaVer==='sv'?'gSolid':'')}${btn('台語演唱版（Suno 男聲）',"teaSet('tw')",teaVer==='tw'?'gSolid':'')}</div><small>兩個版本同掛這一卡，點了版本才播放；預設原版，不自動切換。</small>`:''}
  <small>${duo?['八月','門框','基隆港','點名','多年以後'][p]:title}　／　${p+1} · ${n}</small>
  <h2>${head}</h2><p>${a}</p><p>${b}</p><blockquote>${c}</blockquote>
  <div class="gPager">${btn(p?'‹ 上一頁':'‹ 曲目',p?'gRead('+i+','+(p-1)+')':'gList()')}${duo?btn('另一封信','gSide=1-gSide;gRead(5,gPage)'):''}${btn(p+1<n?'下一頁 ›':duo?'回到八月':'下一首 ›',p+1<n?'gRead('+i+','+(p+1)+')':duo?'gRead(5,0)':'gRead('+((i+1)%5)+',0,true)','gSolid')}</div>
